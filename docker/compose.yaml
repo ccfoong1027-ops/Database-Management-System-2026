@@ -1,0 +1,82 @@
+# All database services for the project. Only ONE runs at a time while timing:
+# use docker/switch.ps1 <service>. Never run "docker compose down -v" (it deletes the data).
+name: seg2102
+
+x-db-limits: &db-limits
+  cpus: "4.0"
+  mem_limit: 6g
+  shm_size: 1g            # PostgreSQL parallel queries need more than Docker's 64 MB default
+  restart: "no"
+
+x-pg: &pg
+  <<: *db-limits
+  image: postgres:17.5
+  environment:
+    POSTGRES_USER: ${PG_USER}
+    POSTGRES_PASSWORD: ${PG_PASSWORD}
+  ports: ["5432:5432"]
+  volumes: ["pgdata:/var/lib/postgresql/data"]
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U ${PG_USER}"]
+    interval: 2s
+    retries: 60
+
+x-mongo: &mongo
+  <<: *db-limits
+  image: mongo:7.0.14
+  ports: ["27017:27017"]
+  volumes: ["mongodata:/data/db"]
+  healthcheck:
+    test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+    interval: 2s
+    retries: 60
+
+services:
+  # PostgreSQL with the base article's settings
+  pg-default:
+    <<: *pg
+    profiles: ["pg-default"]
+    container_name: pg-default
+    command: ["postgres",
+              "-c", "shared_buffers=128MB", "-c", "effective_cache_size=4GB",
+              "-c", "work_mem=4MB", "-c", "track_io_timing=on"]
+
+  # Same data volume, tuned settings (values justified in new/design/pg_tuned_settings.md)
+  pg-tuned:
+    <<: *pg
+    profiles: ["pg-tuned"]
+    container_name: pg-tuned
+    command: ["postgres",
+              "-c", "shared_buffers=1536MB", "-c", "effective_cache_size=4GB",
+              "-c", "work_mem=32MB", "-c", "maintenance_work_mem=512MB",
+              "-c", "random_page_cost=1.1", "-c", "effective_io_concurrency=200",
+              "-c", "track_io_timing=on"]
+
+  # MongoDB standalone, default settings (Mongo-baseline and Mongo-optimised databases)
+  mongo:
+    <<: *mongo
+    profiles: ["mongo"]
+    container_name: mongo
+    command: ["mongod", "--bind_ip_all"]
+
+  # Same data as a single-node replica set (needed for multi-document transactions)
+  mongo-rs:
+    <<: *mongo
+    profiles: ["mongo-rs"]
+    container_name: mongo-rs
+    command: ["mongod", "--bind_ip_all", "--replSet", "rs0"]
+
+  # Same data with authentication on (access-control tests only)
+  mongo-auth:
+    <<: *mongo
+    profiles: ["mongo-auth"]
+    container_name: mongo-auth
+    command: ["mongod", "--bind_ip_all", "--auth"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 2s
+      retries: 60
+
+volumes:
+  pgdata:
+  mongodata:
