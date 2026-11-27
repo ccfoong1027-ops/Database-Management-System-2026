@@ -23,3 +23,8 @@ questions. Never delete entries; add corrections as new entries.
   customer by name and email, not by ID, and embed the shipping address city and country.
 - Created the Python environment and installed `requirements.txt`.
 - Set up this repository: layout, Docker compose file, README, NOTICE, environment record.
+- Created `docker/.env` locally (generated passwords, git-ignored). First start of
+  `pg-default` created volume `seg2102_pgdata`; `mongo` created `seg2102_mongodata`.
+- `pg-default`, `pg-tuned` and `mongo` all start healthy through `switch.ps1`; only one runs
+  at a time. Smoke test connects to both. Settings verified with `pg_settings` (every
+  compose value shows source "command line") and WiredTiger cache = 2560 MB.

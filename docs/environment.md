@@ -69,7 +69,32 @@ generator `generate_data_v4.py`. Details in `docs/data.md`.
 
 Absolute times are therefore not comparable; we compare ratios between configurations.
 
-## To fill in
+## DBMS settings (verified 28 Nov 2026 from the running containers)
 
-- WiredTiger cache size reported by MongoDB
-- PostgreSQL settings per configuration (`SHOW ALL`)
+Server versions: PostgreSQL 17.5 (Debian 17.5-1.pgdg130+1) on x86_64-pc-linux-gnu, 64-bit;
+MongoDB 7.0.14.
+
+### PostgreSQL (`pg_settings`)
+
+| Setting | PG-default | PG-tuned |
+|---|---|---|
+| `shared_buffers` | 128 MB (16384 × 8 kB), command line | 1536 MB (196608 × 8 kB), command line |
+| `effective_cache_size` | 4 GB (524288 × 8 kB), command line | 4 GB (524288 × 8 kB), command line |
+| `work_mem` | 4 MB (4096 kB), command line | 32 MB (32768 kB), command line |
+| `maintenance_work_mem` | 64 MB (65536 kB), default | 512 MB (524288 kB), command line |
+| `random_page_cost` | 4, default | 1.1, command line |
+| `effective_io_concurrency` | 1, default | 200, command line |
+| `track_io_timing` | on, command line | on, command line |
+
+PG-default reproduces the article's stated values (shared_buffers 128 MB, effective_cache_size
+4 GB, work_mem 4 MB); everything else is the PostgreSQL 17.5 default.
+
+### MongoDB
+
+- WiredTiger cache (`maximum bytes configured`): **2560 MB**, set automatically from the
+  6 GB container limit: 50% of (6 GB − 1 GB). The article reports about 3 GB on its 8 GB machine.
+- All other settings: defaults (`mongod --bind_ip_all`).
+
+## Smoke test
+
+`scripts/smoke.py` connected to both servers from the Python environment on 28 Nov 2026.
