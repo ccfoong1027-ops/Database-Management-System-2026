@@ -46,7 +46,7 @@ Verified with `docker info`: 8 CPUs, 10,430,861,312 bytes total memory.
 - Expose daemon on tcp://localhost:2375: off
 - Add `*.docker.internal` names to hosts file: off
 - Use containerd for pulling and storing images: on
-- Resource Saver: *(to fill in: off / not present)*
+- Resource Saver: off (checked 28 Nov 2026)
 
 ## Container limits (`docker/compose.yaml`)
 
