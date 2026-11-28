@@ -11,8 +11,9 @@ plotting scripts for our SEG2102 final assessment. It has two parts:
 | Base reproduction | Shireen | `base/` | Reproduces the base article's PostgreSQL vs MongoDB read benchmark |
 | Enhancement (Tech New) | Che Hui | `new/` | PG-tuned and Mongo-optimised designs; experiments E1–E8 |
 
-> **Status (28 Nov 2026):** set-up in progress. No experiment has been run and no result
-> exists yet.
+> **Status (28 Nov 2026):** environment, pre-registration (tag `prereg-v1`), designs, migration,
+> benchmark harness and tests are built and tested on small test data. No experiment has been
+> run and no result exists yet; the Stage I–III data is due 3 Dec.
 
 ## Base article and data
 
@@ -73,6 +74,24 @@ Database services (only one runs at a time while timing):
 | `mongo` | 27017 | MongoDB standalone (Mongo-baseline and Mongo-optimised databases) |
 | `mongo-rs` | 27017 | Same data, single-node replica set `rs0` (transactions) |
 | `mongo-auth` | 27017 | Same data with authentication (access-control tests) |
+
+## Where things are
+
+| Document | Content |
+|---|---|
+| [docs/prereg.md](docs/prereg.md) | Research question, hypotheses, workloads, metrics, statistics plan (frozen as tag `prereg-v1`) |
+| [docs/environment.md](docs/environment.md) | Hardware, versions, image digests, verified database settings |
+| [docs/novelty_check.md](docs/novelty_check.md) | Literature search log and what is (not) new |
+| [docs/lab_notebook.md](docs/lab_notebook.md) | Dated record of work and findings |
+| [new/README.md](new/README.md) | Enhancement code: designs, migration, harness, tests |
+
+## Tests
+
+```powershell
+python -m pytest -q
+```
+
+Run before any timed experiment (`new/tests/README.md`).
 
 Data generation, experiment commands, expected outputs and run times will be added as each
 part is completed.

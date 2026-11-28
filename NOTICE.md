@@ -37,6 +37,10 @@ original is kept unchanged. Changes:
 
 No other changes were made.
 
+`new/tests/make_test_data.py` is a second modified copy, used **only to make small test data**
+(`ecom_t0`) for testing our tools: the same changes 1, 2, 4 and 6, plus much smaller fixed counts
+(500 products, 400 customers, 600 orders, 1,500 reviews). It is never used for experiment data.
+
 ## Our own work
 
 Everything else in this repository (benchmark harness, PG-tuned and Mongo-optimised designs,
