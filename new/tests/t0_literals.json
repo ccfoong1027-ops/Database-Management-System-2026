@@ -1,0 +1,6 @@
+{
+  "_comment": "Values that exist in the small test data ecom_t0 (new/tests/make_test_data.py), so that all six queries return rows in the equivalence test. Not used for experiments.",
+  "city": "Cookehaven",
+  "categories": ["Provide", "Personal", "Fight", "Including", "Film"],
+  "country": "Eritrea"
+}

@@ -77,3 +77,11 @@ questions. Never delete entries; add corrections as new entries.
   counts agree across configurations, `--drop-os-cache` works on Docker Desktop, plans saved.
   Mongo-baseline select_test5 with the adapted `$lookup` returns the same 352 products as SQL.
   Test data only: the times are not results.
+- N09: wrote `new/harness/equivalence.py` (result fingerprints: rows, key hash, total, order),
+  `new/tests/test_harness.py`, `new/tests/test_equivalence.py`, `pytest.ini`. `queries.py` now
+  builds the queries from a literal set (`build_queries`), so the test data can use values that
+  exist in it (`new/tests/t0_literals.json`); experiments still use the Table 3 values.
+- N09 results on test data: 59 passed, 1 xfailed (Mongo-baseline select_test3: 32 vs 33 pairs,
+  the expected category mismatch, now confirmed on data), 1 skipped. All four configurations
+  give identical rows for all six queries otherwise. A deliberately corrupted copy failed
+  exactly the 2 planted checks.

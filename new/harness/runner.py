@@ -77,9 +77,10 @@ def close(h):
         h.client.close()
 
 
-def fetch_rows(config, h, q):
-    """Run one query and read the whole result; returns the rows."""
-    spec = QUERIES[config][q]
+def fetch_rows(config, h, q, queries=None):
+    """Run one query and read the whole result; returns the rows. ``queries`` defaults to the
+    Table 3 literals (``QUERIES``); tests may pass ``build_queries(other_literals)``."""
+    spec = (queries or QUERIES)[config][q]
     if is_pg(config):
         with h.cursor() as cur:
             cur.execute(spec)

@@ -1,0 +1,121 @@
+"""Tests of the harness itself (N09). No database needed.
+
+    python -m pytest new/tests -q
+"""
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from new.analysis.summarise import pctl, session_medians, summarise
+from new.harness.queries import LITERALS, QUERIES, QUERY_IDS
+from new.harness.runner import COLS, CONTAINER, DB_SUFFIX, db_name
+
+REPO = Path(__file__).resolve().parents[2]
+CONFIGS = ["pg_default", "pg_tuned", "mongo_base", "mongo_opt"]
+
+
+def test_every_configuration_has_all_six_queries():
+    assert sorted(QUERIES) == sorted(CONFIGS)
+    for config in CONFIGS:
+        assert sorted(QUERIES[config]) == QUERY_IDS, config
+
+
+def test_sql_uses_the_table3_literals():
+    for config in ("pg_default", "pg_tuned"):
+        sql = QUERIES[config]
+        assert f"'{LITERALS['city']}'" in sql["q1"]
+        assert "'A%'" in sql["q2"] and "between 100 and 300" in sql["q2"]
+        assert all(f"'{c}'" in sql["q3"] for c in LITERALS["categories"])
+        assert "> 300" in sql["q4"]
+        assert "r.rating < 3" in sql["q5"]
+        assert "'Estonia'" in sql["q6"] and "'PayPal'" in sql["q6"]
+
+
+def test_select_test6_sql_is_the_corrected_join():
+    # the printed join on a.cityID cannot run; the address -> street -> city path must be used
+    for config in ("pg_default", "pg_tuned"):
+        q6 = QUERIES[config]["q6"]
+        assert "a.cityID" not in q6
+        assert "ON a.streetID = s.streetID" in q6 and "ON ci.cityID = s.cityID" in q6
+
+
+def test_pg_tuned_differs_from_pg_default_only_in_q4():
+    for q in QUERY_IDS:
+        same = QUERIES["pg_default"][q] == QUERIES["pg_tuned"][q]
+        assert same == (q != "q4"), q
+    assert "grossTotal" in QUERIES["pg_tuned"]["q4"]
+    assert "SUM(oi.unitPrice * oi.quantity)" in QUERIES["pg_default"]["q4"]
+
+
+def test_database_and_container_names():
+    assert db_name("pg_default", "s3") == "ecom_s3"
+    assert db_name("pg_tuned", "s3") == "ecom_s3_tuned"
+    assert db_name("mongo_base", "s3") == "ecom_s3"
+    assert db_name("mongo_opt", "s3") == "ecom_s3_opt"
+    assert set(DB_SUFFIX) == set(CONTAINER) == set(CONFIGS)
+
+
+def test_percentile_is_numpy_linear():
+    x = np.arange(1, 101, dtype=float)
+    assert pctl(x, 50) == pytest.approx(50.5)
+    assert pctl(x, 95) == pytest.approx(95.05)
+    assert pctl(x, 99) == pytest.approx(99.01)
+
+
+def _rows(phase, ok, lat, session=1, rows=10):
+    return {"run_id": "t", "exp": "t", "config": "pg_default", "stage": "t0", "query": "q1",
+            "phase": phase, "iter": 1, "session": session, "clients": 1, "op_type": "read",
+            "start_ts": "", "latency_ms": lat, "rows": rows, "ok": ok, "error": ""}
+
+
+def test_summary_uses_only_measured_ok_runs_and_counts_failures():
+    df = pd.DataFrame([_rows("cold", 1, 999.0), _rows("warmup", 1, 500.0),
+                       _rows("measured", 1, 10.0), _rows("measured", 1, 20.0),
+                       _rows("measured", 1, 30.0), _rows("measured", 0, 1.0)])
+    s = summarise(df).iloc[0]
+    assert s["n"] == 3 and s["failed"] == 1
+    assert s["mean_ms"] == pytest.approx(20.0)
+    assert s["sd_ms"] == pytest.approx(10.0)          # sample SD (ddof = 1)
+    assert s["p50_ms"] == pytest.approx(20.0)
+    assert s["max_ms"] == pytest.approx(30.0)
+
+
+def test_session_medians_are_per_session():
+    df = pd.DataFrame([_rows("measured", 1, 10.0, 1), _rows("measured", 1, 30.0, 1),
+                       _rows("measured", 1, 100.0, 2)])
+    m = session_medians(df).set_index("session")["median_ms"]
+    assert m[1] == pytest.approx(20.0) and m[2] == pytest.approx(100.0)
+
+
+def _latest(pattern):
+    files = sorted((REPO / "results" / "raw").glob(pattern))
+    if not files:
+        pytest.skip(f"no run output yet matching {pattern}")
+    return files
+
+
+def test_runner_csv_schema():
+    for path in _latest("*/*.csv"):
+        with open(path, newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            assert reader.fieldnames == COLS, path.name
+            for r in reader:
+                assert r["phase"] in {"cold", "warmup", "measured"}
+                assert r["ok"] in {"0", "1"}
+                assert float(r["latency_ms"]) > 0
+                if r["ok"] == "0":
+                    assert r["error"], "a failed run must keep its error text"
+
+
+def test_run_metadata_has_provenance_and_no_secrets():
+    for path in _latest("*/*.meta.json"):
+        text = path.read_text(encoding="utf-8")
+        assert "password" not in text.lower(), path.name
+        meta = json.loads(text)
+        for key in ("git_commit", "seed", "literals", "container", "server_version"):
+            assert key in meta, (path.name, key)
+        assert meta["seed"] == 20261127
