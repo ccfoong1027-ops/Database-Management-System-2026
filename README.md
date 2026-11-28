@@ -101,8 +101,3 @@ part is completed.
 
 Bryan, Shireen, Che Hui. Group contribution table: see the report.
 
-## AI assistance
-
-The project plan, task breakdown and parts of the set-up scaffolding were drafted with an AI
-assistant (Claude) and reviewed by the group. Experiments, data, results and report text are
-the group's own work.
