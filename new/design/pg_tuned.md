@@ -2,7 +2,7 @@
 
 PG-tuned = the same data as PG-default, plus (1) indexes matched to each query, (2) a stored
 gross order total, (3) tuned memory and planner settings, (4) fresh statistics (VACUUM ANALYZE).
-The queries keep the article's meaning (`docs/prereg.md` 2.2). Status: **designed 28 Nov 2026;
+The queries keep the article's meaning (`docs/prereg.md` 2.2). Status: **designed 28 Nov 2026; SQL tested on an empty copy of the schema (runs cleanly, twice);
 to be verified with EXPLAIN plans once the data exists (3 Dec)**.
 
 ## 1. Settings (`docker/compose.yaml`, service `pg-tuned`, container limit 6 GB, 4 CPUs)

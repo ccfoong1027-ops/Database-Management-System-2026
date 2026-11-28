@@ -43,3 +43,9 @@ questions. Never delete entries; add corrections as new entries.
   PG-tuned may also store the gross order total; select_test6 uses the customer's home country;
   "gap closed" = 95% bootstrap CI of the median ratio includes or lies below 1.0; 5 repetitions
   for E3/E4. Reviewed by Shireen and Bryan; tagged `prereg-v1`.
+- N04: wrote `new/design/pg_tuned.md` and `pg_tuned_indexes.sql`. Tested on an empty copy of the
+  authors' schema in `pg-tuned`: all 14 indexes, the `grosstotal` column and VACUUM ANALYZE run
+  without errors, and a second run is also clean. The rewritten select_test4 and select_test6
+  are valid SQL. **Confirmed** that the article's printed select_test6 fails on the published
+  schema: `ERROR: column a.cityid does not exist`. Plans and index use still to be checked on
+  real data after 3 Dec.
