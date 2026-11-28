@@ -10,6 +10,7 @@ $env:EQ_STAGE = "s1"; python -m pytest -q new/tests/test_equivalence.py
 |---|---|
 | `test_harness.py` | All four configurations define all six queries; SQL uses the Table 3 values; select_test6 uses the corrected join; PG-tuned differs from PG-default only in select_test4; database names; percentiles = numpy linear; summaries use only measured, successful runs and count failures; sample SD; session medians; every raw CSV has the agreed columns and keeps error text for failures; every `.meta.json` has the git commit, seed, literals, container and server version, and no password |
 | `test_equivalence.py` | Reads `results/processed/equivalence_<EQ_STAGE>.csv` and compares PG-tuned, Mongo-baseline and Mongo-optimised with PG-default: row count, SHA-256 of the sorted result keys, sum of order totals, select_test6 sorted newest first, no query errors, no empty results on real data. Known differences are `xfail` with the reason |
+| `test_stats.py` | Statistics module (prereg section 8) on synthetic data: constants (seed, 10,000 resamples, thresholds); Cliff's delta vs brute force with ties and vs U; magnitude boundaries; Mann-Whitney U vs `scipy`, type I error near 5%; Holm vs hand example and `statsmodels`, NaN handling; bootstrap reproducibility and ~95% coverage; ratio CI; full comparison: only measured ok runs, family pairs and direction, Holm within family only, H2 `gap_closed`, ablation family 4, row-order independence |
 | `mongo_opt_schema_check.js` | Mongo-optimised indexes and plans on hand-written documents (N05) |
 | `make_test_data.py`, `t0_literals.json` | Small seeded TEST data `ecom_t0`, and values that exist in it |
 
@@ -26,3 +27,8 @@ up): `python -m new.harness.equivalence --config <config> --stage <stage>`.
 - `EQ_STAGE=t0` (Table 3 values, mostly empty on test data): 50 passed, 1 skipped.
 - Negative check: a copy with one wrong row count and one wrong key hash produced exactly
   2 failures.
+
+## Statistics tests (28 Nov 2026)
+
+`test_stats.py`: **39 passed** (synthetic data). Whole suite: `EQ_STAGE=t0lit` 98 passed,
+1 xfailed, 1 skipped; default `t0` 99 passed, 1 skipped.

@@ -85,3 +85,20 @@ questions. Never delete entries; add corrections as new entries.
   the expected category mismatch, now confirmed on data), 1 skipped. All four configurations
   give identical rows for all six queries otherwise. A deliberately corrupted copy failed
   exactly the 2 planted checks.
+- N18/N19 (evening): wrote `new/analysis/stats.py`, the statistics frozen in prereg section 8:
+  Mann-Whitney U (two-sided, `scipy` `method="auto"`), Cliff's delta with the
+  0.147/0.33/0.474 labels, percentile bootstrap 95% CI (10,000 resamples, seed 20261127) for
+  each median and for the ratio of medians, Holm within each of the four families, session
+  medians next to each test, and `gap_closed` for H2 (ratio CI includes 1.0 or lies below it).
+  Output `results/processed/stats_<exp>.csv`; README `new/analysis/README.md`.
+- Choices where the prereg is silent (not deviations): percentile bootstrap; the two samples of
+  a ratio are resampled independently; every CI restarts the generator with the seed and sorts
+  the sample first, so results do not depend on row order or comparison order (without the sort,
+  shuffled raw rows would give a slightly different CI; a test checks this).
+- `new/tests/test_stats.py` (synthetic data): 39 passed. One first-draft test failed because it
+  expected a single sample's 95% CI to contain the true ratio (0.501 vs 0.5, which happens 5% of
+  the time); changed to check the estimate, since coverage is tested separately (300 samples,
+  within 90–99%). Whole suite: 99 passed, 1 skipped (`t0`); 98 passed, 1 xfailed, 1 skipped
+  (`t0lit`).
+- Ran `python -m new.analysis.stats smoke` on the 5-run smoke files to check the whole path:
+  works, wrote `results/processed/stats_smoke.csv`. **Test data, 5 runs: not results.**
