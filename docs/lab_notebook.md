@@ -59,3 +59,13 @@ questions. Never delete entries; add corrections as new entries.
   sort. WARN: on 9 sample products the planner chose the select_test2 brand index for
   select_test3; the intended index gives the same rows with hint(). Recheck with explain on real
   data after 3 Dec.
+- N06: wrote `new/migrate/migrate_to_opt.py` (PostgreSQL -> Mongo-optimised). Made a small seeded
+  test dataset `ecom_t0` in both databases with `new/tests/make_test_data.py` (TEST DATA ONLY,
+  not the handover data). Migration of `ecom_t0` into `ecom_t0_opt`: all 9 checks match
+  PostgreSQL; select_test4/5/6 row counts match the SQL (298, 352, 17). Logs in
+  `results/raw/migration/`.
+- Found: the authors' generator crashes on the Windows console (UnicodeEncodeError, Lithuanian
+  "ė" in a print). Fix: `$env:PYTHONUTF8 = "1"` (or `python -X utf8`). Added to Shireen's guide.
+  Note: `python -I` ignores PYTHONUTF8, so use `-X utf8` with `-I`.
+- A first test run was cut off when `switch.ps1 mongo` was run in another window and stopped
+  pg-default mid-run; rerun was clean.
