@@ -1,0 +1,143 @@
+# Pre-registration v1 — Tech New experiments (N02, N03, N18)
+
+**Status:** DRAFT for group review. Becomes binding when tagged `prereg-v1`, before the first
+timed run (E1 starts 6 Dec 2026).
+**Author:** Che Hui. **Reviewers:** Shireen, Bryan.
+**Rule:** nothing in this file is changed after the tag. Changes go in section 10 (Deviations)
+of a new version `prereg-v2`, with date and reason.
+
+## 1. Research question
+
+Can a workload-aware MongoDB design (document schema and indexes matched to the queries) close
+the performance gap to PostgreSQL in the base article's e-commerce read workload, and what does
+it cost in storage, write performance, resource use and integrity guarantees compared with a
+tuned PostgreSQL?
+
+## 2. Configurations (identical data, seed 20261127)
+
+| Configuration | Key | Definition |
+|---|---|---|
+| PG-default | `pg_default` | PostgreSQL 17.5, article settings (shared_buffers 128 MB, effective_cache_size 4 GB, work_mem 4 MB), no secondary indexes, article queries |
+| PG-tuned | `pg_tuned` | Same data plus: indexes matched to each query, ANALYZE, tuned settings (see `docs/environment.md`), and a **stored gross order total** (see 2.1) |
+| Mongo-baseline | `mongo_base` | MongoDB 7.0.14, the authors' document schema from the latest generator, only `_id` indexes, article queries (adapted only where they cannot run, see 2.2) |
+| Mongo-optimised | `mongo_opt` | Same data, redesigned schema: stored gross order total, extended customer reference in orders (customer ID, home city, home country), review summary in products, compound indexes matched to each query, covered queries where possible |
+
+Each database container: 4 CPUs, 6 GB RAM. One container runs at a time while timing.
+
+### 2.1 Decision: stored order total (fairness)
+
+select_test4 computes the order total as SUM(unitPrice × quantity), without discount. This is
+not the stored `totalAmount` (which subtracts discount). Mongo-optimised stores this gross total
+in each order at write time. **PG-tuned may also store it** (a column on `customerorder`,
+maintained on insert), so that the comparison is not one-sided. The ablation (E6) measures what
+storing it is worth in each system. Decided 28 Nov 2026.
+
+### 2.2 Decision: query semantics
+
+- All four configurations answer the **same question** as the article's queries in Table 3.
+- Where a published query cannot run on the published schema or documents, it is adapted with
+  the smallest change that keeps its logic. Every adaptation is listed in `docs/data.md`.
+- **select_test6 uses the customer's home country** (the meaning of the article's SQL), not the
+  shipping country. Mongo-baseline's query is adapted to reach the customer's home country;
+  Mongo-optimised stores it in each order (extended reference). Decided 28 Nov 2026.
+- Literal values (Port John, brand ranges, category names, Estonia, PayPal) follow Table 3.
+  If a value does not exist in our generated data, the replacement is chosen **before any
+  timing** and recorded in `docs/data.md`.
+
+## 3. Hypotheses
+
+Every test is two-sided. The "expected" direction is our prediction, written before data.
+
+| ID | Hypothesis | Metric | Test and support rule |
+|---|---|---|---|
+| H1 | Mongo-optimised has a lower median warm latency than Mongo-baseline for select_test4, select_test5 and select_test6 at s2 and s3 | Median warm latency (ms) | Mann-Whitney U, Holm over the 6 tests. Supported for a query and stage if Holm-adjusted p < 0.05 **and** median(Mongo-optimised) < median(Mongo-baseline) |
+| H2 | Mongo-optimised closes the gap to PG-tuned | Ratio R = median(Mongo-optimised) / median(PG-tuned), per query and stage | **Closed** if the 95% bootstrap CI of R includes 1.0 or lies entirely below 1.0. **Gap remains** if the CI lies entirely above 1.0. Reported for all 6 queries × 3 stages; expected: closed for select_test4–6, uncertain for select_test1–3 |
+| H3 | Under 90/10 and 70/30 read/write mixes, Mongo-optimised has a higher write p95 latency than Mongo-baseline (it maintains extra fields), and differs from PG-tuned | Write p95 latency (ms), throughput (ops/s) | 5 repetitions per cell: described with mean and range across repetitions, no significance test. Supported if all 5 repetitions are in the expected direction |
+| H4 | Mongo-optimised uses more storage than Mongo-baseline (extra fields and indexes) and less than PG-tuned | Data + index size (MB) at s1–s3 | Direct comparison of measured sizes (deterministic, no test) |
+| H5 | Integrity and access control differ as predicted below | Pass/fail per test case | Each case's actual result compared with the prediction |
+
+H5 predictions:
+- Foreign keys: enforced by PostgreSQL; not available in MongoDB (orphan references accepted).
+- CHECK / NOT NULL / types / ranges / enumerations: enforced by PostgreSQL constraints and by
+  MongoDB `$jsonSchema` (Mongo-optimised); not enforced by Mongo-baseline (no validator).
+- Uniqueness: enforced by both with unique constraints / unique indexes.
+- Multi-statement atomicity: both, with a transaction (MongoDB needs the replica set `rs0`).
+- Row-level security: PostgreSQL yes (policies); MongoDB no native equivalent (views only).
+- Role granularity: PostgreSQL to table and column; MongoDB to collection (and views).
+
+## 4. Variables
+
+- **Independent:** configuration (4); stage (s1, s2, s3, optional s4); query (select_test1–6);
+  concurrent clients (1, 4, 8, 16, 32); read/write mix (100/0, 90/10, 70/30); ablation variant.
+- **Dependent:** latency (mean, SD, p50, p95, p99); throughput; CPU %; RAM; disk and index size;
+  correctness (row count and result hash); integrity and access-control outcomes.
+- **Controlled:** laptop and power mode, container limits, software versions and image digests,
+  data and seed 20261127, query text, run protocol, run order (shuffled with the seed).
+
+## 5. Workloads (N03)
+
+| ID | Workload | Experiment | Parameters |
+|---|---|---|---|
+| W1 | The six queries, one client | E1, E2, E6 | Article's literal values (Table 3), for comparability |
+| W2 | The six queries, 1/4/8/16/32 closed-loop clients | E3 | Seeded random parameter pools |
+| W3 | Mixed 90/10 and 70/30: reads = the six queries; writes = 50% insert an order with 1–5 items, 50% decrement one product's stock | E4 | Seeded pools; 8 clients |
+| W4 | Integrity test cases (invalid inserts and updates) | E7 | Fixed list of cases |
+| W5 | Access matrix: roles analyst, customer_service, admin × operations | E8 | Fixed list |
+
+**Parameter pools (W2, W3):** for each query parameter, a pool of 20 values that exist in the
+data and return rows at s1–s3, drawn with seed 20261127 before any timing and stored in
+`new/harness/config.yaml`. Each client draws from the pool with seed 20261127 + client number.
+
+**Durability for writes (W3):** PostgreSQL `synchronous_commit=on`, `fsync=on`; MongoDB write
+concern `w:1, j:true`. Both systems use a transaction per order (MongoDB on replica set `rs0`).
+
+## 6. Metrics (N03)
+
+| Metric | Definition | Unit |
+|---|---|---|
+| Latency | Client-side, from sending the query to the last row read into Python (`time.perf_counter_ns`) | ms |
+| Mean, SD | Mean and sample SD (`ddof=1`) of measured warm runs | ms |
+| p50, p95, p99 | `numpy.percentile(x, q, method="linear")`; p99 on the 90 pooled runs, descriptive | ms |
+| Throughput | Successful operations / seconds of the measured window | ops/s |
+| CPU, RAM | Container CPU % (ceiling 400% for 4 CPUs) and memory, sampled every 1 s | %, MB |
+| Disk, index size | `pg_total_relation_size` / `pg_indexes_size`; `dbStats` storageSize / indexSize | MB (1 MB = 1,048,576 bytes) |
+| Correctness | Row count and SHA-256 of the sorted result keys equal to the reference | pass/fail |
+
+## 7. Run protocol, outliers and stopping rules
+
+- **Single-client runs (E1, E2, E6):** restart the container → 1 cold run → 5 warm-up runs
+  (kept, flagged) → 30 measured runs. 3 sessions, configuration order shuffled by the seed.
+- **Concurrency and mixed runs (E3, E4):** 10 s ramp-up (discarded) + 60 s measured window,
+  **5 repetitions** per cell. Decided 28 Nov 2026.
+- **No run is deleted.** Failed runs (ok = false) are counted and excluded from latency
+  statistics. A sensitivity analysis with and without IQR outliers may be reported, both ways.
+- A session whose coefficient of variation exceeds 15% for a query is repeated once; both
+  sessions are kept and reported.
+- No extra runs are added after looking at results.
+- **Optional stage s4** is attempted only if, by 8 Dec, a trial shows generation + load under
+  2 hours and at least 40 GB of disk would remain free. Otherwise it is dropped and reported.
+- Correctness tests (N07, N09) must pass before any timed run.
+
+## 8. Statistics plan (N18)
+
+- Unit of analysis: measured warm runs; session-level medians also reported, because
+  consecutive runs are not fully independent.
+- Comparison of two configurations: Mann-Whitney U, two-sided, α = 0.05.
+- Effect size: Cliff's delta (|δ| < 0.147 negligible, < 0.33 small, < 0.474 medium, else large).
+- Bootstrap 95% CI (10,000 resamples, seed 20261127) for medians and the ratio of medians.
+- Holm correction within each family: (1) Mongo-optimised vs Mongo-baseline, (2) Mongo-optimised
+  vs PG-tuned, (3) PG-tuned vs PG-default, (4) each ablation variant vs full Mongo-optimised.
+- Throughput (E3, E4): 5 repetitions, mean and range; no significance test.
+- No difference is called significant without the matching test. Non-supported hypotheses are
+  reported as clearly as supported ones.
+
+## 9. Fairness rules (handover 4.3)
+
+Same machine, data, seed and workload for all four configurations; only the variable under test
+changes. All settings recorded. Docker on WSL2 differs from the article's native Windows 10, so
+ratios, not absolute times, are compared with the article. Same durability settings for writes.
+All raw timings kept. Real measurements only; no simulated or adjusted numbers.
+
+## 10. Deviations
+
+None yet.
