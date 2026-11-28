@@ -39,3 +39,7 @@ questions. Never delete entries; add corrections as new entries.
 - `pg-default`, `pg-tuned` and `mongo` all start healthy through `switch.ps1`; only one runs
   at a time. Smoke test connects to both. Settings verified with `pg_settings` (every
   compose value shows source "command line") and WiredTiger cache = 2560 MB.
+- Drafted `docs/prereg.md` (N02, N03 workloads and metrics, N18 statistics plan). Decisions:
+  PG-tuned may also store the gross order total; select_test6 uses the customer's home country;
+  "gap closed" = 95% bootstrap CI of the median ratio includes or lies below 1.0; 5 repetitions
+  for E3/E4. Reviewed by Shireen and Bryan; tagged `prereg-v1`.

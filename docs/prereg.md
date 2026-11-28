@@ -1,8 +1,8 @@
 # Pre-registration v1 — Tech New experiments (N02, N03, N18)
 
-**Status:** DRAFT for group review. Becomes binding when tagged `prereg-v1`, before the first
-timed run (E1 starts 6 Dec 2026).
-**Author:** Che Hui. **Reviewers:** Shireen, Bryan.
+**Status:** Version 1, reviewed by Shireen and Bryan, frozen as Git tag `prereg-v1` on
+28 Nov 2026, before any timed run (E1 starts 6 Dec 2026).
+**Author:** Che Hui. **Reviewed by:** Shireen, Bryan.
 **Rule:** nothing in this file is changed after the tag. Changes go in section 10 (Deviations)
 of a new version `prereg-v2`, with date and reason.
 
