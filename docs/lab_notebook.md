@@ -102,3 +102,33 @@ questions. Never delete entries; add corrections as new entries.
   (`t0lit`).
 - Ran `python -m new.analysis.stats smoke` on the 5-run smoke files to check the whole path:
   works, wrote `results/processed/stats_smoke.csv`. **Test data, 5 runs: not results.**
+- N12/N13 harness (evening): wrote `new/harness/pools.py` (+ `config.yaml`), `load.py`,
+  `concurrent.py` (E3), `mixed.py` + `writes.py` (E4) and `new/analysis/throughput.py`.
+  Details in `new/harness/README.md`. Fixed `queries.py`: the MongoDB select_test4 dates were
+  hard-coded, so pools could not move them; they now come from the literal set (identical for
+  the Table 3 values).
+- Interpretations where the prereg is not specific (not deviations): (1) a pool entry is one
+  parameter set per query (only the data-selecting parameter varies, others stay at Table 3),
+  each checked to return rows on PG-default in every stage; q2 has 17 and q5 5 distinct values
+  on test data, so those pools hold all of them; (2) in E3 each client picks one of the six
+  queries uniformly at random per operation (a mixed read stream per cell, so a cell is
+  10 s + 60 s; per-query cells would take about 35 h); (3) the 10 s ramp-up = all clients start
+  together and the first 10 s are discarded; operations that end after the window are `tail`,
+  not counted; (4) an E4 "order" also decrements its items' stock in the same transaction
+  (`new/design/mongo_opt.md` 6, applied to all four configurations); (5) E4 includes 100/0 as the
+  in-experiment baseline (prereg section 4 lists 100/0 as a level); MongoDB E4 runs on `mongo-rs`
+  for reads and writes.
+- Changed during the smoke test: stock decrements first had a "not below 0" guard; on test data
+  651 of 769 stock writes became no-ops within 7 s because the 20 pool products (stock 0–100)
+  ran out. Removed the guard (the schema has no CHECK on stock) so every write does the same
+  work; E4 undoes every change after each repetition anyway. The guarded file is kept.
+- `rs.initiate` run once on the shared MongoDB volume (`rs0`, member `localhost:27017`,
+  PRIMARY). The standalone `mongo` service still starts on the same volume.
+- Smoke test on test data (`smoke_e3`, `smoke_e4`; short windows, 1 rep; one full 10 s + 60 s
+  cell): all four configurations, 1–32 clients and 0/10/30% writes, 0 failed operations, every
+  E4 repetition restored the data exactly. MongoDB transactions retried up to 17 times under
+  write conflicts on the 20 hot products (PostgreSQL waits on row locks, 1 attempt). Host CPU
+  63–75% from 4 clients up (clients share the laptop with the database; limitation for the
+  report). **Test data: not results.**
+- Tests: `new/tests/test_load.py` (20 tests, written by a Claude subagent and checked here) and
+  the CSV-schema test now accepts the load-harness columns. Whole suite: 119 passed, 1 skipped.

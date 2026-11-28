@@ -1,0 +1,327 @@
+_comment: Parameter pools for E3/E4 (docs/prereg.md section 5). Written by new/harness/pools.py before
+  any timing; never edit by hand.
+pools:
+  t0:
+    built_from:
+    - t0
+    seed: 20261127
+    size: 20
+    candidates:
+      q1: 69
+      q2: 17
+      q3: 400
+      q4: 24
+      q5: 5
+      q6: 119
+    reads:
+      q1:
+      - city: South Sheena
+      - city: Davisberg
+      - city: South Philip
+      - city: Howellbury
+      - city: Goodfurt
+      - city: South Tammyburgh
+      - city: North Thomasbury
+      - city: Lake Janeview
+      - city: East Joeview
+      - city: New Paigefurt
+      - city: Staceytown
+      - city: South James
+      - city: Cookehaven
+      - city: New Tyronefort
+      - city: Carterton
+      - city: New Henryborough
+      - city: South Crystal
+      - city: New Rachael
+      - city: Castilloside
+      - city: North Evanside
+      q2:
+      - brand_prefix: K
+      - brand_prefix: D
+      - brand_prefix: A
+      - brand_prefix: B
+      - brand_prefix: J
+      - brand_prefix: P
+      - brand_prefix: W
+      - brand_prefix: M
+      - brand_prefix: F
+      - brand_prefix: L
+      - brand_prefix: S
+      - brand_prefix: R
+      - brand_prefix: G
+      - brand_prefix: H
+      - brand_prefix: T
+      - brand_prefix: E
+      - brand_prefix: C
+      q3:
+      - categories:
+        - Defense
+        - Fight
+        - Film
+        - Single
+        - Sport
+      - categories:
+        - Film
+        - Over
+        - Single
+        - Way
+        - Yourself
+      - categories:
+        - Audience
+        - By
+        - Cultural
+        - Detail
+        - Speak
+      - categories:
+        - Film
+        - Item
+        - Personal
+        - Shoulder
+        - Total
+      - categories:
+        - Baby
+        - By
+        - Over
+        - Party
+        - These
+      - categories:
+        - By
+        - Defense
+        - Five
+        - Provide
+        - Shoulder
+      - categories:
+        - Apply
+        - Baby
+        - Party
+        - These
+        - Way
+      - categories:
+        - Baby
+        - Cultural
+        - Owner
+        - Theory
+        - Yourself
+      - categories:
+        - Defense
+        - Others
+        - Speak
+        - These
+        - Yourself
+      - categories:
+        - Cultural
+        - Fight
+        - Film
+        - Including
+        - Provide
+      - categories:
+        - Apply
+        - Defense
+        - Over
+        - Sport
+        - Way
+      - categories:
+        - Audience
+        - Party
+        - Provide
+        - Speak
+        - Sport
+      - categories:
+        - Exactly
+        - Item
+        - Owner
+        - Single
+        - Speak
+      - categories:
+        - Fight
+        - Film
+        - Owner
+        - Party
+        - Provide
+      - categories:
+        - Baby
+        - Including
+        - Provide
+        - Sport
+        - Yourself
+      - categories:
+        - Detail
+        - Exactly
+        - Fight
+        - Others
+        - Production
+      - categories:
+        - Audience
+        - Baby
+        - Defense
+        - Shoulder
+        - Speak
+      - categories:
+        - Cultural
+        - Including
+        - Item
+        - Personal
+        - Shoulder
+      - categories:
+        - By
+        - Cultural
+        - Factor
+        - Shoulder
+        - Total
+      - categories:
+        - Detail
+        - Including
+        - Personal
+        - Provide
+        - These
+      q4:
+      - date_from: '2024-06-01'
+        date_to: '2025-05-31'
+      - date_from: '2025-10-01'
+        date_to: '2026-09-30'
+      - date_from: '2024-11-01'
+        date_to: '2025-10-31'
+      - date_from: '2024-01-01'
+        date_to: '2024-12-31'
+      - date_from: '2024-07-01'
+        date_to: '2025-06-30'
+      - date_from: '2024-05-01'
+        date_to: '2025-04-30'
+      - date_from: '2025-12-01'
+        date_to: '2026-11-30'
+      - date_from: '2025-05-01'
+        date_to: '2026-04-30'
+      - date_from: '2025-06-01'
+        date_to: '2026-05-31'
+      - date_from: '2024-10-01'
+        date_to: '2025-09-30'
+      - date_from: '2025-07-01'
+        date_to: '2026-06-30'
+      - date_from: '2025-02-01'
+        date_to: '2026-01-31'
+      - date_from: '2025-08-01'
+        date_to: '2026-07-31'
+      - date_from: '2024-04-01'
+        date_to: '2025-03-31'
+      - date_from: '2025-04-01'
+        date_to: '2026-03-31'
+      - date_from: '2024-09-01'
+        date_to: '2025-08-31'
+      - date_from: '2024-12-01'
+        date_to: '2025-11-30'
+      - date_from: '2025-09-01'
+        date_to: '2026-08-31'
+      - date_from: '2024-08-01'
+        date_to: '2025-07-31'
+      - date_from: '2025-01-01'
+        date_to: '2025-12-31'
+      q5:
+      - rating_below: 3
+      - rating_below: 5
+      - rating_below: 6
+      - rating_below: 4
+      - rating_below: 2
+      q6:
+      - country: Uzbekistan
+        payment: Cash on Delivery
+      - country: Antigua and Barbuda
+        payment: PayPal
+      - country: India
+        payment: Credit Card
+      - country: Rwanda
+        payment: PayPal
+      - country: Antarctica (the territory South of 60 deg S)
+        payment: Cash on Delivery
+      - country: Saint Barthelemy
+        payment: PayPal
+      - country: Benin
+        payment: Cash on Delivery
+      - country: Finland
+        payment: Cash on Delivery
+      - country: Saint Barthelemy
+        payment: Bank Transfer
+      - country: Finland
+        payment: PayPal
+      - country: Samoa
+        payment: PayPal
+      - country: Taiwan
+        payment: Credit Card
+      - country: Antarctica (the territory South of 60 deg S)
+        payment: PayPal
+      - country: Armenia
+        payment: PayPal
+      - country: Liechtenstein
+        payment: Credit Card
+      - country: Rwanda
+        payment: Credit Card
+      - country: South Africa
+        payment: PayPal
+      - country: Nauru
+        payment: Cash on Delivery
+      - country: Mauritius
+        payment: Credit Card
+      - country: Cameroon
+        payment: Bank Transfer
+    writes:
+      customers:
+      - customerID: 6
+        email: jenniferfox@example.net
+      - customerID: 53
+        email: hudsonmark@example.net
+      - customerID: 78
+        email: tinamartinez@example.net
+      - customerID: 79
+        email: ydavies@example.net
+      - customerID: 110
+        email: otaylor@example.com
+      - customerID: 116
+        email: jamesriley@example.com
+      - customerID: 121
+        email: aliciathompson@example.net
+      - customerID: 124
+        email: chadmendez@example.org
+      - customerID: 143
+        email: acoleman@example.org
+      - customerID: 169
+        email: amandahamilton@example.org
+      - customerID: 178
+        email: dpeters@example.org
+      - customerID: 195
+        email: stacy30@example.com
+      - customerID: 230
+        email: patrick91@example.org
+      - customerID: 291
+        email: robertharding@example.net
+      - customerID: 299
+        email: alexander23@example.org
+      - customerID: 322
+        email: hayestheresa@example.net
+      - customerID: 336
+        email: scline@example.net
+      - customerID: 357
+        email: vtrevino@example.com
+      - customerID: 376
+        email: daniel23@example.org
+      - customerID: 392
+        email: pcompton@example.com
+      products:
+      - 12
+      - 14
+      - 45
+      - 80
+      - 83
+      - 87
+      - 88
+      - 126
+      - 136
+      - 146
+      - 177
+      - 197
+      - 216
+      - 247
+      - 249
+      - 260
+      - 330
+      - 339
+      - 385
+      - 490

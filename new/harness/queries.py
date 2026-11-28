@@ -37,8 +37,11 @@ LITERALS = {
 
 def build_queries(L):
     """Build the query dict for a set of literal values (default: Table 3)."""
-    DATE_FROM = datetime(2024, 1, 1)       # the article's datetime(2024, 1, 1)
-    DATE_TO = datetime(2024, 12, 31)       # midnight, like BETWEEN ... '2024-12-31' on a timestamp
+    # Table 3: datetime(2024, 1, 1) .. datetime(2024, 12, 31). Taken from the literal set so that
+    # parameter pools (E3, E4) move the MongoDB window too; midnight, like BETWEEN ... 'date' on
+    # a PostgreSQL timestamp.
+    DATE_FROM = datetime.fromisoformat(L["date_from"])
+    DATE_TO = datetime.fromisoformat(L["date_to"])
 
 
     def _sql_list(values):

@@ -12,7 +12,8 @@ import pytest
 
 from new.analysis.summarise import pctl, session_medians, summarise
 from new.harness.queries import LITERALS, QUERIES, QUERY_IDS
-from new.harness.runner import COLS, CONTAINER, DB_SUFFIX, db_name
+from new.harness.load import LOAD_COLS
+from new.harness.runner import COLS,CONTAINER, DB_SUFFIX, db_name
 
 REPO = Path(__file__).resolve().parents[2]
 CONFIGS = ["pg_default", "pg_tuned", "mongo_base", "mongo_opt"]
@@ -102,9 +103,13 @@ def test_runner_csv_schema():
     for path in _latest("*/*.csv"):
         with open(path, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
-            assert reader.fieldnames == COLS, path.name
+            if reader.fieldnames == LOAD_COLS:      # written by load.py (E3/E4)
+                phases = {"rampup", "measured", "tail"}
+            else:                                   # written by runner.py
+                assert reader.fieldnames == COLS, path.name
+                phases = {"cold", "warmup", "measured"}
             for r in reader:
-                assert r["phase"] in {"cold", "warmup", "measured"}
+                assert r["phase"] in phases, path.name
                 assert r["ok"] in {"0", "1"}
                 assert float(r["latency_ms"]) > 0
                 if r["ok"] == "0":

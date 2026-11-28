@@ -138,15 +138,16 @@ def make_cold(config, dbname, drop_cache):
     return wait_ready(config, dbname), dropped
 
 
-def environment(config, h, args):
-    """Facts for the .meta.json: code version, machine, container, database settings."""
+def environment(config, h, args, container=None):
+    """Facts for the .meta.json: code version, machine, container, database settings.
+    ``container`` overrides the default (E4 runs MongoDB on ``mongo-rs``)."""
     def safe(f):
         try:
             return f()
         except Exception as e:
             return f"unavailable: {e}"
 
-    container = CONTAINER[config]
+    container = container or CONTAINER[config]
     meta = {
         "git_commit": safe(lambda: sh("git", "-C", str(REPO), "rev-parse", "HEAD")),
         "git_dirty": safe(lambda: bool(sh("git", "-C", str(REPO), "status", "--porcelain"))),
