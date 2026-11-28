@@ -69,3 +69,11 @@ questions. Never delete entries; add corrections as new entries.
   Note: `python -I` ignores PYTHONUTF8, so use `-X utf8` with `-I`.
 - A first test run was cut off when `switch.ps1 mongo` was run in another window and stopped
   pg-default mid-run; rerun was clean.
+- N08: wrote `new/harness/queries.py` (all four configurations), `runner.py`, `plans.py` and
+  `new/analysis/summarise.py`. Built `ecom_t0_tuned` from `ecom_t0` with `pg_tuned_indexes.sql`:
+  first run of the N04 script on real rows, `UPDATE 600`, and the sum of `grosstotal`
+  (4,991,024.95) equals the migrated MongoDB sum.
+- N08 smoke test on test data (5 runs, cold start, all four configurations): no failures, row
+  counts agree across configurations, `--drop-os-cache` works on Docker Desktop, plans saved.
+  Mongo-baseline select_test5 with the adapted `$lookup` returns the same 352 products as SQL.
+  Test data only: the times are not results.

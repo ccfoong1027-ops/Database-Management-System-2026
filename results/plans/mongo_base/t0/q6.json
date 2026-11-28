@@ -1,0 +1,151 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "ecom_t0.orders",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "paymentMethod": {
+              "$eq": "PayPal"
+            }
+          },
+          "queryHash": "3E49F2E6",
+          "planCacheKey": "3E49F2E6",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "PROJECTION_DEFAULT",
+            "transformBy": {
+              "_id": 1,
+              "customer.email": 1,
+              "customer.firstName": 1,
+              "customer.secondName": 1,
+              "orderDate": 1,
+              "paymentMethod": 1,
+              "totalAmount": 1
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "paymentMethod": {
+                  "$eq": "PayPal"
+                }
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "customers",
+        "as": "cust",
+        "localField": "customer.email",
+        "foreignField": "email",
+        "let": {},
+        "pipeline": [
+          {
+            "$match": {
+              "address.country": {
+                "$eq": "Estonia"
+              }
+            }
+          }
+        ],
+        "unwinding": {
+          "preserveNullAndEmptyArrays": false
+        }
+      }
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "orderDate": -1
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": true,
+        "orderDate": true,
+        "paymentMethod": true,
+        "totalAmount": true,
+        "customer": {
+          "firstName": true,
+          "secondName": true
+        },
+        "country": "$cust.address.country"
+      }
+    }
+  ],
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "command": {
+    "aggregate": "orders",
+    "pipeline": [
+      {
+        "$match": {
+          "paymentMethod": "PayPal"
+        }
+      },
+      {
+        "$lookup": {
+          "from": "customers",
+          "localField": "customer.email",
+          "foreignField": "email",
+          "as": "cust"
+        }
+      },
+      {
+        "$unwind": "$cust"
+      },
+      {
+        "$match": {
+          "cust.address.country": "Estonia"
+        }
+      },
+      {
+        "$sort": {
+          "orderDate": -1
+        }
+      },
+      {
+        "$project": {
+          "orderDate": 1,
+          "customer.firstName": 1,
+          "customer.secondName": 1,
+          "country": "$cust.address.country",
+          "paymentMethod": 1,
+          "totalAmount": 1
+        }
+      }
+    ],
+    "explain": true,
+    "allowDiskUse": true,
+    "lsid": {
+      "id": "b\"\\xda\\x17t\\xe8\\x0e\\xa5@\\xbc\\xb6\\xedH\\xa7D7\\x1f'\""
+    },
+    "$db": "ecom_t0"
+  },
+  "ok": 1.0
+}

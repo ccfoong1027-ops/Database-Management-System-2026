@@ -1,0 +1,127 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecom_t0.products",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "$and": [
+        {
+          "price": {
+            "$lte": 300
+          }
+        },
+        {
+          "price": {
+            "$gte": 100
+          }
+        },
+        {
+          "brand.brandName": {
+            "$regex": "^A"
+          }
+        }
+      ]
+    },
+    "queryHash": "1409FC4B",
+    "planCacheKey": "1409FC4B",
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "price": {
+              "$lte": 300
+            }
+          },
+          {
+            "price": {
+              "$gte": 100
+            }
+          },
+          {
+            "brand.brandName": {
+              "$regex": "^A"
+            }
+          }
+        ]
+      },
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 10,
+    "executionTimeMillis": 5,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 500,
+    "executionStages": {
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "price": {
+              "$lte": 300
+            }
+          },
+          {
+            "price": {
+              "$gte": 100
+            }
+          },
+          {
+            "brand.brandName": {
+              "$regex": "^A"
+            }
+          }
+        ]
+      },
+      "nReturned": 10,
+      "executionTimeMillisEstimate": 0,
+      "works": 501,
+      "advanced": 10,
+      "needTime": 490,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "direction": "forward",
+      "docsExamined": 500
+    },
+    "allPlansExecution": []
+  },
+  "command": {
+    "find": "products",
+    "filter": {
+      "brand.brandName": {
+        "$regex": "^A"
+      },
+      "price": {
+        "$gte": 100,
+        "$lte": 300
+      }
+    },
+    "$db": "ecom_t0"
+  },
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "ok": 1.0
+}
