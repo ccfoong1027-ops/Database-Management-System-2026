@@ -22,6 +22,17 @@ questions. Never delete entries; add corrections as new entries.
   (`customerOrder.totalAmount` and `orders.totalAmount`); MongoDB orders identify the
   customer by name and email, not by ID, and embed the shipping address city and country.
 - Created the Python environment and installed `requirements.txt`.
+- **Correction (data source):** the latest Zenodo Readme (record 18450184) says only the latest
+  version reproduces the published results; earlier versions are preliminary. Switched from
+  version 1 (`generate_data_v4.py`) to the latest (`generate_data_v6.py`); Shireen's guide updated
+  (six fixes: the five before plus dropping the MongoDB `review` collection).
+- Compared Table 3 of the article with the latest generator and schema: select_test5 (MongoDB)
+  looks up `productID` but reviews store `product.productID`; select_test6 (MongoDB) filters on
+  `paymentMethod.methodName` and `customer.address.country`, which do not exist (payment method is a
+  string; orders only hold `shippingAddress.country`); select_test6 (SQL) joins `a.cityID`, which
+  the `address` table does not have. The latest generator also picks product categories separately
+  for PostgreSQL and MongoDB (affects select_test3). select_test4 sums unitPrice x quantity without
+  discount, so it differs from the stored `totalAmount` (which subtracts discount).
 - Set up this repository: layout, Docker compose file, README, NOTICE, environment record.
 - Created `docker/.env` locally (generated passwords, git-ignored). First start of
   `pg-default` created volume `seg2102_pgdata`; `mongo` created `seg2102_mongodata`.

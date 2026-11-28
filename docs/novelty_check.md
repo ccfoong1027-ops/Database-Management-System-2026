@@ -96,9 +96,9 @@ Checklist for each paper kept:
 
 ## 4. Notes from inspecting the base article's data (28 Nov 2026)
 
-- Both the PostgreSQL schema (`customerOrder.totalAmount`) and the MongoDB orders
-  (`totalAmount`) already store the order total. "Store the total at write time" is therefore
-  not new by itself; the point to check is whether the article's select_test4 recomputes the
-  total instead of using the stored value.
+- Both systems store `totalAmount` per order, but it subtracts item discounts. The article's
+  select_test4 computes a different total (sum of unitPrice x quantity, no discount), so the stored
+  value cannot replace it. Storing that gross total at write time (computed pattern) is therefore
+  still a real optimisation for Mongo-optimised (corrected 28 Nov after reading Table 3).
 - MongoDB orders refer to the customer by name and email (no customer ID) and embed the
   shipping address city and country.

@@ -55,8 +55,8 @@ runs while timing.
 
 ## Data source
 
-Zenodo version 1, record 18084839 (doi: 10.5281/zenodo.18084839, CC BY 4.0),
-generator `generate_data_v4.py`. Details in `docs/data.md`.
+Zenodo latest version, record 18450184 (doi: 10.5281/zenodo.18450184, CC BY 4.0),
+generator `generate_data_v6.py`. Details in `docs/data.md`.
 
 ## Differences from the base article
 

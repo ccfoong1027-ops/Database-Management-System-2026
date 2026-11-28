@@ -21,8 +21,10 @@ PostgreSQL and MongoDB in E-Commerce: An Empirical Study of Filtering and Analyt
 *Big Data and Cognitive Computing*, vol. 10, no. 2, Art. no. 66, 2026,
 doi: [10.3390/bdcc10020066](https://doi.org/10.3390/bdcc10020066).
 
-Data generator, schema and published results: Zenodo, **version 1**,
-doi: [10.5281/zenodo.18084839](https://doi.org/10.5281/zenodo.18084839) (CC BY 4.0).
+Data generator, schema and published results: Zenodo, **latest version** (record 18450184),
+doi: [10.5281/zenodo.18450184](https://doi.org/10.5281/zenodo.18450184), concept doi
+10.5281/zenodo.18084838 (CC BY 4.0). The authors' Readme says only the latest version reproduces
+the published results; the article text cites the first version (10.5281/zenodo.18084839).
 See [NOTICE.md](NOTICE.md) for attribution and the changes we made.
 
 ## Repository layout
