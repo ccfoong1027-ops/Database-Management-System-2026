@@ -132,3 +132,7 @@ questions. Never delete entries; add corrections as new entries.
   report). **Test data: not results.**
 - Tests: `new/tests/test_load.py` (20 tests, written by a Claude subagent and checked here) and
   the CSV-schema test now accepts the load-harness columns. Whole suite: 119 passed, 1 skipped.
+- Report Section 4: wrote `docs/section4_outline.md`, mapping tracker tasks R44–R59 (Report tab)
+  to the repo evidence, with what can be written now (R44–R46, R49–R51, R53–R55), what needs the
+  data (R47 after the Lit Review articles, R48 from `docs/data.md`, R52, R56, R57) and what needs
+  the runs (R58, R59). Che Hui writes the prose.

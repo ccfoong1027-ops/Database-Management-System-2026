@@ -36,7 +36,7 @@ base/          base-article reproduction (Shireen)
 new/           enhancement: design, migration, harness, experiments, analysis (Che Hui)
 results/       raw/ (every timing file, never edited), processed/, plans/
 figures/       generated figures (from scripts only)
-docs/          environment.md, lab_notebook.md, data.md, prereg.md
+docs/          environment.md, lab_notebook.md, data.md, prereg.md, section4_outline.md
 scripts/       small helper scripts (smoke test)
 ```
 
@@ -83,6 +83,7 @@ Database services (only one runs at a time while timing):
 | [docs/environment.md](docs/environment.md) | Hardware, versions, image digests, verified database settings |
 | [docs/novelty_check.md](docs/novelty_check.md) | Literature search log and what is (not) new |
 | [docs/lab_notebook.md](docs/lab_notebook.md) | Dated record of work and findings |
+| [docs/section4_outline.md](docs/section4_outline.md) | Report Section 4 (Methodology) evidence outline: R44–R59 mapped to repo files |
 | [new/README.md](new/README.md) | Enhancement code: designs, migration, harness, tests |
 
 ## Tests
