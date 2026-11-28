@@ -49,3 +49,13 @@ questions. Never delete entries; add corrections as new entries.
   are valid SQL. **Confirmed** that the article's printed select_test6 fails on the published
   schema: `ERROR: column a.cityid does not exist`. Plans and index use still to be checked on
   real data after 3 Dec.
+- N05: wrote `new/design/mongo_opt.md`, `mongo_opt_indexes.js`, `mongo_opt_queries.js`. Decision:
+  build Mongo-optimised from PostgreSQL (baseline customers have no customerID, order items have
+  no productID, and baseline categories differ from PostgreSQL's), so PG-default, PG-tuned and
+  Mongo-optimised hold the same logical data. Mongo-baseline stays as generated.
+- N05 test (`new/tests/mongo_opt_schema_check.js`, throwaway database `schema_check_opt`, dropped
+  afterwards): all six queries return the expected rows; select_test1, 2 and 5 are covered
+  (0 documents examined); select_test4 and 6 use their indexes; select_test6 needs no in-memory
+  sort. WARN: on 9 sample products the planner chose the select_test2 brand index for
+  select_test3; the intended index gives the same rows with hint(). Recheck with explain on real
+  data after 3 Dec.
