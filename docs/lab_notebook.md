@@ -246,3 +246,26 @@ questions. Never delete entries; add corrections as new entries.
   mains power, 124 GB free), all four configurations ran with cold restarts, no errors;
   restart logic checked (done cells skipped; planted half file kept as `.incomplete`, cell
   re-run); summarise/stats/resources read the output correctly. Ready for the real E1.
+- **E1 (N10) run**, 07:09–10:10 UTC (`new/experiments/e1.py`, log
+  `results/raw/e1/*_e1_log.txt`, schedule `*_schedule.json`). Preflight passed (127 passed,
+  1 skipped; equivalence s1–s3 50 passed, 1 xfailed each; mains power). All 36 cells completed,
+  no runner failure, no `.incomplete` file. Mongo-baseline cells took 12/21/22 min (s1/s2/s3),
+  all others under 1.5 min. **Timeouts (D3):** Mongo-baseline select_test5 and select_test6
+  timed out in the cold run at s2 and s3 in all three sessions (12 events), so those 4 cells are
+  reported as "not completed within 600 s" and not tested. Nothing else timed out.
+  Raw: 110 files, 1.6 MB. Analysis: `summary_e1.csv`, `session_medians_e1.csv`,
+  `stats_e1.csv`, `resources_e1.csv` in `results/processed/`.
+  Results (ratio = median a / median b, 95% bootstrap CI; Holm within family):
+  - Family 1 (Mongo-optimised vs Mongo-baseline): 14 cells tested, 13 significant, all in
+    favour of Mongo-optimised. s1 ratios 0.57–0.82 for q1–q4 (q3 0.82 [0.75, 0.99] not
+    significant after Holm, negligible), q5 0.001 and q6 0.002 (Mongo-baseline 15.3 s and
+    4.2 s median at s1). s2 0.21–0.47, s3 0.11–0.49. The gain grows with the stage.
+  - Family 2 (Mongo-optimised vs PG-tuned): 18 tested, 15 significant. PG-tuned is faster in
+    most cells (ratios 1.3–4.4). Gap closed (CI covers or is below 1) only for q6 at s1
+    (1.25 [0.96, 1.70]), s2 (0.81, Mongo-optimised faster) and s3 (0.58, faster), and q5 at s3
+    (1.00 [0.92, 1.13]).
+  - Family 3 (PG-tuned vs PG-default): 18 tested, 18 significant. PG-tuned faster in 14 cells
+    (s2/s3 ratios down to 0.09); slower in 4: s1 q3 1.03 (small), s1 q5 1.27, s1 q6 1.41
+    (small), s3 q5 1.29 (medium). To look into with plans before the write-up.
+  - Resources (E5 data from the same runs): Mongo-baseline used the most CPU time per cell
+    (cell medians about 116–121% CPU, up to 3 cores); see `resources_e1.csv`.
