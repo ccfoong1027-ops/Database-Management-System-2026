@@ -109,7 +109,7 @@ def _latest(pattern):
 
 def test_runner_csv_schema():
     for path in _latest("*/*.csv"):
-        if path.name.endswith(".resources.csv") or path.parent.name == "index_order":
+        if path.name.endswith(".resources.csv") or path.parent.name in ("index_order", "pg_diag"):
             continue                     # monitor output / N05 design tuning: own schemas
         with open(path, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
