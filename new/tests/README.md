@@ -38,3 +38,8 @@ up): `python -m new.harness.equivalence --config <config> --stage <stage>`.
 ## E3/E4 harness tests (28 Nov 2026)
 
 `test_load.py`: 20 passed. Whole suite (`t0`): **119 passed, 1 skipped**.
+
+## Real data and E5 monitor (29 Nov 2026)
+
+`EQ_STAGE=s1`, `s2`, `s3`: 50 passed, 1 xfailed each (Mongo-baseline select_test3).
+Whole suite (`t0`): **126 passed, 1 skipped** (adds `test_monitor.py` and the D3 timeout test).
