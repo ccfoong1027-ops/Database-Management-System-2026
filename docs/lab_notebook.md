@@ -294,3 +294,8 @@ questions. Never delete entries; add corrections as new entries.
     select_test5 at s1 stayed slower on PG-tuned (8.2 vs 6.7 ms; execution 7.9 vs 5.8) although
     its index-only scan takes 1.4 ms with 0 heap fetches; the extra time is in the join and
     aggregate and is not explained further at this size.
+- **Decision (Che Hui, 29 Nov):** E1 is reported as measured; PG-tuned is not re-tuned and no
+  prereg-v3 is made for this. The lost parallel plan at s3 select_test5 is reported as a
+  limitation (Section 4.6) and the diagnostic numbers (78 vs 96 ms execution) as an exploratory
+  observation, outside the pre-registered tests, in the results/discussion; "include parallel
+  cost settings in the tuning design" goes into future work.
