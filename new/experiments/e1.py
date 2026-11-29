@@ -47,6 +47,16 @@ ALL_SERVICES = ["pg-default", "pg-tuned", "mongo", "mongo-rs", "mongo-auth"]
 COMPOSE = ["docker", "compose", "-f", "docker/compose.yaml", "--env-file", "docker/.env"]
 
 
+def keep_awake():
+    """Ask Windows not to idle-sleep while this process runs (ES_CONTINUOUS |
+    ES_SYSTEM_REQUIRED). Ends with the process; changes no settings. A closed lid still sleeps."""
+    try:
+        import ctypes
+        return bool(ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001))
+    except Exception:
+        return False
+
+
 def schedule(sessions, stages, configs=CONFIGS, seed=SEED):
     """[(session, config, stage), ...] in run order."""
     out = []
@@ -144,7 +154,8 @@ def main(argv=None):
         {"seed": SEED, "rule": "per session: configs shuffled with Random(seed + session); "
          "each config runs the stages in order", "runs": a.runs, "warmup": a.warmup,
          "schedule": plan}, indent=1), encoding="utf-8")
-    log(f"E1 start: {len(plan)} cells, runs={a.runs}, warmup={a.warmup}, exp={a.exp}")
+    log(f"E1 start: {len(plan)} cells, runs={a.runs}, warmup={a.warmup}, exp={a.exp}, "
+        f"keep-awake={keep_awake()}")
     if not a.skip_preflight:
         preflight(stages, log)
     current = None
