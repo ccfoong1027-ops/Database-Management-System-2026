@@ -7,11 +7,11 @@ Prepared by Shireen, branch `tech-base`. Drafted with an AI assistant (Claude); 
 - Zenodo latest version, record 18450184 (doi 10.5281/zenodo.18450184, concept doi 10.5281/zenodo.18084838), CC BY 4.0. The article cites the first version (10.5281/zenodo.18084839); the authors' Readme says only the latest version reproduces the published results.
 - MD5 checksums, all verified:
 
-| File | MD5 |
-|---|---|
-| generate_data_v6.py | 2248ab4f40a24376693a82896bb1ceb2 |
-| ecommerceDB_postgre.sql | 708840c95a6259a777a3a0f272effcfe |
-| Readme.md | b92a916d21aba961721a286ce8eae6ac |
+| File                               | MD5                              |
+| ---------------------------------- | -------------------------------- |
+| generate_data_v6.py                | 2248ab4f40a24376693a82896bb1ceb2 |
+| ecommerceDB_postgre.sql            | 708840c95a6259a777a3a0f272effcfe |
+| Readme.md                          | b92a916d21aba961721a286ce8eae6ac |
 | indexed_validation_section_6_5.zip | 371c4a237eb5c296f8c5b66ad9e1b426 |
 
 ## 2. Settings
@@ -33,41 +33,47 @@ The original is kept unchanged. Changes 1-6 are from the data guide; change 7 is
 
 ## 4. Counts per stage
 
-| Stage | Products | Customers | Orders | Reviews | Order items (PG = Mongo) | Table 2 order items |
-|---|---|---|---|---|---|---|
-| I | 5,000 | 5,000 | 9,000 | 30,000 | 48,963 | 49,474 (-1.0%) |
-| II | 100,000 | 100,000 | 100,000 | 100,000 | 551,199 | 549,417 (+0.3%) |
-| III | 300,000 | 300,000 | 300,000 | 300,000 | 1,651,125 | 1,646,921 (+0.26%) |
+| Stage | Products | Customers | Orders  | Reviews | Order items (PG = Mongo) | Table 2 order items |
+| ----- | -------- | --------- | ------- | ------- | ------------------------ | ------------------- |
+| I     | 5,000    | 5,000     | 9,000   | 30,000  | 48,963                   | 49,474 (-1.0%)      |
+| II    | 100,000  | 100,000   | 100,000 | 100,000 | 551,199                  | 549,417 (+0.3%)     |
+| III   | 300,000  | 300,000   | 300,000 | 300,000 | 1,651,125                | 1,646,921 (+0.26%)  |
 
 Order items are random (1-10 per order), so they cannot match exactly. PostgreSQL and MongoDB agree exactly at every stage.
 
 | Stage | Countries | Cities | Streets | Brands | Categories | Table 2 (countries / cities / streets / brands / categories) |
-|---|---|---|---|---|---|---|
-| I | 10 | 100 | 250 | 130 | 25 | 10 / 100 / 250 / 130 / 25 |
-| II | 82 | 500 | 1,000 | 1,000 | 250 | 100 / 500 / 1,000 / 1,000 / 250 |
-| III | 159 | 1,000 | 2,000 | 2,000 | 250 | 250 / 1,000 / 2,000 / 2,000 / 250 |
+| ----- | --------- | ------ | ------- | ------ | ---------- | ------------------------------------------------------------ |
+| I     | 10        | 100    | 250     | 130    | 25         | 10 / 100 / 250 / 130 / 25                                    |
+| II    | 82        | 500    | 1,000   | 1,000  | 250        | 100 / 500 / 1,000 / 1,000 / 250                              |
+| III   | 159       | 1,000  | 2,000   | 2,000  | 250        | 250 / 1,000 / 2,000 / 2,000 / 250                            |
 
 Distinct countries are below the nominal number because the generator reuses a country when Faker repeats a name (the original code does the same). Unverified: the article's Stage III data may have the same property.
 
 ## 5. Run times
 
-| Stage | Time |
-|---|---|
-| I | 2.1 min |
-| II | 28.4 min |
-| III | 79.6 min |
+| Stage | Time     |
+| ----- | -------- |
+| I     | 2.1 min  |
+| II    | 28.4 min |
+| III   | 79.6 min |
 
 ## 6. Database sizes (MB)
 
-**TODO:** PostgreSQL total size; MongoDB dataSize, storageSize, indexSize, for each stage. Article Section 6.1: PostgreSQL 21.03 / 135.32 / 374.96; MongoDB 5.06 / 93.38 / 249.66.
+| Stage | PostgreSQL total | MongoDB dataSize | MongoDB storageSize | MongoDB indexSize | MongoDB totalSize | Article (PostgreSQL / MongoDB) |
+| ----- | ---------------- | ---------------- | ------------------- | ----------------- | ----------------- | ------------------------------ |
+| I     | 20.56            | 17.35            | 11.48               | 0.75              | 12.23             | 21.03 / 5.06                   |
+| II    | 135.10           | 172.24           | 82.93               | 4.97              | 87.90             | 135.32 / 93.38                 |
+| III   | 388.39           | 516.25           | 250.05              | 14.08             | 264.13            | 374.96 / 249.66                |
+
+MongoDB indexSize is the default `_id` index only. The MongoDB size is compared using totalSize (storageSize + indexSize). Stage I MongoDB size is about 2.4 times the article's value; unexplained. At Stage III MongoDB is 32% smaller than PostgreSQL (article: about 33%).
 
 ## 7. Query adaptations
 
-| Query | Change | Reason |
-|---|---|---|
-| select_test6 (SQL) | Join address -> street -> city | The printed `ci.cityID = a.cityID` fails: `column a.cityid does not exist` (confirmed at all three stages). |
-| select_test5 (MongoDB) | `$lookup` uses `product.productID` | Reviews store the product ID in an embedded `product` document. |
-| select_test6 (MongoDB) | `paymentMethod: "PayPal"`; the customer's home country is reached through `customers` | `paymentMethod` is a plain string and orders have no customer address (pre-registration decision). |
+| Query                  | Change                                                                                | Reason                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| select_test6 (SQL)     | Join address -> street -> city                                                        | The printed `ci.cityID = a.cityID` fails: `column a.cityid does not exist` (confirmed at all three stages). |
+| select_test5 (MongoDB) | `$lookup` uses `product.productID`                                                    | Reviews store the product ID in an embedded `product` document.                                             |
+| select_test6 (MongoDB) | `paymentMethod: "PayPal"`; the customer's home country is reached through `customers` | `paymentMethod` is a plain string and orders have no customer address (pre-registration decision).          |
 
 Row-count checks (`query_check.py`) count the same rows as these queries; for MongoDB select_test5 and select_test6 the counts are computed in two steps because the `$lookup` versions are very slow without an index.
 
@@ -75,24 +81,24 @@ Row-count checks (`query_check.py`) count the same rows as these queries; for Mo
 
 The original values do not exist in the seeded data, and each replacement must exist at all three stages.
 
-| Query | Original | Replacement |
-|---|---|---|
-| select_test1 | Port John | New Angel |
-| select_test6 | Estonia | Cameroon |
+| Query        | Original                          | Replacement                                                       |
+| ------------ | --------------------------------- | ----------------------------------------------------------------- |
+| select_test1 | Port John                         | New Angel                                                         |
+| select_test6 | Estonia                           | Cameroon                                                          |
 | select_test3 | Under, Side, Unit, After, Control | Cultural, Population, Role (only three names exist in all stages) |
 
 Brands starting with A, brands E to M and PayPal exist at all stages and are unchanged.
 
 ## 9. Row counts against article Table 4 (PostgreSQL / MongoDB)
 
-| Query | Stage I | Table 4 | Stage II | Table 4 | Stage III | Table 4 |
-|---|---|---|---|---|---|---|
-| select_test1 | 55 / 55 | 56 / 56 | 411 / 411 | 320 / 320 | 438 / 438 | 440 / 440 |
-| select_test2 | 31 / 31 | 123 / 123 | 583 / 583 | 2,228 / 2,228 | 1,729 / 1,729 | 6,011 / 6,011 |
-| select_test3 | 364 / 314 | 424 / 426 | 639 / 608 | 216 / 210 | 1,955 / 1,952 | 5,467 / 5,198 |
+| Query        | Stage I       | Table 4       | Stage II        | Table 4         | Stage III         | Table 4           |
+| ------------ | ------------- | ------------- | --------------- | --------------- | ----------------- | ----------------- |
+| select_test1 | 55 / 55       | 56 / 56       | 411 / 411       | 320 / 320       | 438 / 438         | 440 / 440         |
+| select_test2 | 31 / 31       | 123 / 123     | 583 / 583       | 2,228 / 2,228   | 1,729 / 1,729     | 6,011 / 6,011     |
+| select_test3 | 364 / 314     | 424 / 426     | 639 / 608       | 216 / 210       | 1,955 / 1,952     | 5,467 / 5,198     |
 | select_test4 | 4,543 / 4,543 | 5,475 / 5,475 | 50,002 / 50,002 | 59,846 / 59,846 | 150,559 / 150,559 | 179,907 / 179,907 |
-| select_test5 | 4,523 / 4,523 | 4,556 / 4,556 | 32,866 / 32,866 | 32,941 / 32,941 | 98,743 / 98,743 | 70,070 / 70,070 |
-| select_test6 | 257 / 257 | 183 / 181 | 413 / 413 | 633 / 620 | 422 / 422 | 402 / 430 |
+| select_test5 | 4,523 / 4,523 | 4,556 / 4,556 | 32,866 / 32,866 | 32,941 / 32,941 | 98,743 / 98,743   | 70,070 / 70,070   |
+| select_test6 | 257 / 257     | 183 / 181     | 413 / 413       | 633 / 620       | 422 / 422         | 402 / 430         |
 
 ## 10. Findings for Section 5 (reproducibility)
 
@@ -103,4 +109,17 @@ Brands starting with A, brands E to M and PayPal exist at all stages and are unc
 
 ## 11. Dumps
 
-**TODO:** where the dumps are kept (group Google Drive link). Files: `pg_ecom_s1..s3.dump`, `mongo_ecom_s1..s3.archive`. Not committed to GitHub.
+## 11. Dumps
+
+Stored on the group's Google Drive (not in GitHub): <PASTE THE DRIVE FOLDER LINK HERE>
+
+| File                  | SHA256 |
+| --------------------- | ------ |
+| pg_ecom_s1.dump       | <hash> |
+| pg_ecom_s2.dump       | <hash> |
+| pg_ecom_s3.dump       | <hash> |
+| mongo_ecom_s1.archive | <hash> |
+| mongo_ecom_s2.archive | <hash> |
+| mongo_ecom_s3.archive | <hash> |
+
+Restore: `pg_restore` for the PostgreSQL dumps and `mongorestore --gzip --archive=<file>` for the MongoDB archives.
