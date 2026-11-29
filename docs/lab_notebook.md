@@ -343,3 +343,8 @@ questions. Never delete entries; add corrections as new entries.
     claim only conclusions that hold in both, and use the session medians, not only run-level p
     values, for the select_test5 and Stage I comparisons. Limitation: three sessions on one
     laptop are few for between-session variation.
+- N12: wrote `new/experiments/e3.py` (E3 driver: configuration order shuffled once with
+  `random.Random(20261127)` -> mongo_opt, pg_tuned, mongo_base, pg_default; each s1–s3; clients
+  1/4/8/16/32 ascending; 5 reps of 10 s + 60 s per level; E1 preflight; restartable) and
+  `concurrent.py --first-rep`. Smoke test `results/raw/smoke_e3x/` (t0, test runs only): no
+  failed operation; resume checked. Suite 130 passed, 1 skipped. Starting the real E3.

@@ -30,6 +30,8 @@ def build_parser(exp="e3", description=None):
     ap.add_argument("--stage", required=True)
     ap.add_argument("--clients", default=",".join(map(str, CLIENTS)))
     ap.add_argument("--reps", type=int, default=REPS)
+    ap.add_argument("--first-rep", type=int, default=1,
+                    help="start at this repetition (resume after an interruption)")
     ap.add_argument("--ramp", type=float, default=RAMP_S, help="ramp-up seconds (discarded)")
     ap.add_argument("--window", type=float, default=WINDOW_S, help="measured seconds")
     ap.add_argument("--db", help="override the database name")
@@ -52,7 +54,7 @@ def run(a, write_pcts=(0,), container=None, replset=False, before_rep=None, afte
                                    "client_seed": "20261127 + client number"}})
     for wp in write_pcts:
         for n in clients:
-            for rep in range(1, a.reps + 1):
+            for rep in range(getattr(a, "first_rep", 1), a.reps + 1):
                 run_id, started, csv_path, meta_path = load.new_run(
                     a.exp, a.config, a.stage, n, wp, rep, "")
                 spec = {"run_id": run_id, "exp": a.exp, "config": a.config, "stage": a.stage,

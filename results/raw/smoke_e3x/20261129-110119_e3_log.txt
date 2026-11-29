@@ -1,0 +1,15 @@
+2026-11-29T11:01:19Z E3 start: 8 levels x 2 reps, exp=smoke_e3x, keep-awake=True
+2026-11-29T11:01:19Z [1/8] mongo_opt t0 clients 1: already done, skipped
+2026-11-29T11:01:19Z kept interrupted file as 20261129-105820_mongo_opt_t0_c4_w0_r2.csv.incomplete
+2026-11-29T11:01:19Z kept interrupted file as 20261129-105820_mongo_opt_t0_c4_w0_r2.resources.csv.incomplete
+2026-11-29T11:01:25Z service mongo healthy
+2026-11-29T11:01:25Z [2/8] mongo_opt t0 clients 4: start (reps 2-2)
+2026-11-29T11:01:39Z     mongo_opt t0 clients= 4 write= 0% rep 2:   1825.0 ops/s, 9125 ok, 0 failed, p95 ~4.4 ms
+2026-11-29T11:01:39Z [2/8] mongo_opt t0 clients 4: done in 0.2 min
+2026-11-29T11:01:39Z [3/8] pg_tuned t0 clients 1: already done, skipped
+2026-11-29T11:01:39Z [4/8] pg_tuned t0 clients 4: already done, skipped
+2026-11-29T11:01:39Z [5/8] mongo_base t0 clients 1: already done, skipped
+2026-11-29T11:01:39Z [6/8] mongo_base t0 clients 4: already done, skipped
+2026-11-29T11:01:39Z [7/8] pg_default t0 clients 1: already done, skipped
+2026-11-29T11:01:39Z [8/8] pg_default t0 clients 4: already done, skipped
+2026-11-29T11:01:39Z E3 finished
