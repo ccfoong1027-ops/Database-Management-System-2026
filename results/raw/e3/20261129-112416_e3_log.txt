@@ -1,0 +1,6 @@
+2026-11-29T11:24:16Z E3 start: 60 levels x 5 reps, exp=e3, keep-awake=True
+2026-11-29T11:24:48Z preflight pytest: 130 passed, 1 skipped in 28.05s
+2026-11-29T11:24:49Z preflight equivalence s1: 50 passed, 1 xfailed in 0.33s
+2026-11-29T11:24:50Z preflight equivalence s2: 50 passed, 1 xfailed in 0.23s
+2026-11-29T11:24:51Z preflight equivalence s3: 50 passed, 1 xfailed in 0.22s
+2026-11-29T11:24:51Z preflight power plugged=True, disk free 134.1 GB

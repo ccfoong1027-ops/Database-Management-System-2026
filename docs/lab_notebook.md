@@ -348,3 +348,11 @@ questions. Never delete entries; add corrections as new entries.
   1/4/8/16/32 ascending; 5 reps of 10 s + 60 s per level; E1 preflight; restartable) and
   `concurrent.py --first-rep`. Smoke test `results/raw/smoke_e3x/` (t0, test runs only): no
   failed operation; resume checked. Suite 130 passed, 1 skipped. Starting the real E3.
+- E3 start attempts: 19:02 stopped by the preflight (laptop on battery); 19:24 stopped at the
+  first container switch because Docker Desktop had been closed (mongo had exited with code
+  255, an unclean stop). Docker restarted. Because the preflight equivalence test reads the
+  saved fingerprints, not the live databases, Mongo-baseline and Mongo-optimised were
+  re-fingerprinted live at s1–s3 (`equivalence.py`, `--two-step` for Mongo-baseline at s2/s3):
+  every row count, key hash, value sum and order check is identical to the committed ones;
+  `test_equivalence.py` 50 passed + 1 xfail per stage. (PG containers had stopped cleanly.)
+  Both stopped starts' logs are kept in `results/raw/e3/`; no timed run was made.
