@@ -159,3 +159,10 @@ questions. Never delete entries; add corrections as new entries.
   which contains all six dumps (extracted to `data_dumps\from_zip\`). **All six SHA-256 hashes
   match `docs/data.md` section 11**, and the three loose copies match too. File types:
   PostgreSQL custom dump v1.16 (pg_restore), gzip mongodump archives. Nothing restored yet.
+- Restored all six verified dumps into `pg-default` (`pg_restore -j 4 --no-owner
+  --no-privileges --exit-on-error`) and `mongo` (`mongorestore --gzip --nsInclude ecom_sN.*`)
+  as `ecom_s1`–`ecom_s3`; none existed before. 0 errors, 0 failed documents; total time about
+  1 min (log `results/raw/restore/restore_20261129.log`). New check `scripts/verify_restore.py`:
+  **all 30 counts match `docs/data.md` section 4** (products, customers, orders, reviews, order
+  items in both systems; countries, cities, streets, brands, categories in PostgreSQL). No
+  ANALYZE run on PG-default (ANALYZE is a PG-tuned step in the prereg; autovacuum may still run).
