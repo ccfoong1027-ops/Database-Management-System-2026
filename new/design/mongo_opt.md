@@ -91,8 +91,8 @@ cannot be covered.
 |---|---|---|---|
 | select_test1 | `{ "address.city": 1, firstName: 1, secondName: 1, email: 1, _id: 1 }` | Yes | Equality on city |
 | select_test2 | `{ "brand.brandName": 1, price: 1, productName: 1, _id: 1 }` | Yes | Anchored, case-sensitive `/^A/` gives tight index bounds, like `LIKE 'A%'` |
-| select_test3 | `{ "categories.categoryName": 1, "brand.brandName": 1, stock: 1 }` | No (multikey) | `$in` on categories first (most selective); alternative order `{brand, categories, stock}` to compare with explain |
-| select_test4 | `{ orderDate: 1, grossTotal: 1 }` | No | About half of all orders are in 2024; alternative `{ grossTotal: 1, orderDate: 1 }` to compare |
+| select_test3 | `{ "categories.categoryName": 1, "brand.brandName": 1, stock: 1 }` | No (multikey) | `$in` on categories first (most selective). Alternative `{brand, categories, stock}` tested 29 Nov: not faster (s3 ratio 1.11, CI 0.91–1.29) and reads ~2× the index keys; **kept** |
+| select_test4 | `{ orderDate: 1, grossTotal: 1 }` | No | About half of all orders are in 2024. Alternative `{ grossTotal: 1, orderDate: 1 }` tested 29 Nov: slower (s3 ratio 1.04, CI 1.006–1.10), ~2× the index keys; **kept** |
 | select_test5 | `{ "reviewStats.minRating": 1, productName: 1, _id: 1 }` | Yes | `minRating < 3` |
 | select_test6 | `{ paymentMethod: 1, "customer.country": 1, orderDate: -1 }` | No | Equality, equality, then the sort key: no in-memory sort |
 
@@ -173,7 +173,8 @@ It drops the database at the end. Result: see `docs/lab_notebook.md`.
 1. Run the migration (N06) for each stage into `ecom_sN_opt`.
 2. Run `mongo_opt_indexes.js` on each `ecom_sN_opt`.
 3. Save `explain("executionStats")` for each query to `results/plans/mongo_opt/<stage>/<query>.json`.
-4. Compare the alternative index orders for select_test3 and select_test4; keep the faster, record both.
+4. ~~Compare the alternative index orders for select_test3 and select_test4~~ **done 29 Nov**
+   (`new/design/compare_index_order.py`, `results/processed/index_order.csv`): current orders kept.
 5. Record collection and index sizes (`db.stats()`, `$collStats`) to
    `results/processed/mongo_index_sizes_<stage>.csv`.
 6. N07: compare every query's rows with PG-default.

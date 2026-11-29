@@ -210,3 +210,13 @@ questions. Never delete entries; add corrections as new entries.
   **Mongo-baseline matches PG-default at s1–s3 for every query except the expected
   select_test3** (s2 613 vs 639, s3 1,963 vs 1,955 pairs). `pytest` with EQ_STAGE=s1, s2, s3:
   50 passed, 1 xfailed each. Whole suite: 121 passed, 1 skipped. N07 and N09 done.
+- N05 last step: compared the alternative Mongo-optimised index orders (`new/design/
+  compare_index_order.py`; method and decision rule written in its docstring before running:
+  hint() each index, 5 warm-up + 30 alternating rounds per stage; switch only if at s3 the
+  alternative is faster with the 95% bootstrap CI of the median ratio entirely below 1.0).
+  Result (alternative / current, median ratio [95% CI]): select_test3 s1 1.11 [0.83, 1.34],
+  s2 1.12 [0.82, 1.49], s3 1.11 [0.91, 1.29]; select_test4 s1 1.02 [0.89, 1.27], s2 1.14
+  [1.003, 1.19], s3 1.04 [1.006, 1.10]. The alternatives examine about twice the index keys for
+  the same documents and are never faster: **current orders kept**, alternative indexes dropped
+  (6 indexes per stage, as designed). Same rows for both variants. Raw: `results/raw/
+  index_order/`; summary `results/processed/index_order.csv`. Design tuning, not an experiment.

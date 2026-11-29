@@ -1,0 +1,7 @@
+stage,query,current,alternative,rows_current,rows_alternative,median_current_ms,median_alternative_ms,ratio_alt_over_current,ratio_lo,ratio_hi,mwu_p,keys_docs_current,keys_docs_alternative,decision_at_s3
+s1,q3,ix_q3_cat_brand_stock,ix_q3_alt_brand_cat_stock,345,345,5.264,5.853,1.1119,0.8284,1.3433,0.61,413/345,533/345,current
+s1,q4,ix_q4_date_gross,ix_q4_alt_gross_date,4543,4543,48.621,49.677,1.0217,0.8894,1.2671,0.363,4601/4543,8886/4543,current
+s2,q3,ix_q3_cat_brand_stock,ix_q3_alt_brand_cat_stock,639,639,13.03,14.608,1.1211,0.8169,1.4881,0.333,712/639,1796/639,current
+s2,q4,ix_q4_date_gross,ix_q4_alt_gross_date,50002,50002,452.764,515.825,1.1393,1.0031,1.1936,0.0199,50660/50002,98011/50002,current
+s3,q3,ix_q3_cat_brand_stock,ix_q3_alt_brand_cat_stock,1937,1937,35.578,39.547,1.1116,0.9144,1.2908,0.145,2154/1937,4280/1937,current
+s3,q4,ix_q4_date_gross,ix_q4_alt_gross_date,150559,150559,1454.526,1518.788,1.0442,1.0064,1.1016,0.00667,152566/150559,290041/150559,current
