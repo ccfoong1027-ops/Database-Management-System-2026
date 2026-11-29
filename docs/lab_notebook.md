@@ -272,3 +272,25 @@ questions. Never delete entries; add corrections as new entries.
     s3; Mongo-optimised 46–64%, peak 612 MB; PG-tuned 13–69%, peak 140 MB; PG-default 22%,
     79%, 172% at s1/s2/s3 (highest mean at s3, peak 266%), peak 178 MB. See
     `resources_e1.csv`. Short cells have few samples (5–58), so these are indicative.
+- **Why PG-tuned was slower than PG-default in 4 E1 cells** (diagnosis, not an experiment; no
+  design changed): `new/design/explain_pg_tuned_slower.py`, warm cache, 5 warm-up + 30 rounds of
+  the plain query (client latency) and `EXPLAIN (ANALYZE, BUFFERS)`. Raw:
+  `results/raw/pg_diag/20261129-102322.csv` and `_log.txt`. Medians (latency / execution ms):
+  - **s3 select_test5 (E1 ratio 1.29, medium): explained.** PG-default runs a parallel plan
+    (Gather, 2 workers, seq scans): 122 / 96. PG-tuned's planner picks a **serial** plan with an
+    index-only scan on `ix_review_lowrating_product` (0 heap fetches, 12 ms): 186 / 161. The
+    index itself is fast; the time goes in the serial hash join and aggregate over 300,000
+    products. Diagnostic variant with `parallel_setup_cost = parallel_tuple_cost = 0` (session
+    only): same index, Gather with 2 workers, **106 / 78**, faster than PG-default. With
+    `enable_indexonlyscan = off`: 218 / 214. So the slowdown is the lost parallelism, not the
+    index: the planner's default parallel cost settings made the cheaper-looking serial plan win.
+    E1 stays as measured (prereg-v2); the tuning design did not test parallel costs, which goes
+    into the limitations. Changing PG-tuned now would need prereg-v3 and a re-run of PG-tuned.
+  - **s1 select_test3, 5, 6 (ratios 1.03, 1.27, 1.41, all "small" effects): mostly noise at
+    a few milliseconds.** Absolute differences are 0.06–1.7 ms. E1 session medians overlap
+    (select_test6: PG-tuned 3.3 / 5.8 / 10.2 ms vs PG-default 11.0 / 3.7 / 3.1 ms). In the warm
+    diagnosis PG-tuned was *faster* for select_test3 (2.8 vs 3.2 ms) and select_test6 (2.7 vs
+    2.8 ms), with index plans (planning 0.34–0.42 vs 0.25–0.28 ms, more indexes to consider).
+    select_test5 at s1 stayed slower on PG-tuned (8.2 vs 6.7 ms; execution 7.9 vs 5.8) although
+    its index-only scan takes 1.4 ms with 0 heap fetches; the extra time is in the join and
+    aggregate and is not explained further at this size.

@@ -1,0 +1,13 @@
+2026-11-29T10:23:28Z service pg-default healthy
+2026-11-29T10:23:28Z pg_default s1 q3 as_run   latency     3.18 ms  planning   0.28  execution     2.62  plan shapes 1
+2026-11-29T10:23:29Z pg_default s1 q5 as_run   latency     6.73 ms  planning   0.11  execution     5.77  plan shapes 1
+2026-11-29T10:23:29Z pg_default s1 q6 as_run   latency     2.81 ms  planning   0.25  execution     2.84  plan shapes 1
+2026-11-29T10:23:37Z pg_default s3 q5 as_run   latency   122.36 ms  planning   0.23  execution    96.30  plan shapes 1
+2026-11-29T10:23:43Z service pg-tuned healthy
+2026-11-29T10:23:43Z pg_tuned   s1 q3 as_run   latency     2.81 ms  planning   0.34  execution     1.54  plan shapes 1
+2026-11-29T10:23:44Z pg_tuned   s1 q5 as_run   latency     8.24 ms  planning   0.18  execution     7.85  plan shapes 1
+2026-11-29T10:23:44Z pg_tuned   s1 q6 as_run   latency     2.68 ms  planning   0.42  execution     1.80  plan shapes 1
+2026-11-29T10:23:57Z pg_tuned   s3 q5 as_run   latency   185.88 ms  planning   0.28  execution   160.94  plan shapes 1
+2026-11-29T10:24:03Z pg_tuned   s3 q5 parallel latency   106.07 ms  planning   0.29  execution    78.04  plan shapes 1
+2026-11-29T10:24:18Z pg_tuned   s3 q5 no_ios   latency   218.23 ms  planning   0.28  execution   214.43  plan shapes 1
+2026-11-29T10:24:18Z done

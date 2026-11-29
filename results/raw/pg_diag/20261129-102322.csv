@@ -1,0 +1,301 @@
+config,stage,query,variant,iter,latency_ms,planning_ms,execution_ms,rows,plan_shape
+pg_default,s1,q3,as_run,0,3.4587,0.38,3.089,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,1,3.1077,0.333,3.358,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,2,4.1767,0.356,3.193,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,3,3.3319,0.305,2.632,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,4,3.8206,0.361,3.317,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,5,4.0768,0.337,2.983,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,6,2.7645,0.298,2.671,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,7,3.2195,0.275,2.936,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,8,4.2269,0.371,3.077,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,9,3.6134,0.283,2.515,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,10,3.5509,0.293,2.679,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,11,2.8636,0.276,2.589,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,12,2.9321,0.275,2.611,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,13,2.962,0.253,2.236,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,14,3.4383,0.232,2.239,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,15,3.5834,0.332,3.009,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,16,2.9707,0.278,2.929,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,17,3.8867,0.332,3.04,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,18,3.1353,0.279,2.657,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,19,3.7066,0.349,3.051,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,20,4.028,0.247,2.267,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,21,3.2323,0.212,1.829,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,22,2.2785,0.196,1.813,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,23,2.2897,0.17,1.631,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,24,2.0557,0.182,1.546,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,25,2.2722,0.168,1.665,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,26,1.8542,0.155,1.505,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,27,1.9138,0.167,1.504,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,28,1.7559,0.213,1.587,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q3,as_run,29,2.0022,0.169,1.484,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,0,7.5064,0.097,6.18,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,1,6.2411,0.099,5.349,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,2,6.9146,0.095,4.969,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,3,5.7846,0.087,4.795,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,4,6.9291,0.122,5.815,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,5,5.6764,0.088,5.123,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,6,7.5698,0.09,6.185,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,7,7.5353,0.136,6.273,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,8,6.0215,0.1,4.551,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,9,5.4028,0.093,5.673,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,10,6.0765,0.081,5.882,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,11,6.3721,0.087,4.718,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,12,5.7028,0.098,6.124,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,13,8.0398,0.118,5.934,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,14,6.5176,0.28,6.056,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,15,6.5451,0.146,6.438,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,16,8.3931,0.116,5.074,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,17,9.5088,0.164,7.967,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,18,6.9966,0.112,5.48,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,19,6.1859,0.114,6.99,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,20,8.951,0.149,8.913,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,21,10.3317,0.145,8.673,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,22,8.04,0.122,5.786,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,23,8.2011,0.113,4.743,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,24,6.4249,0.11,5.171,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,25,7.5589,0.106,4.84,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,26,5.5103,0.102,5.747,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,27,8.0603,0.149,5.046,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,28,5.8793,0.092,5.342,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q5,as_run,29,5.5594,0.125,8.095,4523,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,0,4.1791,0.31,3.99,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,1,5.4909,0.512,5.531,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,2,4.0696,0.332,3.795,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,3,3.2204,0.267,2.952,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,4,2.6145,0.297,2.845,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,5,3.0772,0.268,2.96,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,6,2.7356,0.243,2.868,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,7,3.4786,0.278,2.847,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,8,2.9397,0.29,2.915,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,9,3.0666,0.236,2.827,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,10,2.7512,0.231,2.834,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,11,2.671,0.25,2.796,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,12,2.942,0.23,2.813,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,13,2.8119,0.244,2.842,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,14,2.6764,0.241,2.751,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,15,2.8042,0.265,2.822,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,16,2.8047,0.246,2.816,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,17,2.6621,0.239,2.822,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,18,3.0387,0.247,2.842,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,19,2.704,0.239,2.74,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,20,2.7272,0.238,2.779,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,21,2.7223,0.229,2.731,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,22,2.9106,0.244,2.833,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,23,2.6233,0.25,2.761,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,24,2.8399,0.256,2.929,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,25,3.1209,0.238,2.98,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,26,2.75,0.235,2.958,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,27,2.8479,0.244,2.784,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,28,2.7307,0.297,2.93,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s1,q6,as_run,29,2.721,0.245,2.783,257,Sort > Hash Join > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,0,189.1304,0.297,90.918,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,1,110.3147,0.241,94.204,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,2,123.8039,0.247,99.311,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,3,115.2594,0.244,88.21,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,4,120.8152,0.216,96.73,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,5,142.4,0.403,176.839,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,6,139.5541,0.183,95.8,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,7,121.3779,0.235,98.581,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,8,123.9171,0.213,93.421,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,9,105.0502,0.227,98.322,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,10,156.7184,0.456,160.61,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,11,123.7652,0.231,94.197,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,12,122.2391,0.286,95.866,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,13,111.6716,0.227,93.12,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,14,117.3658,0.232,112.71,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,15,119.1488,0.22,119.307,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,16,153.5118,0.27,110.074,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,17,122.4273,0.24,93.82,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,18,117.2282,0.233,110.179,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,19,121.0966,0.201,92.984,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,20,143.2981,0.255,104.127,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,21,166.5755,0.313,98.467,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,22,103.538,0.122,86.864,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,23,122.4225,0.169,93.461,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,24,138.3079,0.233,104.598,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,25,120.0433,0.119,92.407,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,26,120.5034,0.213,158.762,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,27,136.493,0.2,82.221,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,28,129.0794,0.231,98.054,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_default,s3,q5,as_run,29,122.2928,0.262,89.585,98743,Aggregate > Gather(w2) > Aggregate > Hash Join > Seq Scan > Hash > Seq Scan
+pg_tuned,s1,q3,as_run,0,3.1747,0.652,1.9,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,1,5.0662,0.501,1.94,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,2,3.8522,0.428,1.876,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,3,2.8729,0.355,1.66,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,4,3.1509,0.443,1.978,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,5,3.7888,0.483,2.317,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,6,3.7484,0.479,2.377,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,7,4.1638,0.497,2.371,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,8,4.536,0.574,2.591,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,9,4.242,0.593,2.497,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,10,4.269,0.562,1.979,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,11,3.1442,0.37,1.669,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,12,3.6947,0.432,2.052,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,13,4.1822,0.442,1.917,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,14,3.555,0.38,1.625,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,15,2.4823,0.33,1.273,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,16,2.5828,0.322,1.438,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,17,2.7443,0.289,1.26,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,18,1.9939,0.243,1.064,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,19,1.9387,0.262,1.142,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,20,2.182,0.279,1.236,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,21,2.2835,0.264,1.138,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,22,2.2001,0.281,1.173,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,23,2.0322,0.301,1.464,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,24,2.1164,0.3,1.232,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,25,1.9226,0.314,1.135,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,26,1.9602,0.301,1.304,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,27,1.9562,0.284,1.102,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,28,1.9543,0.3,1.262,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q3,as_run,29,1.951,0.274,1.151,364,Hash Join > Hash Join > Seq Scan > Hash > Seq Scan > Hash > Nested Loop > Seq Scan > Index Only Scan[ix_productcategory_cat_prod]
+pg_tuned,s1,q5,as_run,0,5.04,0.086,4.583,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,1,7.0322,0.173,7.842,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,2,9.6937,0.243,7.63,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,3,325.5774,0.53,17.444,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,4,18.9082,0.374,13.195,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,5,20.1421,0.418,17.041,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,6,13.5879,0.359,11.302,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,7,8.4084,0.387,8.606,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,8,11.6823,0.223,7.849,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,9,8.0782,0.148,9.405,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,10,7.9684,0.17,9.46,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,11,10.3535,0.302,13.501,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,12,12.0947,0.246,11.518,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,13,10.0244,0.182,9.71,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,14,12.5588,0.239,8.639,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,15,6.4012,0.116,5.035,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,16,9.3189,0.201,8.576,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,17,9.1428,0.224,8.67,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,18,7.8564,0.134,4.898,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,19,6.5668,0.142,7.12,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,20,11.3142,0.208,7.375,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,21,7.155,0.13,4.486,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,22,5.2289,0.138,4.078,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,23,6.4675,0.111,4.752,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,24,7.9519,0.172,8.428,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,25,9.4108,0.195,7.42,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,26,5.8219,0.113,4.191,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,27,5.3429,0.124,5.47,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,28,5.706,0.101,6.692,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q5,as_run,29,7.0291,0.13,5.871,4523,Aggregate > Hash Join > Index Only Scan[ix_review_lowrating_product] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,0,4.6147,0.742,3.627,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,1,6.4139,0.868,3.586,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,2,4.1377,0.597,2.501,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,3,2.9366,0.443,1.879,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,4,2.6297,0.414,2.654,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,5,7.0376,0.471,1.99,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,6,2.9856,0.416,1.847,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,7,2.7827,0.418,2.292,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,8,4.5546,0.429,1.857,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,9,2.7988,0.425,1.727,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,10,2.7158,0.417,2.251,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,11,3.7755,0.433,2.103,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,12,2.6656,0.409,1.662,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,13,2.4647,0.395,1.691,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,14,2.62,0.389,1.643,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,15,2.5914,0.444,1.785,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,16,2.6225,0.418,1.61,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,17,2.4805,0.403,1.721,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,18,2.57,0.431,1.756,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,19,2.4424,0.401,1.783,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,20,2.6887,0.406,1.607,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,21,3.4592,0.428,1.79,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,22,2.4602,0.41,1.704,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,23,2.4546,0.433,1.688,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,24,2.7803,0.391,1.623,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,25,2.4982,0.419,1.817,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,26,2.5371,0.427,1.74,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,27,2.6615,0.405,1.857,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,28,2.1635,0.425,1.829,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s1,q6,as_run,29,3.8089,0.557,2.352,257,Sort > Hash Join > Nested Loop > Hash Join > Seq Scan > Hash > Nested Loop > Nested Loop > Hash Join > Seq Scan > Hash > Seq Scan > Index Scan[ix_street_cityid] > Index Scan[ix_address_streetid] > Index Scan[ix_customerorder_customer_pay] > Hash > Seq Scan
+pg_tuned,s3,q5,as_run,0,189.4239,0.279,145.383,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,1,279.9972,0.28,147.528,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,2,190.1757,0.303,142.072,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,3,127.5798,0.257,163.656,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,4,180.9858,0.334,240.69,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,5,235.0702,0.311,149.001,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,6,151.476,0.277,208.596,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,7,231.6879,0.361,162.933,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,8,217.4882,0.18,131.388,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,9,135.8604,0.281,215.546,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,10,167.76,0.147,137.554,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,11,134.5499,0.31,158.023,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,12,189.2842,0.344,173.634,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,13,201.4836,0.2,158.952,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,14,190.8462,0.27,154.733,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,15,209.0701,0.258,171.477,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,16,150.5402,0.248,138.197,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,17,175.5584,0.204,139.605,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,18,139.1635,0.259,188.146,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,19,164.7041,0.516,186.219,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,20,234.8989,0.279,148.249,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,21,159.7335,0.295,144.113,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,22,134.6713,0.276,184.053,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,23,239.7444,0.375,256.533,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,24,217.7281,0.378,234.938,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,25,164.2411,0.325,145.765,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,26,209.0707,0.351,176.437,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,27,187.4348,0.334,209.579,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,28,131.5163,0.272,117.383,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,as_run,29,184.3232,0.265,198.351,98743,Aggregate > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,0,111.1908,0.267,75.327,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,1,92.688,0.255,65.267,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,2,103.8857,0.28,83.313,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,3,125.3659,0.348,64.836,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,4,95.1108,0.287,67.68,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,5,96.6364,0.301,74.927,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,6,106.4686,0.467,80.876,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,7,86.1697,0.259,61.338,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,8,106.6605,0.163,95.501,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,9,157.5812,0.369,157.051,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,10,180.1966,0.416,133.462,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,11,156.3168,0.357,83.523,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,12,111.4251,0.306,70.835,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,13,104.1672,0.276,87.804,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,14,93.7821,0.176,65.097,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,15,141.8548,0.307,80.949,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,16,104.2757,0.283,92.32,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,17,108.6129,0.262,79.605,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,18,116.7314,0.184,90.001,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,19,103.1458,0.403,78.673,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,20,96.9087,0.365,78.29,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,21,131.7613,0.302,68.257,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,22,100.1925,0.361,77.784,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,23,106.1262,0.262,72.589,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,24,117.4729,0.403,70.7,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,25,102.5324,0.29,79.251,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,26,96.6076,0.167,69.531,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,27,110.1545,0.349,88.542,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,28,101.3292,0.139,72.766,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,parallel,29,106.0058,0.221,75.781,98743,Aggregate > Gather(w2) > Hash Join > Seq Scan > Hash > Index Only Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,0,233.3476,0.253,193.862,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,1,213.177,0.389,171.987,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,2,168.9974,0.253,203.999,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,3,230.1101,0.276,144.069,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,4,174.881,0.244,201.875,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,5,188.0361,0.28,231.779,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,6,224.3226,0.307,316.497,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,7,325.1288,0.155,211.961,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,8,197.5426,0.282,209.524,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,9,280.0242,0.412,217.095,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,10,283.1512,0.266,296.561,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,11,288.6047,0.273,155.924,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,12,330.5478,0.283,217.594,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,13,221.7507,0.274,243.611,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,14,157.8854,0.257,191.562,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,15,354.5681,0.615,220.095,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,16,214.7077,0.385,235.224,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,17,161.2973,0.309,272.313,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,18,231.2964,0.289,183.541,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,19,173.7693,0.264,232.207,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,20,300.4611,0.347,295.716,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,21,222.9102,0.35,153.939,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,22,178.2463,0.149,182.597,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,23,212.0141,0.291,218.885,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,24,182.1861,0.265,216.895,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,25,201.3782,0.255,250.556,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,26,237.7166,0.277,250.68,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,27,136.2827,0.269,205.632,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,28,151.7904,0.225,192.663,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
+pg_tuned,s3,q5,no_ios,29,306.387,0.275,211.531,98743,Aggregate > Hash Join > Seq Scan > Hash > Bitmap Heap Scan > Bitmap Index Scan[ix_review_lowrating_product]
