@@ -299,3 +299,21 @@ questions. Never delete entries; add corrections as new entries.
   limitation (Section 4.6) and the diagnostic numbers (78 vs 96 ms execution) as an exploratory
   observation, outside the pre-registered tests, in the results/discussion; "include parallel
   cost settings in the tuning design" goes into future work.
+- **Missed rule found before E3 (prereg section 7):** "A session whose coefficient of variation
+  exceeds 15% for a query is repeated once; both sessions are kept and reported." `e1.py` did
+  not apply it. Check on the E1 raw data (CV = SD (ddof=1) / mean of the measured ok runs of one
+  query in one session): **145 of 204** session-query cells exceed 15% (median CV: Mongo-baseline
+  0.16, PG-default 0.17, Mongo-optimised 0.30, PG-tuned 0.32). The 4 Mongo-baseline cells with
+  no successful run (D3) have no CV and are not repeated. Che Hui decided: **follow the rule as
+  written** (no deviation). Fixed **before running the repeats**:
+  - Unit: each (configuration, stage, session, query) above 15% is run once more with the E1
+    protocol (`runner.py --cold --monitor`, 1 cold + 5 warm-up + 30 measured), all affected
+    queries of one (configuration, stage, session) in one runner call, in the E1 schedule order.
+    Output in `results/raw/e1_repeat/` (same session numbers). One repeat only, whatever its CV.
+  - **Primary analysis unchanged:** `stats_e1.csv` on the three original sessions (the
+    pre-registered families and Holm sets).
+  - **Sensitivity analysis:** each repeated session replaces its original session for that
+    query, and `stats.py` is run again (`stats_e1_with_repeats.csv`). Reported: for every
+    comparison, whether the direction, significance after Holm and `gap_closed` stay the same;
+    and how many repeats are still above 15%.
+  - Both sessions stay in the raw data and are reported; nothing is deleted.

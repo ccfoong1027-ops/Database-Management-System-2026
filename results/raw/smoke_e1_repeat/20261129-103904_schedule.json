@@ -1,0 +1,51 @@
+{
+ "seed": 20261127,
+ "rule": "per session: configs shuffled with Random(seed + session); each config runs the stages in order",
+ "runs": 3,
+ "warmup": 1,
+ "schedule": [
+  [
+   1,
+   "pg_tuned",
+   "t0"
+  ],
+  [
+   1,
+   "mongo_base",
+   "t0"
+  ],
+  [
+   1,
+   "pg_default",
+   "t0"
+  ],
+  [
+   1,
+   "mongo_opt",
+   "t0"
+  ]
+ ],
+ "repeat_of": "smoke_e1",
+ "cv_limit": 0.15,
+ "queries": {
+  "1 mongo_base t0": [
+   "q1",
+   "q2"
+  ],
+  "1 mongo_opt t0": [
+   "q1"
+  ],
+  "1 pg_default t0": [
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "1 pg_tuned t0": [
+   "q1",
+   "q2",
+   "q4",
+   "q6"
+  ]
+ }
+}

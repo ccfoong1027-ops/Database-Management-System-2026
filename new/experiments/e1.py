@@ -40,6 +40,7 @@ import psutil
 
 from new.harness.runner import REPO, SEED
 
+CV_LIMIT = 0.15
 CONFIGS = ["pg_default", "pg_tuned", "mongo_base", "mongo_opt"]
 SERVICE = {"pg_default": "pg-default", "pg_tuned": "pg-tuned", "mongo_base": "mongo",
            "mongo_opt": "mongo"}
@@ -65,6 +66,20 @@ def schedule(sessions, stages, configs=CONFIGS, seed=SEED):
         random.Random(seed + s).shuffle(order)
         out += [(s, c, st) for c in order for st in stages]
     return out
+
+
+def high_cv(raw_dir, limit=CV_LIMIT):
+    """{(session, config, stage): [queries]} whose session CV exceeds ``limit``."""
+    import pandas as pd
+    files = [f for f in raw_dir.glob("*.csv") if not f.name.endswith(".resources.csv")]
+    d = pd.concat([pd.read_csv(f) for f in files])
+    d = d[(d["phase"] == "measured") & (d["ok"] == 1)]
+    g = d.groupby(["session", "config", "stage", "query"])["latency_ms"]
+    cv = (g.std(ddof=1) / g.mean()).reset_index(name="cv")
+    out = {}
+    for r in cv[cv["cv"] > limit].itertuples():
+        out.setdefault((int(r.session), r.config, r.stage), []).append(r.query)
+    return {k: sorted(v) for k, v in out.items()}
 
 
 class Log:
@@ -137,15 +152,27 @@ def main(argv=None):
     ap.add_argument("--warmup", type=int, default=5, help="warm-up runs (prereg: 5)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-preflight", action="store_true", help="test runs only")
+    ap.add_argument("--repeat-high-cv", action="store_true",
+                    help="prereg 7: repeat once every session-query with CV > 15%%")
+    ap.add_argument("--from-exp", default="e1", help="with --repeat-high-cv: source experiment")
     a = ap.parse_args(argv)
     stages = [x for x in a.stages.split(",") if x]
     sessions = [int(x) for x in a.sessions.split(",") if x]
     configs = [x for x in a.configs.split(",") if x]
     plan = schedule(sessions, stages, configs)
+    only = None
+    if a.repeat_high_cv:
+        if a.exp == "e1":
+            a.exp = a.from_exp + "_repeat"
+        only = high_cv(REPO / "results" / "raw" / a.from_exp)
+        plan = [p for p in plan if p in only]
     out_dir = REPO / "results" / "raw" / a.exp
     if a.dry_run:
         for s, c, st in plan:
-            print(f"session {s}  {c:<11} {st}  [{cell_state(out_dir, c, st, s)}]")
+            q = f"  queries {','.join(only[(s, c, st)])}" if only else ""
+            print(f"session {s}  {c:<11} {st}  [{cell_state(out_dir, c, st, s)}]{q}")
+        if only:
+            print(f"{len(plan)} cells, {sum(len(v) for v in only.values())} session-queries")
         return
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = f"{datetime.now(timezone.utc):%Y%m%d-%H%M%S}"
@@ -153,7 +180,9 @@ def main(argv=None):
     (out_dir / f"{stamp}_schedule.json").write_text(json.dumps(
         {"seed": SEED, "rule": "per session: configs shuffled with Random(seed + session); "
          "each config runs the stages in order", "runs": a.runs, "warmup": a.warmup,
-         "schedule": plan}, indent=1), encoding="utf-8")
+         "schedule": plan, "repeat_of": a.from_exp if only else None, "cv_limit": CV_LIMIT,
+         "queries": {f"{s} {c} {st}": q for (s, c, st), q in (only or {}).items()}},
+        indent=1), encoding="utf-8")
     log(f"E1 start: {len(plan)} cells, runs={a.runs}, warmup={a.warmup}, exp={a.exp}, "
         f"keep-awake={keep_awake()}")
     if not a.skip_preflight:
@@ -176,7 +205,8 @@ def main(argv=None):
         t0 = time.monotonic()
         r = subprocess.run([sys.executable, "-m", "new.harness.runner", "--exp", a.exp,
                             "--config", c, "--stage", st, "--session", str(s), "--cold",
-                            "--monitor", "--runs", str(a.runs), "--warmup", str(a.warmup)],
+                            "--monitor", "--runs", str(a.runs), "--warmup", str(a.warmup)]
+                           + (["--queries", ",".join(only[(s, c, st)])] if only else []),
                            cwd=REPO, capture_output=True, text=True)
         for line in r.stdout.strip().splitlines()[1:]:
             log("    " + line.strip())
@@ -185,7 +215,7 @@ def main(argv=None):
             raise SystemExit("stopped: fix the problem and run again (completed cells are kept)")
         log(f"[{i}/{len(plan)}] session {s} {c} {st}: done in "
             f"{(time.monotonic() - t0) / 60:.1f} min")
-    log("E1 finished")
+    log("E1 repeats finished" if only else "E1 finished")
 
 
 if __name__ == "__main__":
