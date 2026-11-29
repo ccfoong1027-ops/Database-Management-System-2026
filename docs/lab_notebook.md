@@ -153,3 +153,9 @@ questions. Never delete entries; add corrections as new entries.
   for Shireen's and Bryan's review of section 10. Tests: 120 passed, 1 skipped.
 - Brought `main`'s README commit (e4b6088, AI-assistance section removed) into `tech-new` by
   fast-forward.
+- Downloaded Shireen's dumps from the group Drive folder (public link in her `docs/data.md`) to
+  `C:\seg2102\data_dumps\` (outside the repo). The folder holds 4 files, not the 6 listed:
+  `mongo_ecom_s1.archive`, `pg_ecom_s1.dump`, `pg_ecom_s2.dump` and `zipfilee.zip` (279 MB),
+  which contains all six dumps (extracted to `data_dumps\from_zip\`). **All six SHA-256 hashes
+  match `docs/data.md` section 11**, and the three loose copies match too. File types:
+  PostgreSQL custom dump v1.16 (pg_restore), gzip mongodump archives. Nothing restored yet.
