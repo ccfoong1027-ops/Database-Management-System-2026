@@ -104,24 +104,20 @@ Brands starting with A, brands E to M and PayPal exist at all stages and are unc
 
 - The printed select_test6 SQL cannot run on the published schema (`a.cityid` does not exist). Two MongoDB queries (select_test5, select_test6) also need field changes.
 - The original literal values (Port John, Estonia, five category names) do not occur in data generated with the published generator, so replacements were needed.
-- The generator picks product categories separately for PostgreSQL and MongoDB, so select_test3 differs between the two systems (for example 639 vs 608 at Stage II). **TODO:** count the products whose category sets differ, per stage (tracker BR11).
+- The generator picks product categories separately for PostgreSQL and MongoDB. Measured with `category_mismatch.py`, comparing category names per product: Stage I 4,976 of 5,000 products differ (99.5%; 4,253 share no category), Stage II 99,955 of 100,000 (100.0%; 98,018 share none), Stage III 299,808 of 300,000 (99.9%; 294,000 share none). Both systems average 2.00 categories per product. So select_test3 returns mostly different products in the two systems, and its row counts are similar only by chance.
 - Differences from Table 4 that are not yet explained: select_test2 (lower at all stages), select_test4 (lower at Stage III), select_test5 at Stage III (98,743 vs 70,070; the article's value may correspond to about 200,000 reviews, unverified).
-
-## 11. Dumps
 
 ## 11. Dumps
 
 Stored on the group's Google Drive (not in GitHub): https://drive.google.com/drive/folders/1evXl0_yO5G7BU573-iR2AJOs26zVeo-c
 
-| File                  | SHA256 |
-| --------------------- | ------ |
-| pg_ecom_s1.dump | 14aaa7af1100f76301e663789ddd87d0c26ea8dd3a6b0da97049b8902fef5800 |
-| pg_ecom_s2.dump | 6dbbccb735121fe843bf8b3ec2fcf7ac847e724d887f79a24a02e0ca3ace801e |
-| pg_ecom_s3.dump | 7d7d970f42666ecb0ad7047ab20542274fa52adc939ee0eb58e9a0af3e3e8c15 |
+| File                  | SHA256                                                           |
+| --------------------- | ---------------------------------------------------------------- |
+| pg_ecom_s1.dump       | 14aaa7af1100f76301e663789ddd87d0c26ea8dd3a6b0da97049b8902fef5800 |
+| pg_ecom_s2.dump       | 6dbbccb735121fe843bf8b3ec2fcf7ac847e724d887f79a24a02e0ca3ace801e |
+| pg_ecom_s3.dump       | 7d7d970f42666ecb0ad7047ab20542274fa52adc939ee0eb58e9a0af3e3e8c15 |
 | mongo_ecom_s1.archive | c8c92eccf40bfde517cca009c50dbbd24c8edfcad89d64c51f6a259bf612ef9a |
 | mongo_ecom_s2.archive | 333bdcc796de9ba64993151fe4e658f15aaa317cca41d086967834fb082076b9 |
 | mongo_ecom_s3.archive | 895a83b5e375f0e22e9db61728da8bf039b6fa62293de91d27878fa04f97dfb1 |
 
 Restore: `pg_restore` for the PostgreSQL dumps and `mongorestore --gzip --archive=<file>` for the MongoDB archives.
-
-
