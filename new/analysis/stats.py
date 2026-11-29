@@ -186,7 +186,7 @@ def compare(df, n_boot=N_BOOT, seed=SEED, alpha=ALPHA):
     """Run every family comparison present in a raw-timings DataFrame (runner.py columns)."""
     ok = measured_ok(df)
     sess = ok.groupby(["config", "stage", "query", "session"])["latency_ms"].median()
-    timed_out = set(map(tuple, df.loc[df["error"].fillna("").astype(str).str.startswith(
+    timed_out = set(map(tuple, df.loc[df["error"].astype(object).fillna("").astype(str).str.startswith(
         "TIMEOUT"), ["config", "stage", "query"]].drop_duplicates().to_numpy()))
     rows = []
     for fam, a, b in pairs_for(df):

@@ -238,3 +238,11 @@ questions. Never delete entries; add corrections as new entries.
 - **Tagged `prereg-v2`** (D1–D3) on Che Hui's instruction, before Shireen's and Bryan's review
   so that E1 can start; the header says so, and any change after their review goes into
   `prereg-v3`. No timed run has been made yet.
+- N10: wrote `new/experiments/e1.py` (schedule, preflight, container switching, restartable;
+  README `new/experiments/README.md`). Session order rule (prereg 7 "configuration order
+  shuffled by the seed"): per session, `random.Random(20261127 + session)` shuffles the four
+  configurations; each runs s1, s2, s3. No OS page-cache drop (prereg 7: restart only).
+  Smoke test on `t0` (`results/raw/smoke_e1/`): preflight passed (127 tests, equivalence,
+  mains power, 124 GB free), all four configurations ran with cold restarts, no errors;
+  restart logic checked (done cells skipped; planted half file kept as `.incomplete`, cell
+  re-run); summarise/stats/resources read the output correctly. Ready for the real E1.

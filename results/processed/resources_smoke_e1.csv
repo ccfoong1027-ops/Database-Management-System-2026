@@ -1,0 +1,6 @@
+file,config,stage,clients,write_pct,session,samples,cpu_pct_mean,cpu_pct_p95,cpu_pct_max,mem_mb_mean,mem_mb_max
+20261129-070510_pg_tuned_t0_s1,pg_tuned,t0,1,0,1,4,6.51,9.37,9.41,60.11,61.77
+20261129-070529_mongo_base_t0_s1,mongo_base,t0,1,0,1,4,46.80,64.57,65.14,169.75,173.97
+20261129-070554_pg_default_t0_s1,pg_default,t0,1,0,1,1,9.57,9.57,9.57,20.51,20.51
+20261129-070611_mongo_opt_t0_s1,mongo_opt,t0,1,0,1,3,43.46,64.75,65.19,167.98,172.32
+20261129-070647_pg_tuned_t0_s2,pg_tuned,t0,1,0,2,4,3.72,6.07,6.19,60.69,61.34
