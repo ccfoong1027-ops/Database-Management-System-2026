@@ -317,3 +317,29 @@ questions. Never delete entries; add corrections as new entries.
     comparison, whether the direction, significance after Holm and `gap_closed` stay the same;
     and how many repeats are still above 15%.
   - Both sessions stay in the raw data and are reported; nothing is deleted.
+- **E1 repeats run** 10:41–10:56 UTC (`e1.py --repeat-high-cv`, log `results/raw/e1_repeat/
+  *_e1_log.txt`): preflight passed (129 passed, 1 skipped; equivalence s1–s3 50 + 1 xfail; mains
+  power), 35 cells / 145 session-queries, no failure, no timeout. Analysis
+  `new/analysis/repeats.py` (plan as fixed above): `results/processed/repeats_e1_cv.csv`,
+  `stats_e1_with_repeats.csv`, `repeats_e1_check.csv`.
+  - **CV:** 112 of the 145 repeats are still above 15% (median CV 0.31 original, 0.24 repeat).
+    As expected, the 15% limit does not fit millisecond queries in Docker on WSL 2.
+  - **Sensitivity (repeat replaces original):** same conclusion (direction, Holm significance,
+    gap_closed) in **44 of 54** comparisons. Family 1 (Mongo-optimised vs Mongo-baseline): 17/18
+    (s1 select_test2 0.75 -> 1.14, no longer significant). Family 3 (PG-tuned vs PG-default):
+    18/18 significant, direction changes only in the three s1 cells already judged as noise
+    (select_test3/5/6, now PG-tuned faster). Family 2 (Mongo-optimised vs PG-tuned): **12/18**;
+    changed: s1 select_test1, 5, 6; s2 select_test5 (2.32 -> 0.91, gap now closed); s3
+    select_test3 (1.38 -> 1.09, gap now closed) and s3 select_test5 (1.00 -> 0.64, now
+    significant in favour of Mongo-optimised).
+  - **Why:** session medians of the same configuration and query differ by up to a factor of
+    about 2 between sessions (e.g. PG-tuned s2 select_test5: 34, 32, 65 ms original; 52, 73,
+    37 ms repeat). Between-session variation is larger than the within-session spread, so the
+    run-level tests (90 runs treated as independent) are too confident for the small
+    differences. Robust in both analyses: all of family 1 except s1 select_test2; family 2
+    select_test1–4 at s2 and s3 except s3 select_test3 (PG-tuned 2.5–4.4x faster); select_test6
+    gap closed at every stage; family 3 at s2 and s3.
+  - For the write-up: report the primary analysis and the sensitivity analysis side by side;
+    claim only conclusions that hold in both, and use the session medians, not only run-level p
+    values, for the select_test5 and Stage I comparisons. Limitation: three sessions on one
+    laptop are few for between-session variation.

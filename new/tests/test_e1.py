@@ -33,3 +33,19 @@ def test_high_cv_selects_only_session_queries_above_15_percent(tmp_path):
     pd.DataFrame(rows, columns=COLS).to_csv(tmp_path / "a.csv", index=False)
     (tmp_path / "a.resources.csv").write_text("ts,cpu\n1,2\n")  # monitor files ignored
     assert e1.high_cv(tmp_path) == {(1, "pg_tuned", "s1"): ["q2"]}
+
+
+def test_repeat_substitution_replaces_only_repeated_session_queries():
+    from new.analysis import repeats, stats
+    from new.tests.test_stats import synthetic_runs
+    orig = synthetic_runs({"pg_tuned": 10, "mongo_opt": 20})
+    rep = synthetic_runs({"pg_tuned": 10}, queries=("q1",), sessions=1, seed=9)
+    rep["latency_ms"] *= 1.1
+    sub = repeats.substitute(orig, rep)
+    assert len(sub) == len(orig)                         # same run counts, rows swapped
+    k = (sub["config"] == "pg_tuned") & (sub["query"] == "q1") & (sub["session"] == 1)
+    assert sub.loc[k, "latency_ms"].tolist() == rep["latency_ms"].tolist()
+    untouched = (sub["config"] == "mongo_opt") | (sub["query"] == "q2") | (sub["session"] > 1)
+    assert len(sub[untouched]) == len(orig) - len(rep)
+    chk = repeats.check(stats.compare(orig, n_boot=200), stats.compare(sub, n_boot=200))
+    assert chk["same_conclusion"].all()                  # 10% shift in one session: no change
