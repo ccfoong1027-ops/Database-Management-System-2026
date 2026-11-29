@@ -209,4 +209,4 @@ Shireen's `query_check.py`. This checks the data, not the query's speed.
 
 - Stage III has 300,000 reviews (Table 2); the authors' code generates 200,000. This likely
   explains select_test5 at s3 (98,743 rows vs 70,070 in Table 4). To be agreed with Shireen;
-  recorded here as D3 if the data are changed.
+  recorded here as D4 if the data are changed.
