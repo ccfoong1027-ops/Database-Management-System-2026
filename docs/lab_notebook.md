@@ -196,3 +196,17 @@ questions. Never delete entries; add corrections as new entries.
   so the serial counters continued; harmless for the data). Write pools are now drawn per stage
   (seed "20261127-<stage>"); read pools still must return rows at all three stages. Built:
   q1–q4, q6 20 sets each; q5 5 (only 5 thresholds exist). Tests updated: 120 passed, 1 skipped.
+- **Decision (Che Hui): Mongo-baseline stays as defined (only `_id` indexes); every operation
+  gets a 600 s time limit** instead. Written as prereg-v2 D3 (draft): PostgreSQL
+  `statement_timeout`, MongoDB `timeoutMS`; a stopped run = `ok = 0`, error `TIMEOUT`; in single-
+  client runs the rest of that query's runs in the session are skipped (listed in `.meta.json`);
+  in E3/E4 an operation running at the end of the window is stopped there. Implemented in
+  `runner.py` (`TIMEOUT_S`, `is_timeout`) and `load.py`. Checked: MongoDB Mongo-baseline
+  select_test6 at s2 with a 5 s limit stopped after 5.0 s (`ExecutionTimeout`); PostgreSQL
+  `pg_sleep(10)` with a 2 s limit stopped after 2.0 s (`QueryCanceled`), connection still usable.
+- Equivalence for Mongo-baseline select_test5/6 at s2/s3 uses `equivalence.py --two-step`
+  (no `$lookup`; new `method` column). Validated at s1 first: two-step fingerprints identical
+  to the real queries (`results/processed/equivalence_s1_twostep_check.csv`). Result:
+  **Mongo-baseline matches PG-default at s1–s3 for every query except the expected
+  select_test3** (s2 613 vs 639, s3 1,963 vs 1,955 pairs). `pytest` with EQ_STAGE=s1, s2, s3:
+  50 passed, 1 xfailed each. Whole suite: 121 passed, 1 skipped. N07 and N09 done.

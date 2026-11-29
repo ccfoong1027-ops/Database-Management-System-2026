@@ -16,6 +16,8 @@ Protocol (``docs/prereg.md`` sections 5 and 7):
   So every configuration receives the same sequence of operations.
 - Phase boundaries use the wall clock (``time.time``) shared by all processes; latency uses
   ``time.perf_counter_ns`` within the process, as in ``runner.py``.
+- prereg-v2 D3: every operation has a database-side time limit of 600 s, and an operation
+  still running when the measured window ends is stopped there (``TIMEOUT (window end)``).
 - The parent samples host CPU % once a second (``psutil``), because the clients run on the same
   laptop as the database container (recorded limitation).
 """
@@ -30,10 +32,11 @@ import uuid
 from datetime import datetime, timezone
 
 import psutil
+import pymongo
 
 from new.harness.queries import LITERALS, QUERY_IDS, build_queries
-from new.harness.runner import (COLS, REPO, SEED, close, container_running, environment,
-                                is_pg, wait_ready)
+from new.harness.runner import (COLS, REPO, SEED, TIMEOUT_S, close, container_running,
+                                environment, is_pg, is_timeout, wait_ready)
 
 LOAD_COLS = COLS + ["client", "write_pct", "attempts"]
 PHASES = ("rampup", "measured", "tail")
@@ -122,14 +125,23 @@ def client_main(spec, client_no, ready, go, t_start, out_q):
                "start_ts": datetime.fromtimestamp(ts, timezone.utc).isoformat(),
                "rows": "", "ok": 1, "error": "", "client": client_no,
                "write_pct": write_pct, "attempts": ""}
+        # prereg-v2 D3: an operation still running at the end of the window is stopped there.
+        limit_s = max(0.05, min(TIMEOUT_S, end - time.time()))
+        if is_pg(config):
+            h.execute(f"SET statement_timeout = {int(limit_s * 1000)}")
         p0 = time.perf_counter_ns()
         try:
-            if kind == "read":
-                row["rows"] = run_read(config, h, q_spec)
+            if is_pg(config):
+                row["rows"] = (run_read(config, h, q_spec) if kind == "read"
+                               else getattr(writer, what)(rng))
             else:
-                row["rows"] = getattr(writer, what)(rng)
+                with pymongo.timeout(limit_s):
+                    row["rows"] = (run_read(config, h, q_spec) if kind == "read"
+                                   else getattr(writer, what)(rng))
         except Exception as e:                  # keep the failure, reconnect, carry on
             row["ok"], row["error"] = 0, repr(e)[:300]   # PG transactions roll back on error
+            if is_timeout(e):
+                row["error"] = "TIMEOUT (window end): " + row["error"][:250]
             if not _alive(config, h):
                 try:
                     close(h)

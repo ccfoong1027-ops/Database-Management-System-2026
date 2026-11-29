@@ -6,7 +6,7 @@
 **Rule:** nothing in this file is changed after the tag. Changes go in section 10 (Deviations)
 of a new version `prereg-v2`, with date and reason.
 **Version 2 (draft, 29 Nov 2026):** sections 1–9 are unchanged from `prereg-v1`; section 10 adds
-deviations D1–D2, approved by Che Hui on 29 Nov 2026, still before any timed run. To be frozen
+deviations D1–D3, approved by Che Hui on 29 Nov 2026, still before any timed run. To be frozen
 as tag `prereg-v2` once Shireen and Bryan have reviewed section 10.
 
 ## 1. Research question
@@ -178,6 +178,32 @@ brands and categories. The authors' code uses the Stage III sizes for every stag
 **Consequence:** none for the configurations or hypotheses. Distinct countries stay below the
 nominal number (82 at s2, 159 at s3) because the generator reuses a country when Faker repeats
 a name, as the original does.
+
+### D3. Time limit per operation (29 Nov 2026; sections 2 and 7)
+
+**What:** every query and write, in every configuration and experiment, is stopped by the
+database after **600 s** (PostgreSQL `statement_timeout`; MongoDB `maxTimeMS` through the
+driver's `timeoutMS`). A stopped run is recorded with `ok = 0` and error `TIMEOUT`, counted, and
+excluded from latency statistics like any failed run; it is reported as "> 600 s".
+- **E1, E2, E6 (single client):** after the first timeout of a query in a session, the remaining
+  runs of that query in that session are not executed (listed in the run's `.meta.json`). Each
+  session tries again from its cold run.
+- **E3, E4 (multi-client):** an operation still running at the end of the 60 s measured window
+  is stopped there; such operations were already excluded (`tail`), so this only keeps each
+  repetition at 10 s + 60 s.
+- **Mann-Whitney / bootstrap:** a (configuration, stage, query) with no successful measured
+  run is not tested; the comparison is reported as "not completed within 600 s".
+
+**Why:** Mongo-baseline keeps only `_id` indexes (section 2). Its adapted select_test5 and
+select_test6 use `$lookup`, which scans a whole collection for each matching document. At s1
+the two took about 46 s together; the work grows roughly with the square of the data size, so
+s2 and s3 were estimated at hours per run, which the protocol (36 runs per cell) cannot absorb.
+Keeping the baseline as defined and capping the time was preferred over adding an index to it.
+
+**Equivalence check (N07) for those two queries at s2/s3:** the same result is computed in two
+steps (`new/harness/equivalence.py --two-step`: distinct product IDs of low-rated reviews, then
+the products; PayPal orders joined in Python with the customers of the chosen country), as in
+Shireen's `query_check.py`. This checks the data, not the query's speed.
 
 ### Open (not yet a deviation)
 

@@ -132,3 +132,14 @@ def test_run_metadata_has_provenance_and_no_secrets():
         for key in ("git_commit", "seed", "literals", "container", "server_version"):
             assert key in meta, (path.name, key)
         assert meta["seed"] == 20261127
+
+
+def test_timeout_is_600_s_and_recognised():
+    """prereg-v2 D3: 600 s limit; both drivers' time-limit errors are classed as TIMEOUT."""
+    import psycopg.errors
+    import pymongo.errors
+    from new.harness.runner import TIMEOUT_S, is_timeout
+    assert TIMEOUT_S == 600
+    assert is_timeout(psycopg.errors.QueryCanceled("canceling statement due to statement timeout"))
+    assert is_timeout(pymongo.errors.ExecutionTimeout("operation exceeded time limit"))
+    assert not is_timeout(ValueError("syntax error"))

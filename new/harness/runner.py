@@ -25,6 +25,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import psutil
+import psycopg.errors
+import pymongo.errors
 import psycopg
 import pymongo
 from dotenv import load_dotenv
@@ -34,6 +36,7 @@ from new.harness.queries import ARTICLE_NAMES, LITERALS, QUERIES, QUERY_IDS
 
 REPO = Path(__file__).resolve().parents[2]
 SEED = 20261127
+TIMEOUT_S = 600          # prereg-v2 D3: every operation is stopped by the database after 600 s
 DB_SUFFIX = {"pg_default": "", "pg_tuned": "_tuned", "mongo_base": "", "mongo_opt": "_opt"}
 CONTAINER = {"pg_default": "pg-default", "pg_tuned": "pg-tuned",
              "mongo_base": "mongo", "mongo_opt": "mongo"}
@@ -60,14 +63,27 @@ def pg_dsn(dbname):
             f"user={os.environ['PG_USER']} password={os.environ['PG_PASSWORD']}")
 
 
-def connect(config, dbname):
+def connect(config, dbname, timeout_s=TIMEOUT_S):
     """psycopg: autocommit, and no automatic server-side prepared statements, so every run
-    plans the query the same way (recorded choice). MongoDB: a database handle."""
+    plans the query the same way (recorded choice). MongoDB: a database handle.
+    Both stop any operation after ``timeout_s`` (prereg-v2 D3): PostgreSQL
+    ``statement_timeout``; MongoDB client ``timeoutMS`` (the driver sends ``maxTimeMS``)."""
     if is_pg(config):
-        return psycopg.connect(pg_dsn(dbname), autocommit=True, prepare_threshold=None)
+        conn = psycopg.connect(pg_dsn(dbname), autocommit=True, prepare_threshold=None)
+        conn.execute(f"SET statement_timeout = {int(timeout_s * 1000)}")
+        return conn
     client = MongoClient(os.environ.get("MONGO_URI", "mongodb://localhost:27017"),
-                         serverSelectionTimeoutMS=3000)
+                         serverSelectionTimeoutMS=3000, timeoutMS=int(timeout_s * 1000))
     return client[dbname]
+
+
+def is_timeout(exc):
+    """True if the database stopped the operation because of the time limit."""
+    if isinstance(exc, psycopg.errors.QueryCanceled):
+        return True
+    if isinstance(exc, (pymongo.errors.ExecutionTimeout, pymongo.errors.NetworkTimeout)):
+        return True
+    return "exceeded time limit" in str(exc).lower() or "timed out" in str(exc).lower()
 
 
 def close(h):
@@ -227,7 +243,8 @@ def main():
     meta = environment(a.config, h, a)
     meta.update({"run_id": run_id, "database": dbname, "started_utc":
                  started.isoformat(timespec="seconds"), "cold_runs": [],
-                 "os_cache_dropped": []})
+                 "os_cache_dropped": [], "timeout_s": TIMEOUT_S,
+                 "skipped_after_timeout": []})
     print(f"run {run_id}: {a.config} {dbname} session {a.session}, queries {queries}, "
           f"cold={a.cold} warmup={a.warmup} runs={a.runs}")
 
@@ -249,6 +266,8 @@ def main():
             except Exception as e:  # keep the failure, never drop it silently
                 row["latency_ms"] = round((time.perf_counter_ns() - t0) / 1e6, 4)
                 row["ok"], row["error"] = 0, repr(e)[:300]
+                if is_timeout(e):
+                    row["error"] = f"TIMEOUT (> {TIMEOUT_S} s): " + row["error"][:250]
                 try:
                     close(h)
                 except Exception:
@@ -257,19 +276,35 @@ def main():
             w.writerow(row)
             return row
 
+        def timed_out(r, q, phase, i):
+            """prereg-v2 D3: after the first timeout, skip the rest of this query's runs."""
+            if r["error"].startswith("TIMEOUT"):
+                meta["skipped_after_timeout"].append({"query": q, "phase": phase, "iter": i})
+                print(f"  {q}: TIMEOUT in {phase} run {i}; remaining runs of {q} skipped")
+                return True
+            return False
+
         for q in queries:
             if a.cold:
                 close(h)
                 h, dropped = make_cold(a.config, dbname, a.drop_os_cache)
                 meta["cold_runs"].append(q)
                 meta["os_cache_dropped"].append(dropped)
-                run_once(q, "cold", 0)
+                if timed_out(run_once(q, "cold", 0), q, "cold", 0):
+                    continue
+            stop = False
             for i in range(1, a.warmup + 1):
-                run_once(q, "warmup", i)
+                if timed_out(run_once(q, "warmup", i), q, "warmup", i):
+                    stop = True
+                    break
+            if stop:
+                continue
             rows_seen = set()
             lat = []
             for i in range(1, a.runs + 1):
                 r = run_once(q, "measured", i)
+                if timed_out(r, q, "measured", i):
+                    break
                 if r["ok"]:
                     rows_seen.add(r["rows"])
                     lat.append(r["latency_ms"])

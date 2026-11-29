@@ -17,6 +17,10 @@ The fingerprints are upserted into ``results/processed/equivalence_<stage>.csv``
 configuration while that configuration's container is up:
 
     python -m new.harness.equivalence --config pg_default --stage s1
+    python -m new.harness.equivalence --config mongo_base --stage s3 --two-step
+
+``--two-step`` (prereg-v2 D3): Mongo-baseline select_test5/6 are computed without ``$lookup``
+(too slow at s2/s3); the ``method`` column says which way each fingerprint was made.
 """
 import argparse
 import csv
@@ -28,7 +32,8 @@ from new.harness.queries import LITERALS, QUERY_IDS, build_queries
 from new.harness.runner import REPO, close, connect, db_name, fetch_rows, is_pg
 
 FIELDS = ["stage", "config", "query", "rows", "key_hash", "value_sum", "order_ok", "error",
-          "checked_utc"]
+          "checked_utc", "method"]
+TWO_STEP = {"q5", "q6"}      # Mongo-baseline $lookup queries (prereg-v2 D3)
 CATS = set(LITERALS["categories"])   # replaced by --literals
 
 
@@ -82,6 +87,26 @@ def fingerprint(config, q, rows):
     raise ValueError(q)
 
 
+def two_step_rows(db, q, lit):
+    """Mongo-baseline select_test5/6 computed without $lookup (prereg-v2 D3), returning documents
+    shaped like the query's output, so ``fingerprint`` treats them the same way."""
+    if q == "q5":
+        ids = db.review.distinct("product.productID", {"rating": {"$lt": lit["rating_below"]}})
+        found = {d["productID"]: d for d in db.products.find(
+            {"productID": {"$in": ids}}, {"productID": 1, "productName": 1})}
+        return [{"_id": i, "productName": found[i]["productName"]} for i in ids if i in found]
+    if q == "q6":
+        emails = {}
+        for c in db.customers.find({"address.country": lit["country"]}, {"email": 1}):
+            emails[c["email"]] = emails.get(c["email"], 0) + 1
+        out = []
+        for o in db.orders.find({"paymentMethod": lit["payment"]},
+                                {"orderDate": 1, "totalAmount": 1, "customer.email": 1}):
+            out += [o] * emails.get(o["customer"]["email"], 0)   # $lookup + $unwind semantics
+        return sorted(out, key=lambda d: d["orderDate"], reverse=True)
+    raise ValueError(q)
+
+
 def digest(keys):
     if keys is None:
         return ""
@@ -89,7 +114,7 @@ def digest(keys):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def run(config, stage, dbname=None, literals=None):
+def run(config, stage, dbname=None, literals=None, two_step=False):
     global CATS
     lit = {**LITERALS, **(literals or {})}
     CATS = set(lit["categories"])
@@ -100,9 +125,15 @@ def run(config, stage, dbname=None, literals=None):
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for q in QUERY_IDS:
         rec = {"stage": stage, "config": config, "query": q, "rows": "", "key_hash": "",
-               "value_sum": "", "order_ok": "", "error": "", "checked_utc": now}
+               "value_sum": "", "order_ok": "", "error": "", "checked_utc": now,
+               "method": "query"}
         try:
-            n, keys, values, dates = fingerprint(config, q, fetch_rows(config, h, q, queries))
+            if two_step and config == "mongo_base" and q in TWO_STEP:
+                rec["method"] = "two-step"
+                result = two_step_rows(h, q, lit)
+            else:
+                result = fetch_rows(config, h, q, queries)
+            n, keys, values, dates = fingerprint(config, q, result)
             rec["rows"], rec["key_hash"] = n, digest(keys)
             if values is not None:
                 rec["value_sum"] = f"{round(sum(float(v) for v in values), 2):.2f}"
@@ -141,9 +172,11 @@ def main():
     ap.add_argument("--literals", help="JSON file with literal values to use instead of Table 3 "
                     "(e.g. values that exist in the small test data)")
     ap.add_argument("--label", help="output file label (default: the stage)")
+    ap.add_argument("--two-step", action="store_true",
+                    help="Mongo-baseline select_test5/6 without $lookup (prereg-v2 D3)")
     a = ap.parse_args()
     lit = json.loads(open(a.literals, encoding="utf-8").read()) if a.literals else None
-    records = run(a.config, a.stage, a.db, lit)
+    records = run(a.config, a.stage, a.db, lit, a.two_step)
     for r in records:
         print(f"{r['config']:<11} {r['query']}: rows {r['rows']:>7}  key {r['key_hash'][:12] or '-':<12}"
               f"  sum {r['value_sum'] or '-':>12}  order {r['order_ok'] if r['order_ok'] != '' else '-'}"
