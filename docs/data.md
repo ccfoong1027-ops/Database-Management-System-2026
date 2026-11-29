@@ -111,7 +111,7 @@ Brands starting with A, brands E to M and PayPal exist at all stages and are unc
 
 ## 11. Dumps
 
-Stored on the group's Google Drive (not in GitHub): <PASTE THE DRIVE FOLDER LINK HERE>
+Stored on the group's Google Drive (not in GitHub): https://drive.google.com/drive/folders/1evXl0_yO5G7BU573-iR2AJOs26zVeo-c
 
 | File                  | SHA256 |
 | --------------------- | ------ |
@@ -123,4 +123,5 @@ Stored on the group's Google Drive (not in GitHub): <PASTE THE DRIVE FOLDER LINK
 | mongo_ecom_s3.archive | 895a83b5e375f0e22e9db61728da8bf039b6fa62293de91d27878fa04f97dfb1 |
 
 Restore: `pg_restore` for the PostgreSQL dumps and `mongorestore --gzip --archive=<file>` for the MongoDB archives.
+
 
