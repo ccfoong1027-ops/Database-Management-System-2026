@@ -191,22 +191,22 @@ def test_one_year():
 
 def test_pools_save_and_load_roundtrip(tmp_path):
     path = tmp_path / "config.yaml"
-    data = {"built_from": ["s1", "s2"], "seed": SEED, "reads": {"q1": [{"city": "Nandu"}]},
-            "writes": {"products": [1, 2]}}
-    pools.save(data, ["s1", "s2"], path=path)
+    common = {"built_from": ["s1", "s2"], "seed": SEED, "reads": {"q1": [{"city": "Nandu"}]}}
+    w1, w2 = {"customers": [], "products": [1, 2]}, {"customers": [], "products": [7]}
+    pools.save({**common, "writes_by_stage": {"s1": w1, "s2": w2}}, ["s1", "s2"], path=path)
     assert yaml.safe_load(path.read_text(encoding="utf-8"))["_comment"]
-    assert pools.load_pools("s1", path=path) == data
-    assert pools.load_pools("s2", path=path) == data
-    pools.save({"x": 1}, ["s3"], path=path)                 # keeps the others
-    assert pools.load_pools("s3", path=path) == {"x": 1}
-    assert pools.load_pools("s1", path=path) == data
+    assert pools.load_pools("s1", path=path) == {**common, "writes": w1}   # reads shared,
+    assert pools.load_pools("s2", path=path) == {**common, "writes": w2}   # writes per stage
+    pools.save({"x": 1, "writes_by_stage": {"s3": {"products": []}}}, ["s3"], path=path)
+    assert pools.load_pools("s3", path=path) == {"x": 1, "writes": {"products": []}}
+    assert pools.load_pools("s1", path=path) == {**common, "writes": w1}  # keeps the others
 
 
 def test_load_pools_missing(tmp_path):
     with pytest.raises(SystemExit):
         pools.load_pools("s9", path=tmp_path / "nope.yaml")
     path = tmp_path / "config.yaml"
-    pools.save({"x": 1}, ["s1"], path=path)
+    pools.save({"x": 1, "writes_by_stage": {"s1": {}}}, ["s1"], path=path)
     with pytest.raises(SystemExit):
         pools.load_pools("s2", path=path)
 

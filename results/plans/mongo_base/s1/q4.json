@@ -1,0 +1,176 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "ecom_s1.orders",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "$and": [
+              {
+                "orderDate": {
+                  "$lte": "2024-12-31 00:00:00"
+                }
+              },
+              {
+                "orderDate": {
+                  "$gte": "2024-01-01 00:00:00"
+                }
+              }
+            ]
+          },
+          "queryHash": "891EF370",
+          "planCacheKey": "891EF370",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+              "_id": 1,
+              "customer": 1,
+              "items": 1,
+              "orderDate": 1
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "orderDate": {
+                      "$lte": "2024-12-31 00:00:00"
+                    }
+                  },
+                  {
+                    "orderDate": {
+                      "$gte": "2024-01-01 00:00:00"
+                    }
+                  }
+                ]
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        }
+      }
+    },
+    {
+      "$unwind": {
+        "path": "$items"
+      }
+    },
+    {
+      "$group": {
+        "_id": "$_id",
+        "orderDate": {
+          "$first": "$orderDate"
+        },
+        "customer": {
+          "$first": "$customer"
+        },
+        "order_total": {
+          "$sum": {
+            "$multiply": [
+              "$items.unitPrice",
+              "$items.quantity"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$match": {
+        "order_total": {
+          "$gt": 300
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": true,
+        "orderDate": true,
+        "order_total": true,
+        "orderID": "$_id",
+        "firstName": "$customer.firstName",
+        "secondName": "$customer.secondName"
+      }
+    }
+  ],
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "command": {
+    "aggregate": "orders",
+    "pipeline": [
+      {
+        "$match": {
+          "orderDate": {
+            "$gte": "2024-01-01 00:00:00",
+            "$lte": "2024-12-31 00:00:00"
+          }
+        }
+      },
+      {
+        "$unwind": "$items"
+      },
+      {
+        "$group": {
+          "_id": "$_id",
+          "orderDate": {
+            "$first": "$orderDate"
+          },
+          "customer": {
+            "$first": "$customer"
+          },
+          "order_total": {
+            "$sum": {
+              "$multiply": [
+                "$items.unitPrice",
+                "$items.quantity"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$match": {
+          "order_total": {
+            "$gt": 300
+          }
+        }
+      },
+      {
+        "$project": {
+          "orderID": "$_id",
+          "orderDate": 1,
+          "order_total": 1,
+          "firstName": "$customer.firstName",
+          "secondName": "$customer.secondName"
+        }
+      }
+    ],
+    "explain": true,
+    "allowDiskUse": true,
+    "lsid": {
+      "id": "b'\\xbd\\x11\\x85\\xa6{.NU\\x91y\\xa0h\\xac\\xd8\\xcd\\x87'"
+    },
+    "$db": "ecom_s1"
+  },
+  "ok": 1.0
+}

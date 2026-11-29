@@ -1,0 +1,182 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecom_s2_opt.customers",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "address.city": {
+        "$eq": "New Angel"
+      }
+    },
+    "queryHash": "0AB79C91",
+    "planCacheKey": "1D6E0456",
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 1,
+        "firstName": 1,
+        "secondName": 1,
+        "email": 1,
+        "address.city": 1
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "address.city": 1,
+          "firstName": 1,
+          "secondName": 1,
+          "email": 1,
+          "_id": 1
+        },
+        "indexName": "ix_q1_city_covered",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "address.city": [],
+          "firstName": [],
+          "secondName": [],
+          "email": [],
+          "_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "address.city": [
+            "[\"New Angel\", \"New Angel\"]"
+          ],
+          "firstName": [
+            "[MinKey, MaxKey]"
+          ],
+          "secondName": [
+            "[MinKey, MaxKey]"
+          ],
+          "email": [
+            "[MinKey, MaxKey]"
+          ],
+          "_id": [
+            "[MinKey, MaxKey]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 411,
+    "executionTimeMillis": 2,
+    "totalKeysExamined": 411,
+    "totalDocsExamined": 0,
+    "executionStages": {
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 411,
+      "executionTimeMillisEstimate": 0,
+      "works": 412,
+      "advanced": 411,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "firstName": 1,
+        "secondName": 1,
+        "email": 1,
+        "address.city": 1
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 411,
+        "executionTimeMillisEstimate": 0,
+        "works": 412,
+        "advanced": 411,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "keyPattern": {
+          "address.city": 1,
+          "firstName": 1,
+          "secondName": 1,
+          "email": 1,
+          "_id": 1
+        },
+        "indexName": "ix_q1_city_covered",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "address.city": [],
+          "firstName": [],
+          "secondName": [],
+          "email": [],
+          "_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "address.city": [
+            "[\"New Angel\", \"New Angel\"]"
+          ],
+          "firstName": [
+            "[MinKey, MaxKey]"
+          ],
+          "secondName": [
+            "[MinKey, MaxKey]"
+          ],
+          "email": [
+            "[MinKey, MaxKey]"
+          ],
+          "_id": [
+            "[MinKey, MaxKey]"
+          ]
+        },
+        "keysExamined": 411,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    },
+    "allPlansExecution": []
+  },
+  "command": {
+    "find": "customers",
+    "filter": {
+      "address.city": "New Angel"
+    },
+    "projection": {
+      "_id": 1,
+      "firstName": 1,
+      "secondName": 1,
+      "email": 1,
+      "address.city": 1
+    },
+    "$db": "ecom_s2_opt"
+  },
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "ok": 1.0
+}

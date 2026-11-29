@@ -1,0 +1,194 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecom_s1.products",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "$and": [
+        {
+          "brand.brandName": {
+            "$lte": "M"
+          }
+        },
+        {
+          "stock": {
+            "$gt": 10
+          }
+        },
+        {
+          "brand.brandName": {
+            "$gte": "E"
+          }
+        },
+        {
+          "categories.categoryName": {
+            "$in": [
+              "Cultural",
+              "Population",
+              "Role"
+            ]
+          }
+        }
+      ]
+    },
+    "queryHash": "9F62600F",
+    "planCacheKey": "9F62600F",
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "productName": 1,
+        "stock": 1,
+        "brand.brandName": 1,
+        "categories.categoryName": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "brand.brandName": {
+                "$lte": "M"
+              }
+            },
+            {
+              "stock": {
+                "$gt": 10
+              }
+            },
+            {
+              "brand.brandName": {
+                "$gte": "E"
+              }
+            },
+            {
+              "categories.categoryName": {
+                "$in": [
+                  "Cultural",
+                  "Population",
+                  "Role"
+                ]
+              }
+            }
+          ]
+        },
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 314,
+    "executionTimeMillis": 4,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 5000,
+    "executionStages": {
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 314,
+      "executionTimeMillisEstimate": 0,
+      "works": 5001,
+      "advanced": 314,
+      "needTime": 4686,
+      "needYield": 0,
+      "saveState": 5,
+      "restoreState": 5,
+      "isEOF": 1,
+      "transformBy": {
+        "productName": 1,
+        "stock": 1,
+        "brand.brandName": 1,
+        "categories.categoryName": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "brand.brandName": {
+                "$lte": "M"
+              }
+            },
+            {
+              "stock": {
+                "$gt": 10
+              }
+            },
+            {
+              "brand.brandName": {
+                "$gte": "E"
+              }
+            },
+            {
+              "categories.categoryName": {
+                "$in": [
+                  "Cultural",
+                  "Population",
+                  "Role"
+                ]
+              }
+            }
+          ]
+        },
+        "nReturned": 314,
+        "executionTimeMillisEstimate": 0,
+        "works": 5001,
+        "advanced": 314,
+        "needTime": 4686,
+        "needYield": 0,
+        "saveState": 5,
+        "restoreState": 5,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 5000
+      }
+    },
+    "allPlansExecution": []
+  },
+  "command": {
+    "find": "products",
+    "filter": {
+      "stock": {
+        "$gt": 10
+      },
+      "brand.brandName": {
+        "$gte": "E",
+        "$lte": "M"
+      },
+      "categories.categoryName": {
+        "$in": [
+          "Cultural",
+          "Population",
+          "Role"
+        ]
+      }
+    },
+    "projection": {
+      "productName": 1,
+      "stock": 1,
+      "brand.brandName": 1,
+      "categories.categoryName": 1
+    },
+    "$db": "ecom_s1"
+  },
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "ok": 1.0
+}

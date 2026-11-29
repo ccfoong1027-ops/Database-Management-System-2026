@@ -166,3 +166,33 @@ questions. Never delete entries; add corrections as new entries.
   **all 30 counts match `docs/data.md` section 4** (products, customers, orders, reviews, order
   items in both systems; countries, cities, streets, brands, categories in PostgreSQL). No
   ANALYZE run on PG-default (ANALYZE is a PG-tuned step in the prereg; autovacuum may still run).
+- Built `ecom_s1..s3_tuned` (`CREATE DATABASE ... TEMPLATE ecom_sN`, then
+  `pg_tuned_indexes.sql`, incl. `VACUUM (ANALYZE)`) and migrated `ecom_s1..s3_opt` with indexes:
+  **all 9 migration checks match PostgreSQL at every stage** (logs `results/raw/migration/
+  20261129-*.json`, `results/raw/restore/build_tuned_opt_20261129.log`). Under 2 min in total.
+- New `new/harness/sizes.py`: storage and index sizes per stage (`results/processed/
+  pg_index_sizes_sN.csv`, `mongo_index_sizes_sN.csv`). Totals (MB) s1 / s2 / s3: PG-default
+  20.8 / 135.7 / 386.3; PG-tuned 24.1 / 171.5 / 496.1; Mongo-baseline 8.5 / 87.5 / 260.5;
+  Mongo-optimised 9.0 / 106.3 / 315.4. Matches H4's prediction at every stage (Mongo-opt >
+  Mongo-baseline, < PG-tuned). Mongo-baseline s1 is 8.5 MB here vs 12.2 MB in Shireen's
+  record: a restored database is stored more compactly than one built by many single inserts.
+- Plans saved for all configurations at s1–s3 (Mongo-baseline: s1 only). Mongo-optimised uses
+  its intended index for all six queries at every stage; q1, q2 and q5 are covered (0 documents
+  examined). PG-tuned uses its intended indexes; the first PG-tuned plans ran on a just-started
+  container (cold cache), so they were re-run warm (files overwritten with the warm run).
+  Watch in E1: PG-tuned select_test5 at s3 (single warm EXPLAIN about 230 ms vs PG-default
+  about 120 ms). Single EXPLAIN runs are not timings.
+- Equivalence on real data: **PG-tuned and Mongo-optimised give exactly the same rows, keys and
+  totals as PG-default for all six queries at s1, s2 and s3.** Mongo-baseline at s1: all match
+  except the expected select_test3 (327 vs 364 product-category pairs; xfail); select_test4/6
+  have no IDs, so rows and totals are compared, and match. `pytest` EQ_STAGE=s1: 50 passed,
+  1 xfailed; s2/s3: all pass except "Mongo-baseline not checked yet".
+- **Problem:** Mongo-baseline at s1 took 46 s for plans + fingerprints, almost all in the two
+  `$lookup` queries (select_test5, select_test6) that scan a whole collection per matching
+  document with only `_id` indexes. Work grows roughly with the square of the size, so s2/s3
+  are estimated at hours per run. Not run at s2/s3; needs a decision before E1 (see handover).
+- Bug found and fixed in `pools.py`: write pools assumed the same customer/product IDs exist in
+  every stage, but Stage I and II IDs start at 5001 / 100001 (Shireen regenerated those stages,
+  so the serial counters continued; harmless for the data). Write pools are now drawn per stage
+  (seed "20261127-<stage>"); read pools still must return rows at all three stages. Built:
+  q1–q4, q6 20 sets each; q5 5 (only 5 thresholds exist). Tests updated: 120 passed, 1 skipped.

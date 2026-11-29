@@ -1,0 +1,74 @@
+=== s1 PG-tuned 2026-11-29T06:26:46Z
+    done in 3 s
+=== s1 Mongo-optimised migration 2026-11-29T06:26:49Z
+  orders         9,000 documents      1.2 s
+  reviews       30,000 documents      0.6 s
+ecom_s1_opt.customers: ix_q1_city_covered
+ecom_s1_opt.products: ix_q2_brand_price_covered
+ecom_s1_opt.products: ix_q3_cat_brand_stock
+ecom_s1_opt.orders: ix_q4_date_gross
+ecom_s1_opt.products: ix_q5_minrating_covered
+ecom_s1_opt.orders: ix_q6_pay_country_date
+Checks against PostgreSQL:
+  OK   customers                      postgres=5000  mongo=5000
+  OK   products                       postgres=5000  mongo=5000
+  OK   orders                         postgres=9000  mongo=9000
+  OK   reviews                        postgres=30000  mongo=30000
+  OK   order items                    postgres=48963  mongo=48963
+  OK   product-category links         postgres=9992  mongo=9992
+  OK   sum of gross totals            postgres=74280022.9  mongo=74280022.9
+  OK   products with a rating < 3     postgres=4523  mongo=4523
+  OK   orders without home country    postgres=0  mongo=0
+Log: results\raw\migration\20261129-0626_s1.json
+ALL CHECKS OK
+    done in 8 s
+=== s2 PG-tuned 2026-11-29T06:26:58Z
+    done in 6 s
+=== s2 Mongo-optimised migration 2026-11-29T06:27:04Z
+  orders       100,000 documents      7.6 s
+  reviews      100,000 documents      1.1 s
+ecom_s2_opt.customers: ix_q1_city_covered
+ecom_s2_opt.products: ix_q2_brand_price_covered
+ecom_s2_opt.products: ix_q3_cat_brand_stock
+ecom_s2_opt.orders: ix_q4_date_gross
+ecom_s2_opt.products: ix_q5_minrating_covered
+ecom_s2_opt.orders: ix_q6_pay_country_date
+Checks against PostgreSQL:
+  OK   customers                      postgres=100000  mongo=100000
+  OK   products                       postgres=100000  mongo=100000
+  OK   orders                         postgres=100000  mongo=100000
+  OK   reviews                        postgres=100000  mongo=100000
+  OK   order items                    postgres=551199  mongo=551199
+  OK   product-category links         postgres=200036  mongo=200036
+  OK   sum of gross totals            postgres=834422506.86  mongo=834422506.86
+  OK   products with a rating < 3     postgres=32866  mongo=32866
+  OK   orders without home country    postgres=0  mongo=0
+Log: results\raw\migration\20261129-0627_s2.json
+ALL CHECKS OK
+    done in 20 s
+=== s3 PG-tuned 2026-11-29T06:27:25Z
+    done in 13 s
+=== s3 Mongo-optimised migration 2026-11-29T06:27:38Z
+  orders       300,000 documents     22.6 s
+  reviews      300,000 documents      3.4 s
+ecom_s3_opt.customers: ix_q1_city_covered
+ecom_s3_opt.products: ix_q2_brand_price_covered
+ecom_s3_opt.products: ix_q3_cat_brand_stock
+ecom_s3_opt.orders: ix_q4_date_gross
+ecom_s3_opt.products: ix_q5_minrating_covered
+ecom_s3_opt.orders: ix_q6_pay_country_date
+Checks against PostgreSQL:
+  OK   customers                      postgres=300000  mongo=300000
+  OK   products                       postgres=300000  mongo=300000
+  OK   orders                         postgres=300000  mongo=300000
+  OK   reviews                        postgres=300000  mongo=300000
+  OK   order items                    postgres=1651125  mongo=1651125
+  OK   product-category links         postgres=599735  mongo=599735
+  OK   sum of gross totals            postgres=2500510844.99  mongo=2500510844.99
+  OK   products with a rating < 3     postgres=98743  mongo=98743
+  OK   orders without home country    postgres=0  mongo=0
+Log: results\raw\migration\20261129-0627_s3.json
+ALL CHECKS OK
+    done in 50 s
+=== ALL DONE 2026-11-29T06:28:29Z
+exit 0

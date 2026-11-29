@@ -1,0 +1,487 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecom_s3_opt.products",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "$and": [
+        {
+          "brand.brandName": {
+            "$lte": "M"
+          }
+        },
+        {
+          "stock": {
+            "$gt": 10
+          }
+        },
+        {
+          "brand.brandName": {
+            "$gte": "E"
+          }
+        },
+        {
+          "categories.categoryName": {
+            "$in": [
+              "Cultural",
+              "Population",
+              "Role"
+            ]
+          }
+        }
+      ]
+    },
+    "queryHash": "9F62600F",
+    "planCacheKey": "98FEEE51",
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 1,
+        "productName": 1,
+        "stock": 1,
+        "brand.brandName": 1,
+        "categories.categoryName": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "categories.categoryName": 1,
+            "brand.brandName": 1,
+            "stock": 1
+          },
+          "indexName": "ix_q3_cat_brand_stock",
+          "isMultiKey": true,
+          "multiKeyPaths": {
+            "categories.categoryName": [
+              "categories"
+            ],
+            "brand.brandName": [],
+            "stock": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "categories.categoryName": [
+              "[\"Cultural\", \"Cultural\"]",
+              "[\"Population\", \"Population\"]",
+              "[\"Role\", \"Role\"]"
+            ],
+            "brand.brandName": [
+              "[\"E\", \"M\"]"
+            ],
+            "stock": [
+              "(10, inf.0]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": [
+      {
+        "stage": "PROJECTION_DEFAULT",
+        "transformBy": {
+          "_id": 1,
+          "productName": 1,
+          "stock": 1,
+          "brand.brandName": 1,
+          "categories.categoryName": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "$and": [
+              {
+                "categories.categoryName": {
+                  "$in": [
+                    "Cultural",
+                    "Population",
+                    "Role"
+                  ]
+                }
+              },
+              {
+                "stock": {
+                  "$gt": 10
+                }
+              }
+            ]
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "brand.brandName": 1,
+              "price": 1,
+              "productName": 1,
+              "_id": 1
+            },
+            "indexName": "ix_q2_brand_price_covered",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "brand.brandName": [],
+              "price": [],
+              "productName": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "brand.brandName": [
+                "[\"E\", \"M\"]"
+              ],
+              "price": [
+                "[MinKey, MaxKey]"
+              ],
+              "productName": [
+                "[MinKey, MaxKey]"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1937,
+    "executionTimeMillis": 13,
+    "totalKeysExamined": 2154,
+    "totalDocsExamined": 1937,
+    "executionStages": {
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 1937,
+      "executionTimeMillisEstimate": 4,
+      "works": 2154,
+      "advanced": 1937,
+      "needTime": 216,
+      "needYield": 0,
+      "saveState": 2,
+      "restoreState": 2,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "productName": 1,
+        "stock": 1,
+        "brand.brandName": 1,
+        "categories.categoryName": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 1937,
+        "executionTimeMillisEstimate": 4,
+        "works": 2154,
+        "advanced": 1937,
+        "needTime": 216,
+        "needYield": 0,
+        "saveState": 2,
+        "restoreState": 2,
+        "isEOF": 1,
+        "docsExamined": 1937,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 1937,
+          "executionTimeMillisEstimate": 0,
+          "works": 2154,
+          "advanced": 1937,
+          "needTime": 216,
+          "needYield": 0,
+          "saveState": 2,
+          "restoreState": 2,
+          "isEOF": 1,
+          "keyPattern": {
+            "categories.categoryName": 1,
+            "brand.brandName": 1,
+            "stock": 1
+          },
+          "indexName": "ix_q3_cat_brand_stock",
+          "isMultiKey": true,
+          "multiKeyPaths": {
+            "categories.categoryName": [
+              "categories"
+            ],
+            "brand.brandName": [],
+            "stock": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "categories.categoryName": [
+              "[\"Cultural\", \"Cultural\"]",
+              "[\"Population\", \"Population\"]",
+              "[\"Role\", \"Role\"]"
+            ],
+            "brand.brandName": [
+              "[\"E\", \"M\"]"
+            ],
+            "stock": [
+              "(10, inf.0]"
+            ]
+          },
+          "keysExamined": 2154,
+          "seeks": 199,
+          "dupsTested": 1955,
+          "dupsDropped": 18
+        }
+      }
+    },
+    "allPlansExecution": [
+      {
+        "nReturned": 101,
+        "executionTimeMillisEstimate": 0,
+        "totalKeysExamined": 112,
+        "totalDocsExamined": 101,
+        "score": 1.9019857142857144,
+        "executionStages": {
+          "stage": "PROJECTION_DEFAULT",
+          "nReturned": 101,
+          "executionTimeMillisEstimate": 0,
+          "works": 112,
+          "advanced": 101,
+          "needTime": 11,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 0,
+          "transformBy": {
+            "_id": 1,
+            "productName": 1,
+            "stock": 1,
+            "brand.brandName": 1,
+            "categories.categoryName": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "nReturned": 101,
+            "executionTimeMillisEstimate": 0,
+            "works": 112,
+            "advanced": 101,
+            "needTime": 11,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 0,
+            "docsExamined": 101,
+            "alreadyHasObj": 0,
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nReturned": 101,
+              "executionTimeMillisEstimate": 0,
+              "works": 112,
+              "advanced": 101,
+              "needTime": 11,
+              "needYield": 0,
+              "saveState": 0,
+              "restoreState": 0,
+              "isEOF": 0,
+              "keyPattern": {
+                "categories.categoryName": 1,
+                "brand.brandName": 1,
+                "stock": 1
+              },
+              "indexName": "ix_q3_cat_brand_stock",
+              "isMultiKey": true,
+              "multiKeyPaths": {
+                "categories.categoryName": [
+                  "categories"
+                ],
+                "brand.brandName": [],
+                "stock": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "categories.categoryName": [
+                  "[\"Cultural\", \"Cultural\"]",
+                  "[\"Population\", \"Population\"]",
+                  "[\"Role\", \"Role\"]"
+                ],
+                "brand.brandName": [
+                  "[\"E\", \"M\"]"
+                ],
+                "stock": [
+                  "(10, inf.0]"
+                ]
+              },
+              "keysExamined": 112,
+              "seeks": 12,
+              "dupsTested": 101,
+              "dupsDropped": 0
+            }
+          }
+        }
+      },
+      {
+        "nReturned": 3,
+        "executionTimeMillisEstimate": 0,
+        "totalKeysExamined": 112,
+        "totalDocsExamined": 112,
+        "score": 1.0269857142857142,
+        "executionStages": {
+          "stage": "PROJECTION_DEFAULT",
+          "nReturned": 3,
+          "executionTimeMillisEstimate": 0,
+          "works": 112,
+          "advanced": 3,
+          "needTime": 109,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 0,
+          "isEOF": 0,
+          "transformBy": {
+            "_id": 1,
+            "productName": 1,
+            "stock": 1,
+            "brand.brandName": 1,
+            "categories.categoryName": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "filter": {
+              "$and": [
+                {
+                  "categories.categoryName": {
+                    "$in": [
+                      "Cultural",
+                      "Population",
+                      "Role"
+                    ]
+                  }
+                },
+                {
+                  "stock": {
+                    "$gt": 10
+                  }
+                }
+              ]
+            },
+            "nReturned": 3,
+            "executionTimeMillisEstimate": 0,
+            "works": 112,
+            "advanced": 3,
+            "needTime": 109,
+            "needYield": 0,
+            "saveState": 1,
+            "restoreState": 0,
+            "isEOF": 0,
+            "docsExamined": 112,
+            "alreadyHasObj": 0,
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nReturned": 112,
+              "executionTimeMillisEstimate": 0,
+              "works": 112,
+              "advanced": 112,
+              "needTime": 0,
+              "needYield": 0,
+              "saveState": 1,
+              "restoreState": 0,
+              "isEOF": 0,
+              "keyPattern": {
+                "brand.brandName": 1,
+                "price": 1,
+                "productName": 1,
+                "_id": 1
+              },
+              "indexName": "ix_q2_brand_price_covered",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "brand.brandName": [],
+                "price": [],
+                "productName": [],
+                "_id": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "brand.brandName": [
+                  "[\"E\", \"M\"]"
+                ],
+                "price": [
+                  "[MinKey, MaxKey]"
+                ],
+                "productName": [
+                  "[MinKey, MaxKey]"
+                ],
+                "_id": [
+                  "[MinKey, MaxKey]"
+                ]
+              },
+              "keysExamined": 112,
+              "seeks": 1,
+              "dupsTested": 0,
+              "dupsDropped": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "command": {
+    "find": "products",
+    "filter": {
+      "brand.brandName": {
+        "$gte": "E",
+        "$lte": "M"
+      },
+      "categories.categoryName": {
+        "$in": [
+          "Cultural",
+          "Population",
+          "Role"
+        ]
+      },
+      "stock": {
+        "$gt": 10
+      }
+    },
+    "projection": {
+      "_id": 1,
+      "productName": 1,
+      "stock": 1,
+      "brand.brandName": 1,
+      "categories.categoryName": 1
+    },
+    "$db": "ecom_s3_opt"
+  },
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "ok": 1.0
+}

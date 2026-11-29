@@ -1,0 +1,192 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecom_s3_opt.orders",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "$and": [
+        {
+          "orderDate": {
+            "$lte": "2024-12-31 00:00:00"
+          }
+        },
+        {
+          "grossTotal": {
+            "$gt": 300
+          }
+        },
+        {
+          "orderDate": {
+            "$gte": "2024-01-01 00:00:00"
+          }
+        }
+      ]
+    },
+    "queryHash": "3C1C745A",
+    "planCacheKey": "67221503",
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 1,
+        "orderDate": 1,
+        "grossTotal": 1,
+        "customer.customerID": 1,
+        "customer.firstName": 1,
+        "customer.secondName": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "orderDate": 1,
+            "grossTotal": 1
+          },
+          "indexName": "ix_q4_date_gross",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "orderDate": [],
+            "grossTotal": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "orderDate": [
+              "[new Date(1704067200000), new Date(1735603200000)]"
+            ],
+            "grossTotal": [
+              "(300, inf.0]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 150559,
+    "executionTimeMillis": 767,
+    "totalKeysExamined": 152566,
+    "totalDocsExamined": 150559,
+    "executionStages": {
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 150559,
+      "executionTimeMillisEstimate": 348,
+      "works": 152566,
+      "advanced": 150559,
+      "needTime": 2006,
+      "needYield": 0,
+      "saveState": 153,
+      "restoreState": 153,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "orderDate": 1,
+        "grossTotal": 1,
+        "customer.customerID": 1,
+        "customer.firstName": 1,
+        "customer.secondName": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 150559,
+        "executionTimeMillisEstimate": 305,
+        "works": 152566,
+        "advanced": 150559,
+        "needTime": 2006,
+        "needYield": 0,
+        "saveState": 153,
+        "restoreState": 153,
+        "isEOF": 1,
+        "docsExamined": 150559,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 150559,
+          "executionTimeMillisEstimate": 124,
+          "works": 152566,
+          "advanced": 150559,
+          "needTime": 2006,
+          "needYield": 0,
+          "saveState": 153,
+          "restoreState": 153,
+          "isEOF": 1,
+          "keyPattern": {
+            "orderDate": 1,
+            "grossTotal": 1
+          },
+          "indexName": "ix_q4_date_gross",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "orderDate": [],
+            "grossTotal": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "orderDate": [
+              "[new Date(1704067200000), new Date(1735603200000)]"
+            ],
+            "grossTotal": [
+              "(300, inf.0]"
+            ]
+          },
+          "keysExamined": 152566,
+          "seeks": 2007,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    },
+    "allPlansExecution": []
+  },
+  "command": {
+    "find": "orders",
+    "filter": {
+      "orderDate": {
+        "$gte": "2024-01-01 00:00:00",
+        "$lte": "2024-12-31 00:00:00"
+      },
+      "grossTotal": {
+        "$gt": 300
+      }
+    },
+    "projection": {
+      "_id": 1,
+      "orderDate": 1,
+      "grossTotal": 1,
+      "customer.customerID": 1,
+      "customer.firstName": 1,
+      "customer.secondName": 1
+    },
+    "$db": "ecom_s3_opt"
+  },
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "ok": 1.0
+}
