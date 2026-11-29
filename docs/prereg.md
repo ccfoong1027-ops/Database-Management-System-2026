@@ -1,10 +1,13 @@
-# Pre-registration v1 — Tech New experiments (N02, N03, N18)
+# Pre-registration — Tech New experiments (N02, N03, N18)
 
 **Status:** Version 1, reviewed by Shireen and Bryan, frozen as Git tag `prereg-v1` on
 28 Nov 2026, before any timed run (E1 starts 6 Dec 2026).
 **Author:** Che Hui. **Reviewed by:** Shireen, Bryan.
 **Rule:** nothing in this file is changed after the tag. Changes go in section 10 (Deviations)
 of a new version `prereg-v2`, with date and reason.
+**Version 2 (draft, 29 Nov 2026):** sections 1–9 are unchanged from `prereg-v1`; section 10 adds
+deviations D1–D2, approved by Che Hui on 29 Nov 2026, still before any timed run. To be frozen
+as tag `prereg-v2` once Shireen and Bryan have reviewed section 10.
 
 ## 1. Research question
 
@@ -140,4 +143,44 @@ All raw timings kept. Real measurements only; no simulated or adjusted numbers.
 
 ## 10. Deviations
 
-None yet.
+### D1. Replacement literal values (29 Nov 2026; sections 2.2 and 5, W1)
+
+**What:** three Table 3 values do not occur in the seeded data at all three stages, so the
+experiments use replacements:
+
+| Query | Table 3 value | Replacement |
+|---|---|---|
+| select_test1 | city Port John | New Angel |
+| select_test6 | country Estonia | Cameroon (customer's home country, as in 2.2) |
+| select_test3 | categories Under, Side, Unit, After, Control | Cultural, Population, Role |
+
+All other Table 3 values (brands starting with A, price 100–300, brands E–M, stock > 10, 2024
+dates, total > 300, rating < 3, PayPal) exist at all stages and are unchanged.
+
+**Why:** prereg 2.2 requires a replacement when a value does not exist, chosen before timing.
+**How chosen:** Shireen's `find_values.py` (branch `tech-base`) ranks the values present in all
+three stages by the summed relative difference of their row counts from the article's Table 4,
+and the closest was taken (`docs/data.md` section 8). No timing was involved.
+
+**Consequence:** select_test3 filters on **three** categories instead of five, because only
+three category names exist in all three stages (Stage I has 25 categories). Its row counts
+(PostgreSQL 364 / 639 / 1,955 at s1 / s2 / s3) are therefore not comparable with Table 4
+(424 / 216 / 5,467), and Section 5 compares select_test3 with the article only as a ratio
+between systems, with this caveat. Code: `new/harness/queries.py` (`LITERALS`; the Table 3
+values are kept as `TABLE3_LITERALS`).
+
+### D2. Per-stage dimension sizes in the generator (29 Nov 2026; section 2, data)
+
+**What:** the seeded generator (`base/data/generate_data_v6_seeded.py`, change 7 in
+`docs/data.md` and `NOTICE.md`) uses Table 2's per-stage numbers of countries, cities, streets,
+brands and categories. The authors' code uses the Stage III sizes for every stage.
+**Why:** with the original sizes, Stages I and II did not match Table 2. Stage III is unchanged.
+**Consequence:** none for the configurations or hypotheses. Distinct countries stay below the
+nominal number (82 at s2, 159 at s3) because the generator reuses a country when Faker repeats
+a name, as the original does.
+
+### Open (not yet a deviation)
+
+- Stage III has 300,000 reviews (Table 2); the authors' code generates 200,000. This likely
+  explains select_test5 at s3 (98,743 rows vs 70,070 in Table 4). To be agreed with Shireen;
+  recorded here as D3 if the data are changed.

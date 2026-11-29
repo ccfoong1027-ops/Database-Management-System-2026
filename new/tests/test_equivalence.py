@@ -81,6 +81,6 @@ def test_results_are_not_all_empty():
     data = load()
     nonempty = [q for q in QUERIES if data.get(("pg_default", q), {}).get("rows") not in ("", "0")]
     if STAGE.startswith("t"):
-        pytest.skip("test data: Port John, the categories and Estonia do not exist in it")
+        pytest.skip("test data: the experiment city, categories and country do not exist in it")
     assert len(nonempty) == len(QUERIES), f"queries with no rows: " \
         f"{sorted(set(QUERIES) - set(nonempty))}; agree replacement values (docs/prereg.md 2.2)"

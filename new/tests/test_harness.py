@@ -25,7 +25,15 @@ def test_every_configuration_has_all_six_queries():
         assert sorted(QUERIES[config]) == QUERY_IDS, config
 
 
-def test_sql_uses_the_table3_literals():
+def test_literals_are_table3_except_the_d1_replacements():
+    from new.harness.queries import TABLE3_LITERALS
+    changed = {k for k in TABLE3_LITERALS if TABLE3_LITERALS[k] != LITERALS[k]}
+    assert changed == {"city", "categories", "country"}            # prereg-v2 D1
+    assert LITERALS["city"] == "New Angel" and LITERALS["country"] == "Cameroon"
+    assert LITERALS["categories"] == ["Cultural", "Population", "Role"]
+
+
+def test_sql_uses_the_experiment_literals():
     for config in ("pg_default", "pg_tuned"):
         sql = QUERIES[config]
         assert f"'{LITERALS['city']}'" in sql["q1"]
@@ -33,7 +41,7 @@ def test_sql_uses_the_table3_literals():
         assert all(f"'{c}'" in sql["q3"] for c in LITERALS["categories"])
         assert "> 300" in sql["q4"]
         assert "r.rating < 3" in sql["q5"]
-        assert "'Estonia'" in sql["q6"] and "'PayPal'" in sql["q6"]
+        assert f"'{LITERALS['country']}'" in sql["q6"] and "'PayPal'" in sql["q6"]
 
 
 def test_select_test6_sql_is_the_corrected_join():

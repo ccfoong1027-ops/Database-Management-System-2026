@@ -136,3 +136,20 @@ questions. Never delete entries; add corrections as new entries.
   to the repo evidence, with what can be written now (R44–R46, R49–R51, R53–R55), what needs the
   data (R47 after the Lit Review articles, R48 from `docs/data.md`, R52, R56, R57) and what needs
   the runs (R58, R59). Che Hui writes the prose.
+
+## 2026-11-29
+
+- Shireen's Stage I–III data arrived early on branch `tech-base` (`docs/data.md`, seeded
+  generator, check scripts, logs; dumps on Google Drive with SHA-256 hashes). Checked it:
+  her seven generator changes match `docs/data.md` line by line; the dictionary customer lookup
+  gives the same output because emails come from `fake.unique.email()`; counts match Table 2 and
+  PostgreSQL = MongoDB; no secrets committed. Small fixes for her branch: generation logs are
+  UTF-16 (PowerShell `>`), helper scripts sit at the repo root.
+- Che Hui approved generator change 7 and the replacement literal values. Wrote prereg
+  version 2 draft (section 10: D1 replacements New Angel / Cameroon / Cultural, Population, Role,
+  select_test3 now 3 categories; D2 per-stage dimension sizes; open item: Stage III 300,000
+  reviews vs 200,000 in the authors' code). `queries.py` now uses the D1 values (`LITERALS`),
+  keeping `TABLE3_LITERALS`; `NOTICE.md` lists change 7. Tag `prereg-v2` not created yet: waits
+  for Shireen's and Bryan's review of section 10. Tests: 120 passed, 1 skipped.
+- Brought `main`'s README commit (e4b6088, AI-assistance section removed) into `tech-new` by
+  fast-forward.

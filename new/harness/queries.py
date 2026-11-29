@@ -12,15 +12,16 @@
 - ``mongo_opt``: the optimised documents (``new/design/mongo_opt.md`` section 5).
 
 Each MongoDB entry is a function ``db -> cursor``; the harness reads every cursor to the end.
-Literal values follow Table 3; replacements, if the real data lacks one, go in ``LITERALS`` and
-are recorded in ``docs/data.md`` and a pre-registration amendment.
+Literal values follow Table 3 (``TABLE3_LITERALS``) except three that do not exist in the seeded
+data; ``LITERALS`` holds the replacements approved in ``docs/prereg.md`` section 10, D1
+(29 Nov 2026), also recorded in ``docs/data.md`` section 8.
 """
 from datetime import datetime
 
 QUERY_IDS = ["q1", "q2", "q3", "q4", "q5", "q6"]
 ARTICLE_NAMES = {f"q{i}": f"select_test{i}" for i in range(1, 7)}
 
-LITERALS = {
+TABLE3_LITERALS = {
     "city": "Port John",
     "brand_prefix": "A",
     "price_min": 100, "price_max": 300,
@@ -33,6 +34,12 @@ LITERALS = {
     "country": "Estonia",
     "payment": "PayPal",
 }
+
+# prereg-v2 D1: replacements for values absent from the seeded data (all three stages).
+LITERALS = {**TABLE3_LITERALS,
+            "city": "New Angel",
+            "categories": ["Cultural", "Population", "Role"],
+            "country": "Cameroon"}
 
 
 def build_queries(L):

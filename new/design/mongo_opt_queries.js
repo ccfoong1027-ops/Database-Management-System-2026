@@ -1,7 +1,8 @@
 // The six queries for Mongo-optimised (N05), as mongosh code, for manual use and for
 // new/tests/mongo_opt_schema_check.js. The harness uses new/harness/queries.py, which is the
 // single source of truth: if a query changes there, change it here too.
-// Literal values follow Table 3 of the article; replacements, if any, are in docs/data.md.
+// Literal values here follow Table 3 (the schema check uses them). Experiments use the
+// replacements in new/harness/queries.py LITERALS (docs/prereg.md section 10, D1).
 
 const Q = {
   select_test1: () => db.customers.find(
