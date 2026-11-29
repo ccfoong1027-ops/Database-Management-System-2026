@@ -267,5 +267,8 @@ questions. Never delete entries; add corrections as new entries.
   - Family 3 (PG-tuned vs PG-default): 18 tested, 18 significant. PG-tuned faster in 14 cells
     (s2/s3 ratios down to 0.09); slower in 4: s1 q3 1.03 (small), s1 q5 1.27, s1 q6 1.41
     (small), s3 q5 1.29 (medium). To look into with plans before the write-up.
-  - Resources (E5 data from the same runs): Mongo-baseline used the most CPU time per cell
-    (cell medians about 116–121% CPU, up to 3 cores); see `resources_e1.csv`.
+  - Resources (E5 data from the same runs; median over sessions of the per-cell mean, % of one
+    core, ceiling 400): Mongo-baseline about 120% for 12–22 min per cell, memory peak 705 MB at
+    s3; Mongo-optimised 46–64%, peak 612 MB; PG-tuned 13–69%, peak 140 MB; PG-default 22%,
+    79%, 172% at s1/s2/s3 (highest mean at s3, peak 266%), peak 178 MB. See
+    `resources_e1.csv`. Short cells have few samples (5–58), so these are indicative.
