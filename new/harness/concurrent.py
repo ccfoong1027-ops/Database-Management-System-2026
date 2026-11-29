@@ -58,7 +58,7 @@ def run(a, write_pcts=(0,), container=None, replset=False, before_rep=None, afte
                 spec = {"run_id": run_id, "exp": a.exp, "config": a.config, "stage": a.stage,
                         "dbname": dbname, "clients": n, "write_pct": wp, "rep": rep,
                         "ramp_s": a.ramp, "window_s": a.window, "pools": pools,
-                        "replset": replset}
+                        "replset": replset, "container": container}
                 meta = dict(base_meta, run_id=run_id, clients=n, write_pct=wp, rep=rep,
                             started_utc=started.isoformat(timespec="seconds"))
                 if before_rep:

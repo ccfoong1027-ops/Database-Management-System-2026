@@ -187,6 +187,9 @@ def run_cell(spec, out_path):
     out_q = ctx.Queue()
     procs = [ctx.Process(target=client_main, args=(spec, c, ready, go, t_start, out_q),
                          daemon=True) for c in range(1, n + 1)]
+    from new.harness.monitor import Monitor, summary
+    res_path = out_path.with_suffix(".resources.csv")
+    mon = Monitor(spec["container"], res_path).start()
     for p in procs:
         p.start()
     ready.wait(timeout=300)
@@ -200,6 +203,11 @@ def run_cell(spec, out_path):
     results = [out_q.get() for _ in procs]      # drain before join (large payloads)
     for p in procs:
         p.join()
+    res = mon.stop()
+    w0 = t_start.value + spec["ramp_s"]
+    window = [r for r in mon.rows if w0 <= r["ts_epoch"] <= w0 + spec["window_s"]]
+    res.update({f"window_{k}": v for k, v in summary(window).items()},
+               window_samples=len(window), file=res_path.name)
     results.sort(key=lambda r: r[0])
     rows = [r for _, rs, _ in results for r in rs]
     infos = [i for _, _, i in results]
@@ -208,6 +216,7 @@ def run_cell(spec, out_path):
         w.writeheader()
         w.writerows(rows)
     meta = {"t_start_utc": datetime.fromtimestamp(t_start.value, timezone.utc).isoformat(),
+            "resources": res,
             "host_cpu_pct_1s": cpu, "client_errors": [i for i in infos if i["error"]],
             "ops_per_client": {i["client"]: i.get("ops") for i in infos}}
     return rows, infos, meta

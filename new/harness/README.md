@@ -10,9 +10,12 @@
 | `concurrent.py` | E3: read-only, 1/4/8/16/32 clients, 5 × (10 s + 60 s) |
 | `mixed.py`, `writes.py` | E4: 8 clients, 100/0, 90/10, 70/30; order insert (1 transaction) and stock decrement; data restored after every repetition |
 | `../analysis/summarise.py` | Summary per configuration, stage and query; session medians |
+| `monitor.py` | E5: container CPU % and memory every second (`runner.py --monitor`; always on in E3/E4) → `<run>.resources.csv` |
+| `sizes.py` | E5/H4: storage and index sizes per stage → `results/processed/*_index_sizes_<stage>.csv` |
+| `../analysis/resources.py` | E5: CPU mean/p95/max and memory mean/max per run (E3/E4: measured window only) |
 | `../analysis/throughput.py` | E3/E4: ops/s mean and range over repetitions; p50/p95/p99 per cell and per query |
 
-Later: `monitor.py` (E5).
+
 
 ## How a run works (`docs/prereg.md` section 7)
 
@@ -113,3 +116,19 @@ Results in `results/raw/smoke_e3/`, `smoke_e4/`, `results/processed/throughput_s
 - Host CPU was 63–75% from 4 clients up (clients and database on one laptop).
 - The first PG-default 30% file (`...124127_pg_default_t0_c8_w30_r1`) used the earlier guarded
   stock update (651 of 769 stock writes were no-ops); kept, not used.
+
+## E5 resource monitor (`monitor.py`, 29 Nov 2026)
+
+- Docker stats stream of the database container, one sample per second; CPU % as `docker stats`
+  computes it (100 = one CPU, ceiling 400 for the 4-CPU limit); memory = usage − inactive file
+  cache, MB. The stream has a 3 s read timeout and is reopened after a container restart
+  (`--cold`); `stop()` waits 1.5 s so the last samples arrive. Monitoring errors never stop a
+  timed run (`monitor_error`, `gaps` in the `.meta.json`).
+- Single-client: `python -m new.harness.runner ... --monitor`. E3/E4: always on; the meta also
+  has `window_*` values for the 60 s measured window. Summary: `python -m new.analysis.resources
+  <exp>` → `results/processed/resources_<exp>.csv`.
+- Checked on 29 Nov (`results/raw/smoke_e5/`, test runs, not results): E3 4 clients, 10 s window
+  → 10 samples in the window; single client with `--cold` on s2 (two restarts, 21 s) → 17
+  samples, one 1 s gap at the restart. Two earlier versions (a plain stream that hung after a
+  restart, and per-second polling that only reached one sample per 2 s) were replaced; their
+  smoke files are kept.

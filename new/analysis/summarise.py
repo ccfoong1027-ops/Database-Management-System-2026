@@ -51,7 +51,8 @@ def session_medians(df):
 
 
 def load(exp):
-    files = sorted((REPO / "results" / "raw" / exp).glob("*.csv"))
+    files = sorted(f for f in (REPO / "results" / "raw" / exp).glob("*.csv")
+                   if not f.name.endswith(".resources.csv"))
     if not files:
         raise SystemExit(f"no CSV files in results/raw/{exp}")
     return pd.concat([pd.read_csv(f) for f in files], ignore_index=True)

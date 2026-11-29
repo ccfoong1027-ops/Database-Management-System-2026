@@ -222,6 +222,8 @@ def main():
                     help="article protocol: 15 runs, first 2 marked warm-up, no cold run")
     ap.add_argument("--queries", default=",".join(QUERY_IDS))
     ap.add_argument("--db", help="override the database name")
+    ap.add_argument("--monitor", action="store_true",
+                    help="E5: sample container CPU and memory every second (monitor.py)")
     a = ap.parse_args()
     if a.article_method:
         a.runs, a.warmup, a.cold = 13, 2, False
@@ -248,6 +250,10 @@ def main():
     print(f"run {run_id}: {a.config} {dbname} session {a.session}, queries {queries}, "
           f"cold={a.cold} warmup={a.warmup} runs={a.runs}")
 
+    mon = None
+    if a.monitor:
+        from new.harness.monitor import Monitor
+        mon = Monitor(container, csv_path.with_suffix(".resources.csv")).start()
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
@@ -315,6 +321,9 @@ def main():
                   f"{med:.2f} ms over {len(lat)} ok runs{flag}")
 
     close(h)
+    if mon:
+        meta["resources"] = mon.stop()
+        meta["resources"]["file"] = csv_path.with_suffix(".resources.csv").name
     meta["finished_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     meta_path.write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
     print(f"wrote {csv_path.relative_to(REPO)}")

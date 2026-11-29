@@ -220,3 +220,14 @@ questions. Never delete entries; add corrections as new entries.
   the same documents and are never faster: **current orders kept**, alternative indexes dropped
   (6 indexes per stage, as designed). Same rows for both variants. Raw: `results/raw/
   index_order/`; summary `results/processed/index_order.csv`. Design tuning, not an experiment.
+- N14 (E5): wrote `new/harness/monitor.py` (container CPU % and memory every second from the
+  Docker stats stream, as `docker stats` computes them; ceiling 400% for 4 CPUs) and
+  `new/analysis/resources.py`; `runner.py --monitor`, always on in E3/E4 (meta has the
+  measured-window values). The analysis scripts now skip `*.resources.csv`. Two first versions
+  failed in the smoke test and were replaced: a plain stream hung after `--cold` restarted the
+  container (0 samples), and per-request polling only reached one sample per 2 s. Final:
+  stream with a 3 s read timeout, reopened after a restart, and a 1.5 s wait in `stop()`.
+  Checked: E3 4 clients → 10 samples in a 10 s window; single client `--cold` s2, 21 s with two
+  restarts → 17 samples. `test_monitor.py` (5 tests); CSV-schema test now skips monitor files
+  and the N05 index-order files. Suite: 126 passed, 1 skipped. Smoke files in
+  `results/raw/smoke_e5/` are test runs, not results.

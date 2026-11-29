@@ -27,7 +27,8 @@ CELL = ["config", "stage", "clients", "write_pct"]
 
 
 def load(exp):
-    files = sorted((REPO / "results" / "raw" / exp).glob("*.csv"))
+    files = sorted(f for f in (REPO / "results" / "raw" / exp).glob("*.csv")
+                   if not f.name.endswith(".resources.csv"))
     if not files:
         raise SystemExit(f"no CSV files in results/raw/{exp}")
     frames = []

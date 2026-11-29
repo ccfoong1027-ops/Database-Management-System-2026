@@ -109,6 +109,8 @@ def _latest(pattern):
 
 def test_runner_csv_schema():
     for path in _latest("*/*.csv"):
+        if path.name.endswith(".resources.csv") or path.parent.name == "index_order":
+            continue                     # monitor output / N05 design tuning: own schemas
         with open(path, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             if reader.fieldnames == LOAD_COLS:      # written by load.py (E3/E4)
