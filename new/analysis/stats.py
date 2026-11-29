@@ -50,7 +50,7 @@ OUT_COLS = ["family", "family_name", "a", "b", "stage", "query", "n_a", "n_b",
             "median_a", "median_a_lo", "median_a_hi", "median_b", "median_b_lo", "median_b_hi",
             "ratio", "ratio_lo", "ratio_hi", "u", "p", "p_holm", "significant",
             "cliffs_delta", "magnitude", "sessions_a", "sessions_b", "session_median_a",
-            "session_median_b", "session_ratio", "gap_closed"]
+            "session_median_b", "session_ratio", "gap_closed", "note"]
 
 
 def _arr(x):
@@ -186,12 +186,23 @@ def compare(df, n_boot=N_BOOT, seed=SEED, alpha=ALPHA):
     """Run every family comparison present in a raw-timings DataFrame (runner.py columns)."""
     ok = measured_ok(df)
     sess = ok.groupby(["config", "stage", "query", "session"])["latency_ms"].median()
+    timed_out = set(map(tuple, df.loc[df["error"].fillna("").astype(str).str.startswith(
+        "TIMEOUT"), ["config", "stage", "query"]].drop_duplicates().to_numpy()))
     rows = []
-    for fam, a, b in pairs_for(ok):
-        for (stage, query), g in ok[ok["config"].isin([a, b])].groupby(["stage", "query"]):
+    for fam, a, b in pairs_for(df):
+        for (stage, query), _ in df[df["config"].isin([a, b])].groupby(["stage", "query"]):
+            g = ok[(ok["stage"] == stage) & (ok["query"] == query)]
             xa = g.loc[g["config"] == a, "latency_ms"].to_numpy(float)
             xb = g.loc[g["config"] == b, "latency_ms"].to_numpy(float)
             if len(xa) == 0 or len(xb) == 0:
+                # prereg-v2 D3: no successful measured run -> not tested, reported as such
+                missing = [c for c, x in ((a, xa), (b, xb)) if len(x) == 0]
+                why = ("not completed within 600 s" if any((c, stage, query) in timed_out
+                                                         for c in missing)
+                       else "no successful measured run")
+                rows.append({"family": fam, "family_name": FAMILY_NAMES[fam], "a": a, "b": b,
+                             "stage": stage, "query": query, "n_a": len(xa), "n_b": len(xb),
+                             "p": np.nan, "note": f"{', '.join(missing)}: {why}"})
                 continue
             sa = sess.get((a, stage, query), pd.Series(dtype=float)).to_numpy(float)
             sb = sess.get((b, stage, query), pd.Series(dtype=float)).to_numpy(float)
@@ -200,6 +211,7 @@ def compare(df, n_boot=N_BOOT, seed=SEED, alpha=ALPHA):
                          **compare_pair(xa, xb, sa, sb, n_boot, seed)})
     out = pd.DataFrame(rows, columns=[c for c in OUT_COLS if c not in
                                       ("p_holm", "significant", "gap_closed")])
+    out["note"] = out["note"].astype(object).fillna("")
     out["p_holm"] = np.nan
     out["significant"] = False
     for fam, idx in out.groupby("family").groups.items():
@@ -208,7 +220,8 @@ def compare(df, n_boot=N_BOOT, seed=SEED, alpha=ALPHA):
         out.loc[idx, "significant"] = rej
     # Family 2 only (H2, prereg section 3): closed if the ratio CI includes 1.0 or lies below it.
     out["gap_closed"] = np.where(out["family"] == 2,
-                                 np.where(out["ratio_lo"] <= 1.0, "yes", "no"), "")
+                                 np.where(out["ratio_lo"].isna(), "",
+                                          np.where(out["ratio_lo"] <= 1.0, "yes", "no")), "")
     return out[OUT_COLS]
 
 

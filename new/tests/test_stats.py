@@ -226,3 +226,17 @@ def test_compare_is_order_independent():
     a = st.compare(df, n_boot=500)
     b = st.compare(df.sample(frac=1, random_state=3), n_boot=500)
     pd.testing.assert_frame_equal(a.reset_index(drop=True), b.reset_index(drop=True))
+
+
+def test_timed_out_cell_is_reported_not_tested():
+    """prereg-v2 D3: a cell with no successful run is listed as not completed, without a test,
+    and does not count in the Holm family."""
+    df = synthetic_runs({"mongo_base": 40, "mongo_opt": 10}, queries=("q5", "q6"))
+    df.loc[(df["config"] == "mongo_base") & (df["query"] == "q6"), ["ok", "error"]] = \
+        [0, "TIMEOUT (> 600 s): ExecutionTimeout"]
+    out = st.compare(df, n_boot=500).set_index("query")
+    assert out.loc["q6", "note"] == "mongo_base: not completed within 600 s"
+    assert np.isnan(out.loc["q6", "p"]) and np.isnan(out.loc["q6", "p_holm"])
+    assert not out.loc["q6", "significant"]
+    assert out.loc["q5", "note"] == "" and out.loc["q5", "p_holm"] == pytest.approx(
+        out.loc["q5", "p"])                                 # Holm over 1 test only

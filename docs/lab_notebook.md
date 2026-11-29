@@ -231,3 +231,10 @@ questions. Never delete entries; add corrections as new entries.
   restarts → 17 samples. `test_monitor.py` (5 tests); CSV-schema test now skips monitor files
   and the N05 index-order files. Suite: 126 passed, 1 skipped. Smoke files in
   `results/raw/smoke_e5/` are test runs, not results.
+- Reviewed the prereg-v2 draft before freezing. One gap: D3 says a query with no successful
+  run is reported as "not completed within 600 s", but `stats.py` dropped such cells silently.
+  Fixed: such cells are now listed with a `note` and no test (p = NaN, so they do not count in
+  Holm); new test. Suite: 127 passed, 1 skipped.
+- **Tagged `prereg-v2`** (D1–D3) on Che Hui's instruction, before Shireen's and Bryan's review
+  so that E1 can start; the header says so, and any change after their review goes into
+  `prereg-v3`. No timed run has been made yet.

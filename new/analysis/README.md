@@ -22,6 +22,7 @@ For each family pair present in the data and each (stage, query):
 | `cliffs_delta`, `magnitude` | P(a > b) − P(a < b); positive = a slower. negligible < 0.147 ≤ small < 0.33 ≤ medium < 0.474 ≤ large |
 | `sessions_a/b`, `session_median_a/b`, `session_ratio` | Session medians (runs are not fully independent), the median of them, and their ratio |
 | `gap_closed` | Family 2 only (H2): `yes` if the ratio CI includes 1.0 or lies below it, `no` if entirely above |
+| `note` | prereg-v2 D3: a cell where one side has no successful measured run is listed but not tested ("not completed within 600 s" if it timed out); it does not count in Holm |
 
 Implementation choices where the prereg is silent (not deviations): percentile bootstrap; each
 CI starts its own generator with the seed and the samples are sorted first, so results do not

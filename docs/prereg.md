@@ -5,9 +5,10 @@
 **Author:** Che Hui. **Reviewed by:** Shireen, Bryan.
 **Rule:** nothing in this file is changed after the tag. Changes go in section 10 (Deviations)
 of a new version `prereg-v2`, with date and reason.
-**Version 2 (draft, 29 Nov 2026):** sections 1–9 are unchanged from `prereg-v1`; section 10 adds
-deviations D1–D3, approved by Che Hui on 29 Nov 2026, still before any timed run. To be frozen
-as tag `prereg-v2` once Shireen and Bryan have reviewed section 10.
+**Version 2, frozen as Git tag `prereg-v2` on 29 Nov 2026, before any timed run:** sections 1–9
+are unchanged from `prereg-v1`; section 10 adds deviations D1–D3, approved by Che Hui. Che Hui
+froze it before Shireen's and Bryan's review of section 10, so that E1 can start; they review
+it afterwards, and any change goes into a new version `prereg-v3` with date and reason.
 
 ## 1. Research question
 
