@@ -1,4 +1,4 @@
-# Data generation record (base reproduction)
+﻿# Data generation record (base reproduction)
 
 Prepared by Shireen, branch `tech-base`. Drafted with an AI assistant (Claude); include in the group's AI assistance disclosure. Items marked **TODO** still need a value.
 
@@ -115,11 +115,12 @@ Stored on the group's Google Drive (not in GitHub): <PASTE THE DRIVE FOLDER LINK
 
 | File                  | SHA256 |
 | --------------------- | ------ |
-| pg_ecom_s1.dump       | <hash> |
-| pg_ecom_s2.dump       | <hash> |
-| pg_ecom_s3.dump       | <hash> |
-| mongo_ecom_s1.archive | <hash> |
-| mongo_ecom_s2.archive | <hash> |
-| mongo_ecom_s3.archive | <hash> |
+| pg_ecom_s1.dump | 14aaa7af1100f76301e663789ddd87d0c26ea8dd3a6b0da97049b8902fef5800 |
+| pg_ecom_s2.dump | 6dbbccb735121fe843bf8b3ec2fcf7ac847e724d887f79a24a02e0ca3ace801e |
+| pg_ecom_s3.dump | 7d7d970f42666ecb0ad7047ab20542274fa52adc939ee0eb58e9a0af3e3e8c15 |
+| mongo_ecom_s1.archive | c8c92eccf40bfde517cca009c50dbbd24c8edfcad89d64c51f6a259bf612ef9a |
+| mongo_ecom_s2.archive | 333bdcc796de9ba64993151fe4e658f15aaa317cca41d086967834fb082076b9 |
+| mongo_ecom_s3.archive | 895a83b5e375f0e22e9db61728da8bf039b6fa62293de91d27878fa04f97dfb1 |
 
 Restore: `pg_restore` for the PostgreSQL dumps and `mongorestore --gzip --archive=<file>` for the MongoDB archives.
+
