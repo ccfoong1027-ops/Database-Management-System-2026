@@ -254,6 +254,25 @@ def test_throughput(df):
     assert t["p99_ms"] < 5000
 
 
+def test_empty_rep_counts_as_zero_and_stops_are_not_failures(df):
+    stop = "TIMEOUT (window end): x"
+    extra = [_row("c", "rampup", 1, 3.0, session=3), _row("c", "tail", 0, 70000.0, session=3)]
+    extra[1]["error"] = stop
+    m = _row("a", "measured", 0, 9999.0)
+    m["error"] = stop
+    d = pd.concat([df, pd.DataFrame(extra + [m])], ignore_index=True)
+    r = tp.per_rep(d).set_index("file")
+    assert r.loc["c", "ops_per_s"] == 0 and r.loc["c", "ok_ops"] == 0
+    assert r.loc["c", "stopped"] == 1 and r.loc["c", "failed"] == 0
+    assert r.loc["a", "failed"] == 2 and r.loc["a", "stopped"] == 1
+    t = tp.throughput(d).iloc[0]
+    assert t["reps"] == 3 and t["ops_per_s_min"] == 0
+    assert t["ops_per_s_mean"] == pytest.approx((2.0 + 4.1 + 0) / 3)
+    assert t["failed"] == 2 and t["stopped"] == 2
+    only = tp.throughput(pd.DataFrame(extra)).iloc[0]
+    assert only["reps"] == 1 and only["n"] == 0 and only["ops_per_s_mean"] == 0
+
+
 def test_latency_by_query(df):
     lat = tp.latency_by_query(df).set_index("query")
     assert lat.loc["q2", "n"] == 1 and lat.loc["q2", "p50_ms"] == pytest.approx(50.0)

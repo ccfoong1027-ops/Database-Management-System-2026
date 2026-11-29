@@ -1,0 +1,250 @@
+{
+  "git_commit": "8312f3aa2c23def78fbfb724a593fbce90212cdc",
+  "git_dirty": true,
+  "args": {
+    "exp": "e3",
+    "config": "pg_default",
+    "stage": "s2",
+    "clients": "8",
+    "reps": 5,
+    "first_rep": 1,
+    "ramp": 10.0,
+    "window": 60.0,
+    "db": null,
+    "pool_stage": null
+  },
+  "seed": 20261127,
+  "literals": {
+    "city": "New Angel",
+    "brand_prefix": "A",
+    "price_min": 100,
+    "price_max": 300,
+    "brand_from": "E",
+    "brand_to": "M",
+    "categories": [
+      "Cultural",
+      "Population",
+      "Role"
+    ],
+    "stock_min": 10,
+    "date_from": "2024-01-01",
+    "date_to": "2024-12-31",
+    "total_min": 300,
+    "rating_below": 3,
+    "country": "Cameroon",
+    "payment": "PayPal"
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gb": 15.6,
+    "power_plugged": true
+  },
+  "python": "3.12.10",
+  "psycopg": "3.3.9",
+  "pymongo": "4.20.2",
+  "container": {
+    "name": "pg-default",
+    "image": "postgres:17.5",
+    "image_digest": "sha256:aadf2c0696f5ef357aa7a68da995137f0cf17bad0bf6e1f17de06ae5c769b302",
+    "nano_cpus": "4000000000",
+    "memory_bytes": "6442450944"
+  },
+  "server_version": "PostgreSQL 17.5 (Debian 17.5-1.pgdg130+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "settings": {
+    "effective_cache_size": {
+      "setting": "524288",
+      "unit": "8kB",
+      "source": "command line"
+    },
+    "effective_io_concurrency": {
+      "setting": "1",
+      "unit": null,
+      "source": "default"
+    },
+    "fsync": {
+      "setting": "on",
+      "unit": null,
+      "source": "default"
+    },
+    "jit": {
+      "setting": "on",
+      "unit": null,
+      "source": "default"
+    },
+    "maintenance_work_mem": {
+      "setting": "65536",
+      "unit": "kB",
+      "source": "default"
+    },
+    "max_parallel_workers_per_gather": {
+      "setting": "2",
+      "unit": null,
+      "source": "default"
+    },
+    "random_page_cost": {
+      "setting": "4",
+      "unit": null,
+      "source": "default"
+    },
+    "shared_buffers": {
+      "setting": "16384",
+      "unit": "8kB",
+      "source": "command line"
+    },
+    "synchronous_commit": {
+      "setting": "on",
+      "unit": null,
+      "source": "default"
+    },
+    "track_io_timing": {
+      "setting": "on",
+      "unit": null,
+      "source": "command line"
+    },
+    "work_mem": {
+      "setting": "4096",
+      "unit": "kB",
+      "source": "command line"
+    }
+  },
+  "indexes": [
+    "address_pkey",
+    "brand_pkey",
+    "category_pkey",
+    "city_pkey",
+    "country_countryname_key",
+    "country_pkey",
+    "customer_email_key",
+    "customer_pkey",
+    "customerorder_pkey",
+    "orderitem_pkey",
+    "orderstatus_pkey",
+    "paymentmethod_pkey",
+    "product_pkey",
+    "productcategory_pkey",
+    "review_pkey",
+    "street_pkey"
+  ],
+  "database": "ecom_s2",
+  "pools_built_from": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "protocol": {
+    "ramp_s": 10.0,
+    "window_s": 60.0,
+    "reps": 5,
+    "closed_loop": true,
+    "think_time_s": 0,
+    "client_seed": "20261127 + client number"
+  },
+  "run_id": "a1f4965ad408",
+  "clients": 8,
+  "write_pct": 0,
+  "rep": 2,
+  "started_utc": "2026-11-29T17:02:03+00:00",
+  "t_start_utc": "2026-11-29T17:02:06.849677+00:00",
+  "resources": {
+    "cpu_pct_mean": 372.84,
+    "cpu_pct_max": 404.13,
+    "mem_mb_mean": 247.8,
+    "mem_mb_max": 288.81,
+    "samples": 74,
+    "monitor_error": null,
+    "gaps": 0,
+    "window_cpu_pct_mean": 395.66,
+    "window_cpu_pct_max": 404.13,
+    "window_mem_mb_mean": 255.28,
+    "window_mem_mb_max": 285.32,
+    "window_samples": 59,
+    "file": "20261129-170203_pg_default_s2_c8_w0_r2.resources.csv"
+  },
+  "host_cpu_pct_1s": [
+    31.2,
+    54.5,
+    56.6,
+    53.3,
+    59.6,
+    69.0,
+    71.0,
+    52.8,
+    62.2,
+    59.5,
+    57.3,
+    50.1,
+    61.1,
+    62.4,
+    58.3,
+    54.8,
+    55.1,
+    57.3,
+    59.2,
+    64.5,
+    64.4,
+    54.7,
+    63.5,
+    63.2,
+    70.4,
+    69.5,
+    70.0,
+    54.1,
+    56.7,
+    52.5,
+    68.5,
+    52.7,
+    67.2,
+    65.6,
+    56.4,
+    50.8,
+    54.5,
+    51.9,
+    48.6,
+    50.8,
+    56.3,
+    55.9,
+    51.9,
+    50.5,
+    54.1,
+    55.2,
+    49.7,
+    56.2,
+    51.1,
+    53.1,
+    49.7,
+    50.9,
+    52.1,
+    57.6,
+    53.1,
+    49.8,
+    49.6,
+    55.8,
+    52.0,
+    50.4,
+    62.4,
+    53.2,
+    54.3,
+    60.5,
+    49.9,
+    56.8,
+    49.2,
+    53.1,
+    50.0,
+    54.1,
+    34.5
+  ],
+  "client_errors": [],
+  "ops_per_client": {
+    "1": 123,
+    "2": 113,
+    "3": 109,
+    "4": 143,
+    "5": 96,
+    "6": 112,
+    "7": 136,
+    "8": 113
+  },
+  "finished_utc": "2026-11-29T17:03:19+00:00"
+}

@@ -6,8 +6,10 @@ the window length). Only ``phase = measured`` rows count; throughput = successfu
 measured-window seconds.
 
 - ``results/processed/throughput_<exp>.csv``: per (config, stage, clients, write_pct): reps,
-  mean / min / max ops/s, failed ops, and p50/p95/p99 latency of all measured ok operations
-  pooled over the repetitions.
+  mean / min / max ops/s (a repetition with no operation finished in the window counts as 0),
+  failed ops (measured, excluding window-end stops), operations stopped at the window end
+  (prereg-v2 D3, any phase), and p50/p95/p99 latency of all measured ok operations pooled over
+  the repetitions.
 - ``results/processed/latency_<exp>.csv``: the same latency columns per query (``q1``–``q6``,
   ``w_order``, ``w_stock``).
 
@@ -24,6 +26,7 @@ from new.analysis.summarise import pctl
 
 REPO = Path(__file__).resolve().parents[2]
 CELL = ["config", "stage", "clients", "write_pct"]
+STOP = "TIMEOUT (window end)"
 
 
 def load(exp):
@@ -33,7 +36,7 @@ def load(exp):
         raise SystemExit(f"no CSV files in results/raw/{exp}")
     frames = []
     for f in files:
-        df = pd.read_csv(f)
+        df = pd.read_csv(f, low_memory=False)
         meta = json.loads(f.with_suffix(".meta.json").read_text(encoding="utf-8"))
         df["window_s"] = float(meta["protocol"]["window_s"])
         df["file"] = f.name
@@ -41,12 +44,27 @@ def load(exp):
     return pd.concat(frames, ignore_index=True)
 
 
+def stopped(df):
+    """Operations stopped at the window end (prereg-v2 D3), not failures."""
+    return df["error"].fillna("").astype(str).str.startswith(STOP)
+
+
 def per_rep(df):
-    """Throughput of each repetition (one file = one repetition of one cell)."""
-    meas = df[df["phase"] == "measured"]
-    g = meas.groupby(CELL + ["session", "file"])
-    out = g.agg(ok_ops=("ok", "sum"), ops=("ok", "size"), window_s=("window_s", "first"))
-    out["failed"] = out["ops"] - out["ok_ops"]
+    """Throughput of each repetition (one file = one repetition of one cell).
+
+    A repetition in which no operation finished inside the measured window (every client
+    still busy with an operation started earlier) has no measured rows; it counts as
+    0 ops/s rather than being left out.
+    """
+    key = CELL + ["session", "file"]
+    out = df.groupby(key).agg(window_s=("window_s", "first"))
+    stop = stopped(df)
+    meas = df[(df["phase"] == "measured")]
+    out["ok_ops"] = meas.groupby(key)["ok"].sum()
+    out["failed"] = meas[(meas["ok"] == 0) & ~stop[meas.index]].groupby(key).size()
+    out["stopped"] = df[stop].groupby(key).size()
+    out = out.fillna({"ok_ops": 0, "failed": 0, "stopped": 0})
+    out[["ok_ops", "failed", "stopped"]] = out[["ok_ops", "failed", "stopped"]].astype(int)
     out["ops_per_s"] = out["ok_ops"] / out["window_s"]
     return out.reset_index()
 
@@ -63,10 +81,13 @@ def throughput(df):
     reps = per_rep(df)
     t = reps.groupby(CELL).agg(reps=("ops_per_s", "size"), ops_per_s_mean=("ops_per_s", "mean"),
                                ops_per_s_min=("ops_per_s", "min"),
-                               ops_per_s_max=("ops_per_s", "max"), failed=("failed", "sum"))
+                               ops_per_s_max=("ops_per_s", "max"), failed=("failed", "sum"),
+                               stopped=("stopped", "sum"))
     meas = df[df["phase"] == "measured"]
     lat = meas.groupby(CELL).apply(_lat, include_groups=False)
-    return t.join(lat).reset_index()
+    t = t.join(lat.reindex(columns=["n", "p50_ms", "p95_ms", "p99_ms"]))
+    t["n"] = t["n"].fillna(0).astype(int)
+    return t.reset_index()
 
 
 def latency_by_query(df):

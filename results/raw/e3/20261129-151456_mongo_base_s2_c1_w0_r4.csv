@@ -1,0 +1,3 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error,client,write_pct,attempts
+adee6f3c3551,e3,mongo_base,s2,q1,rampup,1,4,1,read,2026-11-29T15:14:57.586241+00:00,46.259,84,1,,1,0,
+adee6f3c3551,e3,mongo_base,s2,q5,rampup,2,4,1,read,2026-11-29T15:14:57.631988+00:00,69958.8563,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69952.8329372406ms, connectTimeoutMS: 20000.0ms)')",1,0,

@@ -356,3 +356,38 @@ questions. Never delete entries; add corrections as new entries.
   every row count, key hash, value sum and order check is identical to the committed ones;
   `test_equivalence.py` 50 passed + 1 xfail per stage. (PG containers had stopped cleanly.)
   Both stopped starts' logs are kept in `results/raw/e3/`; no timed run was made.
+
+## 2026-11-30
+
+- E3 (N12) finished (started 29 Nov 19:27, finished 30 Nov 01:51 Malaysia time; commit
+  8312f3a; log `results/raw/e3/20261129-112717_e3_log.txt`): 60 levels x 5 reps, all
+  300 repetitions complete, no interrupted file, no client error. Every operation with
+  `ok = 0` (3,177 of 1.82 million rows) is a prereg-v2 D3 stop at the window end, not a
+  failure.
+- Analysis bug found and fixed before reading any result into the report: `throughput.py`
+  built repetitions from measured rows only, so the 29 Mongo-baseline repetitions in which no
+  operation finished inside the 60 s window were left out (mean taken over the other
+  repetitions, or the level missing). Now one file = one repetition, an empty repetition
+  counts as 0 ops/s, `failed` excludes window-end stops, and a new `stopped` column counts
+  them. Test added (`test_load.py`); suite 131 passed, 1 skipped. Raw files unchanged.
+- Results (`results/processed/throughput_e3.csv`, `latency_e3.csv`, `resources_e3.csv`), peak
+  mean throughput (ops/s, clients at peak):
+
+  | Stage | PG-default | PG-tuned | Mongo-baseline | Mongo-optimised |
+  |---|---|---|---|---|
+  | s1 | 398 (4) | 555 (4) | 0.23 (4) | 489 (8) |
+  | s2 | 33 (4) | 72 (4) | 0.47 (32) | 60 (8) |
+  | s3 | 7.0 (1) | 24 (4) | 0.23 (32) | 22 (8) |
+
+  - Throughput peaks at 4 (PostgreSQL) or 8 (Mongo-optimised) clients and then flattens or
+    falls; container CPU reaches the 400% ceiling (4 CPUs) from 8 clients for every
+    configuration (from 4 for Mongo-baseline and for PG-default at s2/s3), so beyond that
+    more clients only add queueing (p95 grows roughly with the client count).
+  - Mongo-baseline is blocked: each client in turn draws select_test5 or select_test6
+    ($lookup), which runs past the window end, so almost every client ends the window stuck
+    (stopped = clients x 5 at most levels); 0 ops/s at s1 32 clients, s2 1–4 clients and s3
+    1–4 clients. Report it as "no usable throughput", not as a ranking among small numbers.
+  - PG-default s3 falls from 7.0 ops/s at 1 client to about 3 at 8–32 clients.
+  - Memory: Mongo-optimised about 1.9–2.5 GB (WiredTiger cache), Mongo-baseline 0.3–2.2 GB,
+    PG-tuned 0.1–1.3 GB, PG-default 0.05–1.9 GB (container memory grows with clients).
+  - Throughput is reported as mean and range of 5 reps with no test (prereg 8).

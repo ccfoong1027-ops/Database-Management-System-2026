@@ -1,0 +1,11 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error,client,write_pct,attempts
+1731a1b6ff09,e3,mongo_base,s3,q1,rampup,1,1,4,read,2026-11-29T15:49:02.852470+00:00,122.8574,449,1,,1,0,
+1731a1b6ff09,e3,mongo_base,s3,q5,rampup,2,1,4,read,2026-11-29T15:49:02.976002+00:00,69914.8328,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69875.33211708069ms, connectTimeoutMS: 20000.0ms)')",1,0,
+1731a1b6ff09,e3,mongo_base,s3,q2,rampup,1,1,4,read,2026-11-29T15:49:02.852470+00:00,177.3823,2970,1,,2,0,
+1731a1b6ff09,e3,mongo_base,s3,q2,rampup,2,1,4,read,2026-11-29T15:49:03.029096+00:00,172.6703,4589,1,,2,0,
+1731a1b6ff09,e3,mongo_base,s3,q1,rampup,3,1,4,read,2026-11-29T15:49:03.202556+00:00,111.8055,154,1,,2,0,
+1731a1b6ff09,e3,mongo_base,s3,q6,rampup,4,1,4,read,2026-11-29T15:49:03.313775+00:00,69555.4199,,0,"TIMEOUT (window end): ExecutionTimeout(""PlanExecutor error during aggregation :: caused by :: operation exceeded time limit, full error: {'ok': 0.0, 'errmsg': 'PlanExecutor error during aggregation :: caused by :: operation exceeded time limit', 'code': 50, 'codeName': 'M",2,0,
+1731a1b6ff09,e3,mongo_base,s3,q1,rampup,1,1,4,read,2026-11-29T15:49:02.852470+00:00,123.695,626,1,,3,0,
+1731a1b6ff09,e3,mongo_base,s3,q6,rampup,2,1,4,read,2026-11-29T15:49:02.978007+00:00,69901.5243,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69873.3263015747ms, connectTimeoutMS: 20000.0ms)')",3,0,
+1731a1b6ff09,e3,mongo_base,s3,q4,rampup,1,1,4,read,2026-11-29T15:49:02.852470+00:00,1336.9596,45138,1,,4,0,
+1731a1b6ff09,e3,mongo_base,s3,q5,rampup,2,1,4,read,2026-11-29T15:49:04.189390+00:00,68705.1841,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 68661.9439125061ms, connectTimeoutMS: 20000.0ms)')",4,0,

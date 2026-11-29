@@ -1,0 +1,431 @@
+2026-11-29T11:27:17Z E3 start: 60 levels x 5 reps, exp=e3, keep-awake=True
+2026-11-29T11:27:24Z preflight pytest: 130 passed, 1 skipped in 5.35s
+2026-11-29T11:27:25Z preflight equivalence s1: 50 passed, 1 xfailed in 0.17s
+2026-11-29T11:27:26Z preflight equivalence s2: 50 passed, 1 xfailed in 0.23s
+2026-11-29T11:27:28Z preflight equivalence s3: 50 passed, 1 xfailed in 0.20s
+2026-11-29T11:27:28Z preflight power plugged=True, disk free 134.1 GB
+2026-11-29T11:27:30Z service mongo healthy
+2026-11-29T11:27:30Z [1/60] mongo_opt s1 clients 1: start (reps 1-5)
+2026-11-29T11:33:46Z     mongo_opt s1 clients= 1 write= 0% rep 1:    232.2 ops/s, 13935 ok, 0 failed, p95 ~13.8 ms
+2026-11-29T11:33:46Z     mongo_opt s1 clients= 1 write= 0% rep 2:    214.4 ops/s, 12864 ok, 0 failed, p95 ~15.0 ms
+2026-11-29T11:33:46Z     mongo_opt s1 clients= 1 write= 0% rep 3:    169.1 ops/s, 10143 ok, 0 failed, p95 ~17.9 ms
+2026-11-29T11:33:46Z     mongo_opt s1 clients= 1 write= 0% rep 4:    158.8 ops/s, 9528 ok, 0 failed, p95 ~19.0 ms
+2026-11-29T11:33:46Z     mongo_opt s1 clients= 1 write= 0% rep 5:    190.8 ops/s, 11450 ok, 0 failed, p95 ~16.5 ms
+2026-11-29T11:33:46Z [1/60] mongo_opt s1 clients 1: done in 6.3 min
+2026-11-29T11:33:46Z [2/60] mongo_opt s1 clients 4: start (reps 1-5)
+2026-11-29T11:40:05Z     mongo_opt s1 clients= 4 write= 0% rep 1:    397.1 ops/s, 23829 ok, 0 failed, p95 ~32.4 ms
+2026-11-29T11:40:05Z     mongo_opt s1 clients= 4 write= 0% rep 2:    377.5 ops/s, 22651 ok, 0 failed, p95 ~33.4 ms
+2026-11-29T11:40:05Z     mongo_opt s1 clients= 4 write= 0% rep 3:    345.6 ops/s, 20736 ok, 0 failed, p95 ~37.1 ms
+2026-11-29T11:40:05Z     mongo_opt s1 clients= 4 write= 0% rep 4:    337.1 ops/s, 20225 ok, 0 failed, p95 ~39.3 ms
+2026-11-29T11:40:05Z     mongo_opt s1 clients= 4 write= 0% rep 5:    339.9 ops/s, 20396 ok, 0 failed, p95 ~38.5 ms
+2026-11-29T11:40:05Z [2/60] mongo_opt s1 clients 4: done in 6.3 min
+2026-11-29T11:40:05Z [3/60] mongo_opt s1 clients 8: start (reps 1-5)
+2026-11-29T11:46:25Z     mongo_opt s1 clients= 8 write= 0% rep 1:    466.8 ops/s, 28005 ok, 0 failed, p95 ~55.4 ms
+2026-11-29T11:46:25Z     mongo_opt s1 clients= 8 write= 0% rep 2:    472.3 ops/s, 28338 ok, 0 failed, p95 ~54.1 ms
+2026-11-29T11:46:25Z     mongo_opt s1 clients= 8 write= 0% rep 3:    498.2 ops/s, 29895 ok, 0 failed, p95 ~51.5 ms
+2026-11-29T11:46:25Z     mongo_opt s1 clients= 8 write= 0% rep 4:    504.7 ops/s, 30282 ok, 0 failed, p95 ~50.5 ms
+2026-11-29T11:46:25Z     mongo_opt s1 clients= 8 write= 0% rep 5:    503.1 ops/s, 30187 ok, 0 failed, p95 ~50.5 ms
+2026-11-29T11:46:25Z [3/60] mongo_opt s1 clients 8: done in 6.3 min
+2026-11-29T11:46:25Z [4/60] mongo_opt s1 clients 16: start (reps 1-5)
+2026-11-29T11:52:52Z     mongo_opt s1 clients=16 write= 0% rep 1:    382.1 ops/s, 22923 ok, 0 failed, p95 ~124.2 ms
+2026-11-29T11:52:52Z     mongo_opt s1 clients=16 write= 0% rep 2:    285.4 ops/s, 17127 ok, 0 failed, p95 ~195.9 ms
+2026-11-29T11:52:52Z     mongo_opt s1 clients=16 write= 0% rep 3:    300.0 ops/s, 18001 ok, 0 failed, p95 ~184.9 ms
+2026-11-29T11:52:52Z     mongo_opt s1 clients=16 write= 0% rep 4:    292.7 ops/s, 17564 ok, 0 failed, p95 ~193.8 ms
+2026-11-29T11:52:52Z     mongo_opt s1 clients=16 write= 0% rep 5:    292.1 ops/s, 17526 ok, 0 failed, p95 ~189.7 ms
+2026-11-29T11:52:52Z [4/60] mongo_opt s1 clients 16: done in 6.4 min
+2026-11-29T11:52:52Z [5/60] mongo_opt s1 clients 32: start (reps 1-5)
+2026-11-29T11:59:27Z     mongo_opt s1 clients=32 write= 0% rep 1:    283.7 ops/s, 17024 ok, 0 failed, p95 ~389.1 ms
+2026-11-29T11:59:27Z     mongo_opt s1 clients=32 write= 0% rep 2:    334.4 ops/s, 20061 ok, 0 failed, p95 ~315.7 ms
+2026-11-29T11:59:27Z     mongo_opt s1 clients=32 write= 0% rep 3:    279.4 ops/s, 16761 ok, 0 failed, p95 ~383.2 ms
+2026-11-29T11:59:27Z     mongo_opt s1 clients=32 write= 0% rep 4:    284.6 ops/s, 17073 ok, 0 failed, p95 ~382.6 ms
+2026-11-29T11:59:27Z     mongo_opt s1 clients=32 write= 0% rep 5:    282.7 ops/s, 16962 ok, 0 failed, p95 ~384.3 ms
+2026-11-29T11:59:27Z [5/60] mongo_opt s1 clients 32: done in 6.6 min
+2026-11-29T11:59:27Z [6/60] mongo_opt s2 clients 1: start (reps 1-5)
+2026-11-29T12:05:39Z     mongo_opt s2 clients= 1 write= 0% rep 1:     32.6 ops/s, 1955 ok, 0 failed, p95 ~164.9 ms
+2026-11-29T12:05:39Z     mongo_opt s2 clients= 1 write= 0% rep 2:     28.5 ops/s, 1710 ok, 0 failed, p95 ~185.9 ms
+2026-11-29T12:05:39Z     mongo_opt s2 clients= 1 write= 0% rep 3:     27.1 ops/s, 1624 ok, 0 failed, p95 ~199.0 ms
+2026-11-29T12:05:39Z     mongo_opt s2 clients= 1 write= 0% rep 4:     25.5 ops/s, 1530 ok, 0 failed, p95 ~201.6 ms
+2026-11-29T12:05:39Z     mongo_opt s2 clients= 1 write= 0% rep 5:     28.9 ops/s, 1731 ok, 0 failed, p95 ~190.7 ms
+2026-11-29T12:05:39Z [6/60] mongo_opt s2 clients 1: done in 6.2 min
+2026-11-29T12:05:39Z [7/60] mongo_opt s2 clients 4: start (reps 1-5)
+2026-11-29T12:11:53Z     mongo_opt s2 clients= 4 write= 0% rep 1:     52.4 ops/s, 3143 ok, 0 failed, p95 ~410.2 ms
+2026-11-29T12:11:53Z     mongo_opt s2 clients= 4 write= 0% rep 2:     49.6 ops/s, 2977 ok, 0 failed, p95 ~428.8 ms
+2026-11-29T12:11:53Z     mongo_opt s2 clients= 4 write= 0% rep 3:     49.2 ops/s, 2950 ok, 0 failed, p95 ~434.3 ms
+2026-11-29T12:11:53Z     mongo_opt s2 clients= 4 write= 0% rep 4:     47.8 ops/s, 2866 ok, 0 failed, p95 ~441.5 ms
+2026-11-29T12:11:53Z     mongo_opt s2 clients= 4 write= 0% rep 5:     51.3 ops/s, 3080 ok, 0 failed, p95 ~418.5 ms
+2026-11-29T12:11:53Z [7/60] mongo_opt s2 clients 4: done in 6.2 min
+2026-11-29T12:11:53Z [8/60] mongo_opt s2 clients 8: start (reps 1-5)
+2026-11-29T12:18:14Z     mongo_opt s2 clients= 8 write= 0% rep 1:     56.1 ops/s, 3364 ok, 0 failed, p95 ~767.5 ms
+2026-11-29T12:18:14Z     mongo_opt s2 clients= 8 write= 0% rep 2:     59.6 ops/s, 3578 ok, 0 failed, p95 ~715.9 ms
+2026-11-29T12:18:14Z     mongo_opt s2 clients= 8 write= 0% rep 3:     61.3 ops/s, 3678 ok, 0 failed, p95 ~694.6 ms
+2026-11-29T12:18:14Z     mongo_opt s2 clients= 8 write= 0% rep 4:     62.4 ops/s, 3746 ok, 0 failed, p95 ~690.0 ms
+2026-11-29T12:18:14Z     mongo_opt s2 clients= 8 write= 0% rep 5:     61.3 ops/s, 3680 ok, 0 failed, p95 ~701.0 ms
+2026-11-29T12:18:14Z [8/60] mongo_opt s2 clients 8: done in 6.3 min
+2026-11-29T12:18:14Z [9/60] mongo_opt s2 clients 16: start (reps 1-5)
+2026-11-29T12:24:45Z     mongo_opt s2 clients=16 write= 0% rep 1:     54.3 ops/s, 3258 ok, 0 failed, p95 ~1438.6 ms
+2026-11-29T12:24:45Z     mongo_opt s2 clients=16 write= 0% rep 2:     54.6 ops/s, 3279 ok, 0 failed, p95 ~1444.9 ms
+2026-11-29T12:24:45Z     mongo_opt s2 clients=16 write= 0% rep 3:     55.2 ops/s, 3313 ok, 0 failed, p95 ~1462.9 ms
+2026-11-29T12:24:45Z     mongo_opt s2 clients=16 write= 0% rep 4:     54.2 ops/s, 3250 ok, 0 failed, p95 ~1486.8 ms
+2026-11-29T12:24:45Z     mongo_opt s2 clients=16 write= 0% rep 5:     54.2 ops/s, 3253 ok, 0 failed, p95 ~1471.7 ms
+2026-11-29T12:24:45Z [9/60] mongo_opt s2 clients 16: done in 6.5 min
+2026-11-29T12:24:45Z [10/60] mongo_opt s2 clients 32: start (reps 1-5)
+2026-11-29T12:31:43Z     mongo_opt s2 clients=32 write= 0% rep 1:     52.5 ops/s, 3152 ok, 0 failed, p95 ~3250.0 ms
+2026-11-29T12:31:43Z     mongo_opt s2 clients=32 write= 0% rep 2:     53.0 ops/s, 3180 ok, 0 failed, p95 ~3106.1 ms
+2026-11-29T12:31:43Z     mongo_opt s2 clients=32 write= 0% rep 3:     52.9 ops/s, 3172 ok, 0 failed, p95 ~3113.8 ms
+2026-11-29T12:31:43Z     mongo_opt s2 clients=32 write= 0% rep 4:     50.5 ops/s, 3028 ok, 0 failed, p95 ~3295.4 ms
+2026-11-29T12:31:43Z     mongo_opt s2 clients=32 write= 0% rep 5:     52.3 ops/s, 3138 ok, 1 failed, p95 ~3247.3 ms
+2026-11-29T12:31:43Z [10/60] mongo_opt s2 clients 32: done in 7.0 min
+2026-11-29T12:31:43Z [11/60] mongo_opt s3 clients 1: start (reps 1-5)
+2026-11-29T12:37:58Z     mongo_opt s3 clients= 1 write= 0% rep 1:      7.9 ops/s, 472 ok, 0 failed, p95 ~758.4 ms
+2026-11-29T12:37:58Z     mongo_opt s3 clients= 1 write= 0% rep 2:      6.4 ops/s, 384 ok, 0 failed, p95 ~953.9 ms
+2026-11-29T12:37:58Z     mongo_opt s3 clients= 1 write= 0% rep 3:      6.5 ops/s, 387 ok, 0 failed, p95 ~966.4 ms
+2026-11-29T12:37:58Z     mongo_opt s3 clients= 1 write= 0% rep 4:      6.2 ops/s, 374 ok, 0 failed, p95 ~1007.4 ms
+2026-11-29T12:37:58Z     mongo_opt s3 clients= 1 write= 0% rep 5:      5.2 ops/s, 313 ok, 0 failed, p95 ~1144.9 ms
+2026-11-29T12:37:58Z [11/60] mongo_opt s3 clients 1: done in 6.2 min
+2026-11-29T12:37:58Z [12/60] mongo_opt s3 clients 4: start (reps 1-5)
+2026-11-29T12:44:13Z     mongo_opt s3 clients= 4 write= 0% rep 1:     20.6 ops/s, 1237 ok, 0 failed, p95 ~1151.2 ms
+2026-11-29T12:44:13Z     mongo_opt s3 clients= 4 write= 0% rep 2:     20.6 ops/s, 1234 ok, 0 failed, p95 ~1178.3 ms
+2026-11-29T12:44:13Z     mongo_opt s3 clients= 4 write= 0% rep 3:     21.1 ops/s, 1263 ok, 0 failed, p95 ~1154.1 ms
+2026-11-29T12:44:13Z     mongo_opt s3 clients= 4 write= 0% rep 4:     21.3 ops/s, 1276 ok, 0 failed, p95 ~1144.8 ms
+2026-11-29T12:44:13Z     mongo_opt s3 clients= 4 write= 0% rep 5:     21.3 ops/s, 1280 ok, 0 failed, p95 ~1141.0 ms
+2026-11-29T12:44:13Z [12/60] mongo_opt s3 clients 4: done in 6.3 min
+2026-11-29T12:44:13Z [13/60] mongo_opt s3 clients 8: start (reps 1-5)
+2026-11-29T12:50:33Z     mongo_opt s3 clients= 8 write= 0% rep 1:     21.7 ops/s, 1304 ok, 0 failed, p95 ~2285.8 ms
+2026-11-29T12:50:33Z     mongo_opt s3 clients= 8 write= 0% rep 2:     22.1 ops/s, 1325 ok, 0 failed, p95 ~2183.5 ms
+2026-11-29T12:50:33Z     mongo_opt s3 clients= 8 write= 0% rep 3:     21.8 ops/s, 1307 ok, 1 failed, p95 ~2213.0 ms
+2026-11-29T12:50:33Z     mongo_opt s3 clients= 8 write= 0% rep 4:     22.7 ops/s, 1361 ok, 0 failed, p95 ~2086.8 ms
+2026-11-29T12:50:33Z     mongo_opt s3 clients= 8 write= 0% rep 5:     22.1 ops/s, 1326 ok, 0 failed, p95 ~2186.0 ms
+2026-11-29T12:50:33Z [13/60] mongo_opt s3 clients 8: done in 6.3 min
+2026-11-29T12:50:33Z [14/60] mongo_opt s3 clients 16: start (reps 1-5)
+2026-11-29T12:57:07Z     mongo_opt s3 clients=16 write= 0% rep 1:     17.4 ops/s, 1042 ok, 0 failed, p95 ~4777.0 ms
+2026-11-29T12:57:07Z     mongo_opt s3 clients=16 write= 0% rep 2:     17.2 ops/s, 1033 ok, 0 failed, p95 ~4818.1 ms
+2026-11-29T12:57:07Z     mongo_opt s3 clients=16 write= 0% rep 3:     18.0 ops/s, 1081 ok, 0 failed, p95 ~4690.6 ms
+2026-11-29T12:57:07Z     mongo_opt s3 clients=16 write= 0% rep 4:     18.2 ops/s, 1090 ok, 0 failed, p95 ~4828.1 ms
+2026-11-29T12:57:07Z     mongo_opt s3 clients=16 write= 0% rep 5:     17.3 ops/s, 1037 ok, 0 failed, p95 ~4935.4 ms
+2026-11-29T12:57:07Z [14/60] mongo_opt s3 clients 16: done in 6.6 min
+2026-11-29T12:57:07Z [15/60] mongo_opt s3 clients 32: start (reps 1-5)
+2026-11-29T13:04:01Z     mongo_opt s3 clients=32 write= 0% rep 1:     15.5 ops/s, 930 ok, 0 failed, p95 ~10021.1 ms
+2026-11-29T13:04:01Z     mongo_opt s3 clients=32 write= 0% rep 2:     18.4 ops/s, 1104 ok, 0 failed, p95 ~9060.0 ms
+2026-11-29T13:04:01Z     mongo_opt s3 clients=32 write= 0% rep 3:     19.4 ops/s, 1161 ok, 0 failed, p95 ~8300.5 ms
+2026-11-29T13:04:01Z     mongo_opt s3 clients=32 write= 0% rep 4:     16.2 ops/s, 970 ok, 0 failed, p95 ~9988.5 ms
+2026-11-29T13:04:01Z     mongo_opt s3 clients=32 write= 0% rep 5:     16.2 ops/s, 974 ok, 0 failed, p95 ~10055.8 ms
+2026-11-29T13:04:01Z [15/60] mongo_opt s3 clients 32: done in 6.9 min
+2026-11-29T13:04:07Z service pg-tuned healthy
+2026-11-29T13:04:07Z [16/60] pg_tuned s1 clients 1: start (reps 1-5)
+2026-11-29T13:10:22Z     pg_tuned s1 clients= 1 write= 0% rep 1:    236.8 ops/s, 14207 ok, 0 failed, p95 ~9.5 ms
+2026-11-29T13:10:22Z     pg_tuned s1 clients= 1 write= 0% rep 2:    245.8 ops/s, 14748 ok, 0 failed, p95 ~8.9 ms
+2026-11-29T13:10:22Z     pg_tuned s1 clients= 1 write= 0% rep 3:    260.1 ops/s, 15608 ok, 0 failed, p95 ~8.8 ms
+2026-11-29T13:10:22Z     pg_tuned s1 clients= 1 write= 0% rep 4:    259.8 ops/s, 15589 ok, 0 failed, p95 ~8.9 ms
+2026-11-29T13:10:22Z     pg_tuned s1 clients= 1 write= 0% rep 5:    259.6 ops/s, 15575 ok, 0 failed, p95 ~8.9 ms
+2026-11-29T13:10:22Z [16/60] pg_tuned s1 clients 1: done in 6.2 min
+2026-11-29T13:10:22Z [17/60] pg_tuned s1 clients 4: start (reps 1-5)
+2026-11-29T13:16:36Z     pg_tuned s1 clients= 4 write= 0% rep 1:    555.1 ops/s, 33308 ok, 0 failed, p95 ~16.0 ms
+2026-11-29T13:16:36Z     pg_tuned s1 clients= 4 write= 0% rep 2:    555.6 ops/s, 33335 ok, 0 failed, p95 ~15.9 ms
+2026-11-29T13:16:36Z     pg_tuned s1 clients= 4 write= 0% rep 3:    554.4 ops/s, 33264 ok, 0 failed, p95 ~16.1 ms
+2026-11-29T13:16:36Z     pg_tuned s1 clients= 4 write= 0% rep 4:    553.1 ops/s, 33188 ok, 0 failed, p95 ~16.1 ms
+2026-11-29T13:16:36Z     pg_tuned s1 clients= 4 write= 0% rep 5:    556.1 ops/s, 33366 ok, 0 failed, p95 ~15.8 ms
+2026-11-29T13:16:36Z [17/60] pg_tuned s1 clients 4: done in 6.2 min
+2026-11-29T13:16:36Z [18/60] pg_tuned s1 clients 8: start (reps 1-5)
+2026-11-29T13:22:55Z     pg_tuned s1 clients= 8 write= 0% rep 1:    370.7 ops/s, 22243 ok, 0 failed, p95 ~62.7 ms
+2026-11-29T13:22:55Z     pg_tuned s1 clients= 8 write= 0% rep 2:    380.9 ops/s, 22854 ok, 0 failed, p95 ~60.3 ms
+2026-11-29T13:22:55Z     pg_tuned s1 clients= 8 write= 0% rep 3:    434.6 ops/s, 26079 ok, 0 failed, p95 ~54.9 ms
+2026-11-29T13:22:55Z     pg_tuned s1 clients= 8 write= 0% rep 4:    425.5 ops/s, 25530 ok, 0 failed, p95 ~53.7 ms
+2026-11-29T13:22:55Z     pg_tuned s1 clients= 8 write= 0% rep 5:    418.4 ops/s, 25104 ok, 0 failed, p95 ~55.5 ms
+2026-11-29T13:22:55Z [18/60] pg_tuned s1 clients 8: done in 6.3 min
+2026-11-29T13:22:55Z [19/60] pg_tuned s1 clients 16: start (reps 1-5)
+2026-11-29T13:29:22Z     pg_tuned s1 clients=16 write= 0% rep 1:    316.6 ops/s, 18998 ok, 0 failed, p95 ~152.1 ms
+2026-11-29T13:29:22Z     pg_tuned s1 clients=16 write= 0% rep 2:    279.2 ops/s, 16751 ok, 0 failed, p95 ~167.7 ms
+2026-11-29T13:29:22Z     pg_tuned s1 clients=16 write= 0% rep 3:    262.0 ops/s, 15720 ok, 0 failed, p95 ~174.3 ms
+2026-11-29T13:29:22Z     pg_tuned s1 clients=16 write= 0% rep 4:    256.9 ops/s, 15417 ok, 0 failed, p95 ~179.3 ms
+2026-11-29T13:29:22Z     pg_tuned s1 clients=16 write= 0% rep 5:    260.1 ops/s, 15604 ok, 0 failed, p95 ~174.9 ms
+2026-11-29T13:29:22Z [19/60] pg_tuned s1 clients 16: done in 6.4 min
+2026-11-29T13:29:22Z [20/60] pg_tuned s1 clients 32: start (reps 1-5)
+2026-11-29T13:36:04Z     pg_tuned s1 clients=32 write= 0% rep 1:    254.0 ops/s, 15240 ok, 0 failed, p95 ~391.9 ms
+2026-11-29T13:36:04Z     pg_tuned s1 clients=32 write= 0% rep 2:    257.7 ops/s, 15460 ok, 0 failed, p95 ~391.6 ms
+2026-11-29T13:36:04Z     pg_tuned s1 clients=32 write= 0% rep 3:    252.5 ops/s, 15152 ok, 0 failed, p95 ~396.6 ms
+2026-11-29T13:36:04Z     pg_tuned s1 clients=32 write= 0% rep 4:    252.6 ops/s, 15155 ok, 0 failed, p95 ~397.3 ms
+2026-11-29T13:36:04Z     pg_tuned s1 clients=32 write= 0% rep 5:    252.4 ops/s, 15145 ok, 0 failed, p95 ~401.8 ms
+2026-11-29T13:36:04Z [20/60] pg_tuned s1 clients 32: done in 6.7 min
+2026-11-29T13:36:04Z [21/60] pg_tuned s2 clients 1: start (reps 1-5)
+2026-11-29T13:42:16Z     pg_tuned s2 clients= 1 write= 0% rep 1:     41.9 ops/s, 2511 ok, 1 failed, p95 ~92.7 ms
+2026-11-29T13:42:16Z     pg_tuned s2 clients= 1 write= 0% rep 2:     40.8 ops/s, 2446 ok, 0 failed, p95 ~96.9 ms
+2026-11-29T13:42:16Z     pg_tuned s2 clients= 1 write= 0% rep 3:     38.2 ops/s, 2290 ok, 0 failed, p95 ~102.2 ms
+2026-11-29T13:42:16Z     pg_tuned s2 clients= 1 write= 0% rep 4:     35.8 ops/s, 2148 ok, 0 failed, p95 ~108.2 ms
+2026-11-29T13:42:16Z     pg_tuned s2 clients= 1 write= 0% rep 5:     33.9 ops/s, 2031 ok, 0 failed, p95 ~110.9 ms
+2026-11-29T13:42:16Z [21/60] pg_tuned s2 clients 1: done in 6.2 min
+2026-11-29T13:42:16Z [22/60] pg_tuned s2 clients 4: start (reps 1-5)
+2026-11-29T13:48:29Z     pg_tuned s2 clients= 4 write= 0% rep 1:     72.3 ops/s, 4337 ok, 0 failed, p95 ~209.9 ms
+2026-11-29T13:48:29Z     pg_tuned s2 clients= 4 write= 0% rep 2:     72.6 ops/s, 4356 ok, 0 failed, p95 ~210.0 ms
+2026-11-29T13:48:29Z     pg_tuned s2 clients= 4 write= 0% rep 3:     72.2 ops/s, 4331 ok, 0 failed, p95 ~210.1 ms
+2026-11-29T13:48:29Z     pg_tuned s2 clients= 4 write= 0% rep 4:     70.5 ops/s, 4231 ok, 0 failed, p95 ~214.7 ms
+2026-11-29T13:48:29Z     pg_tuned s2 clients= 4 write= 0% rep 5:     72.4 ops/s, 4344 ok, 0 failed, p95 ~210.1 ms
+2026-11-29T13:48:29Z [22/60] pg_tuned s2 clients 4: done in 6.2 min
+2026-11-29T13:48:29Z [23/60] pg_tuned s2 clients 8: start (reps 1-5)
+2026-11-29T13:54:44Z     pg_tuned s2 clients= 8 write= 0% rep 1:     35.5 ops/s, 2133 ok, 0 failed, p95 ~848.7 ms
+2026-11-29T13:54:44Z     pg_tuned s2 clients= 8 write= 0% rep 2:     35.1 ops/s, 2107 ok, 0 failed, p95 ~863.1 ms
+2026-11-29T13:54:44Z     pg_tuned s2 clients= 8 write= 0% rep 3:     35.9 ops/s, 2154 ok, 0 failed, p95 ~862.3 ms
+2026-11-29T13:54:44Z     pg_tuned s2 clients= 8 write= 0% rep 4:     35.0 ops/s, 2103 ok, 0 failed, p95 ~850.0 ms
+2026-11-29T13:54:44Z     pg_tuned s2 clients= 8 write= 0% rep 5:     36.1 ops/s, 2167 ok, 0 failed, p95 ~844.7 ms
+2026-11-29T13:54:44Z [23/60] pg_tuned s2 clients 8: done in 6.2 min
+2026-11-29T13:54:44Z [24/60] pg_tuned s2 clients 16: start (reps 1-5)
+2026-11-29T14:01:04Z     pg_tuned s2 clients=16 write= 0% rep 1:     31.0 ops/s, 1860 ok, 0 failed, p95 ~1943.9 ms
+2026-11-29T14:01:04Z     pg_tuned s2 clients=16 write= 0% rep 2:     32.8 ops/s, 1965 ok, 0 failed, p95 ~1894.7 ms
+2026-11-29T14:01:04Z     pg_tuned s2 clients=16 write= 0% rep 3:     31.0 ops/s, 1858 ok, 0 failed, p95 ~1962.3 ms
+2026-11-29T14:01:04Z     pg_tuned s2 clients=16 write= 0% rep 4:     30.9 ops/s, 1854 ok, 0 failed, p95 ~1942.1 ms
+2026-11-29T14:01:04Z     pg_tuned s2 clients=16 write= 0% rep 5:     31.0 ops/s, 1861 ok, 0 failed, p95 ~1944.6 ms
+2026-11-29T14:01:04Z [24/60] pg_tuned s2 clients 16: done in 6.3 min
+2026-11-29T14:01:04Z [25/60] pg_tuned s2 clients 32: start (reps 1-5)
+2026-11-29T14:07:38Z     pg_tuned s2 clients=32 write= 0% rep 1:     30.8 ops/s, 1850 ok, 0 failed, p95 ~4511.3 ms
+2026-11-29T14:07:38Z     pg_tuned s2 clients=32 write= 0% rep 2:     30.9 ops/s, 1856 ok, 0 failed, p95 ~4362.2 ms
+2026-11-29T14:07:38Z     pg_tuned s2 clients=32 write= 0% rep 3:     31.1 ops/s, 1863 ok, 0 failed, p95 ~4343.3 ms
+2026-11-29T14:07:38Z     pg_tuned s2 clients=32 write= 0% rep 4:     30.9 ops/s, 1852 ok, 0 failed, p95 ~4320.9 ms
+2026-11-29T14:07:38Z     pg_tuned s2 clients=32 write= 0% rep 5:     30.2 ops/s, 1813 ok, 0 failed, p95 ~4150.7 ms
+2026-11-29T14:07:38Z [25/60] pg_tuned s2 clients 32: done in 6.6 min
+2026-11-29T14:07:38Z [26/60] pg_tuned s3 clients 1: start (reps 1-5)
+2026-11-29T14:13:50Z     pg_tuned s3 clients= 1 write= 0% rep 1:     11.5 ops/s, 691 ok, 0 failed, p95 ~348.8 ms
+2026-11-29T14:13:50Z     pg_tuned s3 clients= 1 write= 0% rep 2:     11.7 ops/s, 700 ok, 0 failed, p95 ~350.9 ms
+2026-11-29T14:13:50Z     pg_tuned s3 clients= 1 write= 0% rep 3:     11.7 ops/s, 700 ok, 0 failed, p95 ~349.7 ms
+2026-11-29T14:13:50Z     pg_tuned s3 clients= 1 write= 0% rep 4:     11.2 ops/s, 673 ok, 1 failed, p95 ~359.3 ms
+2026-11-29T14:13:50Z     pg_tuned s3 clients= 1 write= 0% rep 5:     11.3 ops/s, 680 ok, 0 failed, p95 ~361.7 ms
+2026-11-29T14:13:50Z [26/60] pg_tuned s3 clients 1: done in 6.2 min
+2026-11-29T14:13:50Z [27/60] pg_tuned s3 clients 4: start (reps 1-5)
+2026-11-29T14:20:04Z     pg_tuned s3 clients= 4 write= 0% rep 1:     24.3 ops/s, 1460 ok, 0 failed, p95 ~700.1 ms
+2026-11-29T14:20:04Z     pg_tuned s3 clients= 4 write= 0% rep 2:     24.2 ops/s, 1453 ok, 0 failed, p95 ~702.7 ms
+2026-11-29T14:20:04Z     pg_tuned s3 clients= 4 write= 0% rep 3:     23.9 ops/s, 1433 ok, 0 failed, p95 ~705.7 ms
+2026-11-29T14:20:04Z     pg_tuned s3 clients= 4 write= 0% rep 4:     24.4 ops/s, 1463 ok, 0 failed, p95 ~693.4 ms
+2026-11-29T14:20:04Z     pg_tuned s3 clients= 4 write= 0% rep 5:     23.9 ops/s, 1432 ok, 0 failed, p95 ~706.9 ms
+2026-11-29T14:20:04Z [27/60] pg_tuned s3 clients 4: done in 6.2 min
+2026-11-29T14:20:04Z [28/60] pg_tuned s3 clients 8: start (reps 1-5)
+2026-11-29T14:26:19Z     pg_tuned s3 clients= 8 write= 0% rep 1:     13.7 ops/s, 820 ok, 0 failed, p95 ~2388.6 ms
+2026-11-29T14:26:19Z     pg_tuned s3 clients= 8 write= 0% rep 2:     13.6 ops/s, 815 ok, 0 failed, p95 ~2459.6 ms
+2026-11-29T14:26:19Z     pg_tuned s3 clients= 8 write= 0% rep 3:     13.4 ops/s, 803 ok, 0 failed, p95 ~2466.1 ms
+2026-11-29T14:26:19Z     pg_tuned s3 clients= 8 write= 0% rep 4:     13.1 ops/s, 785 ok, 0 failed, p95 ~2500.0 ms
+2026-11-29T14:26:19Z     pg_tuned s3 clients= 8 write= 0% rep 5:     13.2 ops/s, 790 ok, 0 failed, p95 ~2521.2 ms
+2026-11-29T14:26:19Z [28/60] pg_tuned s3 clients 8: done in 6.2 min
+2026-11-29T14:26:19Z [29/60] pg_tuned s3 clients 16: start (reps 1-5)
+2026-11-29T14:32:43Z     pg_tuned s3 clients=16 write= 0% rep 1:     11.6 ops/s, 693 ok, 0 failed, p95 ~5336.7 ms
+2026-11-29T14:32:43Z     pg_tuned s3 clients=16 write= 0% rep 2:     10.9 ops/s, 652 ok, 0 failed, p95 ~5449.9 ms
+2026-11-29T14:32:43Z     pg_tuned s3 clients=16 write= 0% rep 3:     11.7 ops/s, 701 ok, 0 failed, p95 ~5460.3 ms
+2026-11-29T14:32:43Z     pg_tuned s3 clients=16 write= 0% rep 4:     11.6 ops/s, 696 ok, 0 failed, p95 ~5348.2 ms
+2026-11-29T14:32:43Z     pg_tuned s3 clients=16 write= 0% rep 5:     11.3 ops/s, 679 ok, 0 failed, p95 ~5353.8 ms
+2026-11-29T14:32:43Z [29/60] pg_tuned s3 clients 16: done in 6.4 min
+2026-11-29T14:32:43Z [30/60] pg_tuned s3 clients 32: start (reps 1-5)
+2026-11-29T14:39:24Z     pg_tuned s3 clients=32 write= 0% rep 1:     11.4 ops/s, 684 ok, 0 failed, p95 ~11307.7 ms
+2026-11-29T14:39:24Z     pg_tuned s3 clients=32 write= 0% rep 2:     11.6 ops/s, 697 ok, 0 failed, p95 ~11647.7 ms
+2026-11-29T14:39:24Z     pg_tuned s3 clients=32 write= 0% rep 3:     10.5 ops/s, 630 ok, 0 failed, p95 ~11680.6 ms
+2026-11-29T14:39:24Z     pg_tuned s3 clients=32 write= 0% rep 4:     11.0 ops/s, 662 ok, 0 failed, p95 ~11856.7 ms
+2026-11-29T14:39:24Z     pg_tuned s3 clients=32 write= 0% rep 5:     10.6 ops/s, 633 ok, 0 failed, p95 ~10568.8 ms
+2026-11-29T14:39:24Z [30/60] pg_tuned s3 clients 32: done in 6.7 min
+2026-11-29T14:39:32Z service mongo healthy
+2026-11-29T14:39:32Z [31/60] mongo_base s1 clients 1: start (reps 1-5)
+2026-11-29T14:45:44Z     mongo_base s1 clients= 1 write= 0% rep 1:      0.1 ops/s, 7 ok, 0 failed, p95 ~30972.9 ms
+2026-11-29T14:45:44Z     mongo_base s1 clients= 1 write= 0% rep 2:      0.1 ops/s, 7 ok, 0 failed, p95 ~31473.3 ms
+2026-11-29T14:45:44Z     mongo_base s1 clients= 1 write= 0% rep 3:      0.1 ops/s, 7 ok, 0 failed, p95 ~31086.8 ms
+2026-11-29T14:45:44Z     mongo_base s1 clients= 1 write= 0% rep 4:      0.1 ops/s, 7 ok, 0 failed, p95 ~32603.7 ms
+2026-11-29T14:45:44Z     mongo_base s1 clients= 1 write= 0% rep 5:      0.1 ops/s, 7 ok, 0 failed, p95 ~33301.9 ms
+2026-11-29T14:45:44Z [31/60] mongo_base s1 clients 1: done in 6.2 min
+2026-11-29T14:45:44Z [32/60] mongo_base s1 clients 4: start (reps 1-5)
+2026-11-29T14:51:57Z     mongo_base s1 clients= 4 write= 0% rep 1:      0.2 ops/s, 14 ok, 0 failed, p95 ~25457.2 ms
+2026-11-29T14:51:57Z     mongo_base s1 clients= 4 write= 0% rep 2:      0.2 ops/s, 14 ok, 0 failed, p95 ~26067.0 ms
+2026-11-29T14:51:57Z     mongo_base s1 clients= 4 write= 0% rep 3:      0.2 ops/s, 14 ok, 0 failed, p95 ~25337.8 ms
+2026-11-29T14:51:57Z     mongo_base s1 clients= 4 write= 0% rep 4:      0.2 ops/s, 14 ok, 0 failed, p95 ~26170.4 ms
+2026-11-29T14:51:57Z     mongo_base s1 clients= 4 write= 0% rep 5:      0.2 ops/s, 14 ok, 0 failed, p95 ~25487.3 ms
+2026-11-29T14:51:57Z [32/60] mongo_base s1 clients 4: done in 6.2 min
+2026-11-29T14:51:57Z [33/60] mongo_base s1 clients 8: start (reps 1-5)
+2026-11-29T14:58:15Z     mongo_base s1 clients= 8 write= 0% rep 1:      0.1 ops/s, 8 ok, 0 failed, p95 ~29789.5 ms
+2026-11-29T14:58:15Z     mongo_base s1 clients= 8 write= 0% rep 2:      0.1 ops/s, 8 ok, 0 failed, p95 ~28394.2 ms
+2026-11-29T14:58:15Z     mongo_base s1 clients= 8 write= 0% rep 3:      0.1 ops/s, 8 ok, 0 failed, p95 ~21056.2 ms
+2026-11-29T14:58:15Z     mongo_base s1 clients= 8 write= 0% rep 4:      0.1 ops/s, 8 ok, 0 failed, p95 ~32090.0 ms
+2026-11-29T14:58:15Z     mongo_base s1 clients= 8 write= 0% rep 5:      0.1 ops/s, 8 ok, 0 failed, p95 ~29689.2 ms
+2026-11-29T14:58:15Z [33/60] mongo_base s1 clients 8: done in 6.3 min
+2026-11-29T14:58:15Z [34/60] mongo_base s1 clients 16: start (reps 1-5)
+2026-11-29T15:04:38Z     mongo_base s1 clients=16 write= 0% rep 1:      0.2 ops/s, 10 ok, 0 failed, p95 ~564.0 ms
+2026-11-29T15:04:38Z     mongo_base s1 clients=16 write= 0% rep 2:      0.2 ops/s, 10 ok, 0 failed, p95 ~820.5 ms
+2026-11-29T15:04:38Z     mongo_base s1 clients=16 write= 0% rep 3:      0.2 ops/s, 10 ok, 0 failed, p95 ~681.6 ms
+2026-11-29T15:04:38Z     mongo_base s1 clients=16 write= 0% rep 4:      0.2 ops/s, 10 ok, 0 failed, p95 ~597.7 ms
+2026-11-29T15:04:38Z     mongo_base s1 clients=16 write= 0% rep 5:      0.2 ops/s, 10 ok, 0 failed, p95 ~724.4 ms
+2026-11-29T15:04:38Z [34/60] mongo_base s1 clients 16: done in 6.4 min
+2026-11-29T15:04:38Z [35/60] mongo_base s1 clients 32: start (reps 1-5)
+2026-11-29T15:11:12Z     mongo_base s1 clients=32 write= 0% rep 1:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:11:12Z     mongo_base s1 clients=32 write= 0% rep 2:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:11:12Z     mongo_base s1 clients=32 write= 0% rep 3:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:11:12Z     mongo_base s1 clients=32 write= 0% rep 4:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:11:12Z     mongo_base s1 clients=32 write= 0% rep 5:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:11:12Z [35/60] mongo_base s1 clients 32: done in 6.6 min
+2026-11-29T15:11:12Z [36/60] mongo_base s2 clients 1: start (reps 1-5)
+2026-11-29T15:17:23Z     mongo_base s2 clients= 1 write= 0% rep 1:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:17:23Z     mongo_base s2 clients= 1 write= 0% rep 2:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:17:23Z     mongo_base s2 clients= 1 write= 0% rep 3:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:17:23Z     mongo_base s2 clients= 1 write= 0% rep 4:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:17:23Z     mongo_base s2 clients= 1 write= 0% rep 5:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:17:23Z [36/60] mongo_base s2 clients 1: done in 6.2 min
+2026-11-29T15:17:23Z [37/60] mongo_base s2 clients 4: start (reps 1-5)
+2026-11-29T15:23:37Z     mongo_base s2 clients= 4 write= 0% rep 1:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:23:37Z     mongo_base s2 clients= 4 write= 0% rep 2:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:23:37Z     mongo_base s2 clients= 4 write= 0% rep 3:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:23:37Z     mongo_base s2 clients= 4 write= 0% rep 4:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:23:37Z     mongo_base s2 clients= 4 write= 0% rep 5:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:23:37Z [37/60] mongo_base s2 clients 4: done in 6.2 min
+2026-11-29T15:23:37Z [38/60] mongo_base s2 clients 8: start (reps 1-5)
+2026-11-29T15:29:51Z     mongo_base s2 clients= 8 write= 0% rep 1:      0.0 ops/s, 1 ok, 0 failed, p95 ~969.6 ms
+2026-11-29T15:29:51Z     mongo_base s2 clients= 8 write= 0% rep 2:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:29:51Z     mongo_base s2 clients= 8 write= 0% rep 3:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:29:51Z     mongo_base s2 clients= 8 write= 0% rep 4:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:29:51Z     mongo_base s2 clients= 8 write= 0% rep 5:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:29:51Z [38/60] mongo_base s2 clients 8: done in 6.2 min
+2026-11-29T15:29:51Z [39/60] mongo_base s2 clients 16: start (reps 1-5)
+2026-11-29T15:36:14Z     mongo_base s2 clients=16 write= 0% rep 1:      0.1 ops/s, 3 ok, 0 failed, p95 ~5825.4 ms
+2026-11-29T15:36:14Z     mongo_base s2 clients=16 write= 0% rep 2:      0.1 ops/s, 4 ok, 0 failed, p95 ~5044.0 ms
+2026-11-29T15:36:14Z     mongo_base s2 clients=16 write= 0% rep 3:      0.1 ops/s, 4 ok, 0 failed, p95 ~4941.5 ms
+2026-11-29T15:36:14Z     mongo_base s2 clients=16 write= 0% rep 4:      0.1 ops/s, 4 ok, 0 failed, p95 ~5810.9 ms
+2026-11-29T15:36:14Z     mongo_base s2 clients=16 write= 0% rep 5:      0.1 ops/s, 3 ok, 0 failed, p95 ~3251.3 ms
+2026-11-29T15:36:14Z [39/60] mongo_base s2 clients 16: done in 6.4 min
+2026-11-29T15:36:14Z [40/60] mongo_base s2 clients 32: start (reps 1-5)
+2026-11-29T15:42:48Z     mongo_base s2 clients=32 write= 0% rep 1:      0.5 ops/s, 28 ok, 0 failed, p95 ~12826.5 ms
+2026-11-29T15:42:48Z     mongo_base s2 clients=32 write= 0% rep 2:      0.5 ops/s, 30 ok, 0 failed, p95 ~12510.0 ms
+2026-11-29T15:42:48Z     mongo_base s2 clients=32 write= 0% rep 3:      0.5 ops/s, 28 ok, 0 failed, p95 ~13490.5 ms
+2026-11-29T15:42:48Z     mongo_base s2 clients=32 write= 0% rep 4:      0.5 ops/s, 28 ok, 0 failed, p95 ~11065.8 ms
+2026-11-29T15:42:48Z     mongo_base s2 clients=32 write= 0% rep 5:      0.5 ops/s, 28 ok, 0 failed, p95 ~12940.1 ms
+2026-11-29T15:42:48Z [40/60] mongo_base s2 clients 32: done in 6.6 min
+2026-11-29T15:42:48Z [41/60] mongo_base s3 clients 1: start (reps 1-5)
+2026-11-29T15:48:59Z     mongo_base s3 clients= 1 write= 0% rep 1:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:48:59Z     mongo_base s3 clients= 1 write= 0% rep 2:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:48:59Z     mongo_base s3 clients= 1 write= 0% rep 3:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:48:59Z     mongo_base s3 clients= 1 write= 0% rep 4:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:48:59Z     mongo_base s3 clients= 1 write= 0% rep 5:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:48:59Z [41/60] mongo_base s3 clients 1: done in 6.2 min
+2026-11-29T15:48:59Z [42/60] mongo_base s3 clients 4: start (reps 1-5)
+2026-11-29T15:55:12Z     mongo_base s3 clients= 4 write= 0% rep 1:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:55:12Z     mongo_base s3 clients= 4 write= 0% rep 2:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:55:12Z     mongo_base s3 clients= 4 write= 0% rep 3:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:55:12Z     mongo_base s3 clients= 4 write= 0% rep 4:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:55:12Z     mongo_base s3 clients= 4 write= 0% rep 5:      0.0 ops/s, 0 ok, 0 failed, p95 ~nan ms
+2026-11-29T15:55:12Z [42/60] mongo_base s3 clients 4: done in 6.2 min
+2026-11-29T15:55:13Z [43/60] mongo_base s3 clients 8: start (reps 1-5)
+2026-11-29T16:01:31Z     mongo_base s3 clients= 8 write= 0% rep 1:      0.2 ops/s, 10 ok, 0 failed, p95 ~12092.4 ms
+2026-11-29T16:01:31Z     mongo_base s3 clients= 8 write= 0% rep 2:      0.2 ops/s, 10 ok, 0 failed, p95 ~11452.6 ms
+2026-11-29T16:01:31Z     mongo_base s3 clients= 8 write= 0% rep 3:      0.2 ops/s, 10 ok, 0 failed, p95 ~10817.1 ms
+2026-11-29T16:01:31Z     mongo_base s3 clients= 8 write= 0% rep 4:      0.1 ops/s, 9 ok, 0 failed, p95 ~9802.4 ms
+2026-11-29T16:01:31Z     mongo_base s3 clients= 8 write= 0% rep 5:      0.1 ops/s, 8 ok, 0 failed, p95 ~9704.2 ms
+2026-11-29T16:01:31Z [43/60] mongo_base s3 clients 8: done in 6.3 min
+2026-11-29T16:01:31Z [44/60] mongo_base s3 clients 16: start (reps 1-5)
+2026-11-29T16:07:59Z     mongo_base s3 clients=16 write= 0% rep 1:      0.1 ops/s, 9 ok, 0 failed, p95 ~21613.7 ms
+2026-11-29T16:07:59Z     mongo_base s3 clients=16 write= 0% rep 2:      0.1 ops/s, 9 ok, 0 failed, p95 ~19185.7 ms
+2026-11-29T16:07:59Z     mongo_base s3 clients=16 write= 0% rep 3:      0.2 ops/s, 10 ok, 0 failed, p95 ~22898.1 ms
+2026-11-29T16:07:59Z     mongo_base s3 clients=16 write= 0% rep 4:      0.1 ops/s, 9 ok, 0 failed, p95 ~23892.7 ms
+2026-11-29T16:07:59Z     mongo_base s3 clients=16 write= 0% rep 5:      0.1 ops/s, 9 ok, 0 failed, p95 ~21513.6 ms
+2026-11-29T16:07:59Z [44/60] mongo_base s3 clients 16: done in 6.5 min
+2026-11-29T16:07:59Z [45/60] mongo_base s3 clients 32: start (reps 1-5)
+2026-11-29T16:14:46Z     mongo_base s3 clients=32 write= 0% rep 1:      0.2 ops/s, 14 ok, 0 failed, p95 ~29414.2 ms
+2026-11-29T16:14:46Z     mongo_base s3 clients=32 write= 0% rep 2:      0.2 ops/s, 13 ok, 0 failed, p95 ~35680.3 ms
+2026-11-29T16:14:46Z     mongo_base s3 clients=32 write= 0% rep 3:      0.2 ops/s, 15 ok, 0 failed, p95 ~41032.4 ms
+2026-11-29T16:14:46Z     mongo_base s3 clients=32 write= 0% rep 4:      0.2 ops/s, 13 ok, 0 failed, p95 ~31146.4 ms
+2026-11-29T16:14:46Z     mongo_base s3 clients=32 write= 0% rep 5:      0.2 ops/s, 13 ok, 0 failed, p95 ~37938.6 ms
+2026-11-29T16:14:46Z [45/60] mongo_base s3 clients 32: done in 6.8 min
+2026-11-29T16:14:52Z service pg-default healthy
+2026-11-29T16:14:52Z [46/60] pg_default s1 clients 1: start (reps 1-5)
+2026-11-29T16:21:05Z     pg_default s1 clients= 1 write= 0% rep 1:    185.8 ops/s, 11145 ok, 0 failed, p95 ~17.8 ms
+2026-11-29T16:21:05Z     pg_default s1 clients= 1 write= 0% rep 2:    187.2 ops/s, 11229 ok, 0 failed, p95 ~18.0 ms
+2026-11-29T16:21:05Z     pg_default s1 clients= 1 write= 0% rep 3:    187.2 ops/s, 11230 ok, 0 failed, p95 ~17.8 ms
+2026-11-29T16:21:05Z     pg_default s1 clients= 1 write= 0% rep 4:    171.7 ops/s, 10300 ok, 0 failed, p95 ~18.7 ms
+2026-11-29T16:21:05Z     pg_default s1 clients= 1 write= 0% rep 5:    158.2 ops/s, 9490 ok, 0 failed, p95 ~20.6 ms
+2026-11-29T16:21:05Z [46/60] pg_default s1 clients 1: done in 6.2 min
+2026-11-29T16:21:05Z [47/60] pg_default s1 clients 4: start (reps 1-5)
+2026-11-29T16:27:22Z     pg_default s1 clients= 4 write= 0% rep 1:    363.9 ops/s, 21833 ok, 0 failed, p95 ~36.1 ms
+2026-11-29T16:27:22Z     pg_default s1 clients= 4 write= 0% rep 2:    356.5 ops/s, 21389 ok, 0 failed, p95 ~36.5 ms
+2026-11-29T16:27:22Z     pg_default s1 clients= 4 write= 0% rep 3:    418.0 ops/s, 25079 ok, 0 failed, p95 ~29.9 ms
+2026-11-29T16:27:22Z     pg_default s1 clients= 4 write= 0% rep 4:    448.4 ops/s, 26904 ok, 0 failed, p95 ~29.2 ms
+2026-11-29T16:27:22Z     pg_default s1 clients= 4 write= 0% rep 5:    401.6 ops/s, 24094 ok, 0 failed, p95 ~32.2 ms
+2026-11-29T16:27:22Z [47/60] pg_default s1 clients 4: done in 6.3 min
+2026-11-29T16:27:22Z [48/60] pg_default s1 clients 8: start (reps 1-5)
+2026-11-29T16:33:56Z     pg_default s1 clients= 8 write= 0% rep 1:    157.4 ops/s, 9447 ok, 0 failed, p95 ~187.4 ms
+2026-11-29T16:33:56Z     pg_default s1 clients= 8 write= 0% rep 2:    175.2 ops/s, 10512 ok, 0 failed, p95 ~172.6 ms
+2026-11-29T16:33:56Z     pg_default s1 clients= 8 write= 0% rep 3:    205.8 ops/s, 12347 ok, 0 failed, p95 ~147.3 ms
+2026-11-29T16:33:56Z     pg_default s1 clients= 8 write= 0% rep 4:    199.2 ops/s, 11954 ok, 0 failed, p95 ~153.1 ms
+2026-11-29T16:33:56Z     pg_default s1 clients= 8 write= 0% rep 5:    196.2 ops/s, 11769 ok, 0 failed, p95 ~154.2 ms
+2026-11-29T16:33:56Z [48/60] pg_default s1 clients 8: done in 6.6 min
+2026-11-29T16:33:56Z [49/60] pg_default s1 clients 16: start (reps 1-5)
+2026-11-29T16:40:41Z     pg_default s1 clients=16 write= 0% rep 1:    165.1 ops/s, 9908 ok, 0 failed, p95 ~353.4 ms
+2026-11-29T16:40:41Z     pg_default s1 clients=16 write= 0% rep 2:    134.4 ops/s, 8063 ok, 0 failed, p95 ~403.8 ms
+2026-11-29T16:40:41Z     pg_default s1 clients=16 write= 0% rep 3:    154.1 ops/s, 9244 ok, 0 failed, p95 ~355.4 ms
+2026-11-29T16:40:41Z     pg_default s1 clients=16 write= 0% rep 4:    139.0 ops/s, 8342 ok, 0 failed, p95 ~389.1 ms
+2026-11-29T16:40:41Z     pg_default s1 clients=16 write= 0% rep 5:    133.5 ops/s, 8008 ok, 0 failed, p95 ~406.8 ms
+2026-11-29T16:40:41Z [49/60] pg_default s1 clients 16: done in 6.7 min
+2026-11-29T16:40:41Z [50/60] pg_default s1 clients 32: start (reps 1-5)
+2026-11-29T16:47:54Z     pg_default s1 clients=32 write= 0% rep 1:    135.7 ops/s, 8143 ok, 0 failed, p95 ~882.9 ms
+2026-11-29T16:47:54Z     pg_default s1 clients=32 write= 0% rep 2:    202.8 ops/s, 12168 ok, 0 failed, p95 ~570.6 ms
+2026-11-29T16:47:54Z     pg_default s1 clients=32 write= 0% rep 3:    143.1 ops/s, 8588 ok, 0 failed, p95 ~818.7 ms
+2026-11-29T16:47:54Z     pg_default s1 clients=32 write= 0% rep 4:    134.6 ops/s, 8077 ok, 0 failed, p95 ~871.9 ms
+2026-11-29T16:47:54Z     pg_default s1 clients=32 write= 0% rep 5:    148.6 ops/s, 8915 ok, 0 failed, p95 ~800.0 ms
+2026-11-29T16:47:54Z [50/60] pg_default s1 clients 32: done in 7.2 min
+2026-11-29T16:47:54Z [51/60] pg_default s2 clients 1: start (reps 1-5)
+2026-11-29T16:54:17Z     pg_default s2 clients= 1 write= 0% rep 1:     13.6 ops/s, 814 ok, 0 failed, p95 ~335.5 ms
+2026-11-29T16:54:18Z     pg_default s2 clients= 1 write= 0% rep 2:     13.3 ops/s, 797 ok, 0 failed, p95 ~340.1 ms
+2026-11-29T16:54:18Z     pg_default s2 clients= 1 write= 0% rep 3:     13.7 ops/s, 821 ok, 0 failed, p95 ~335.0 ms
+2026-11-29T16:54:18Z     pg_default s2 clients= 1 write= 0% rep 4:     13.3 ops/s, 797 ok, 0 failed, p95 ~337.9 ms
+2026-11-29T16:54:18Z     pg_default s2 clients= 1 write= 0% rep 5:     12.9 ops/s, 774 ok, 0 failed, p95 ~358.7 ms
+2026-11-29T16:54:18Z [51/60] pg_default s2 clients 1: done in 6.4 min
+2026-11-29T16:54:18Z [52/60] pg_default s2 clients 4: start (reps 1-5)
+2026-11-29T17:00:45Z     pg_default s2 clients= 4 write= 0% rep 1:     36.0 ops/s, 2157 ok, 0 failed, p95 ~498.9 ms
+2026-11-29T17:00:45Z     pg_default s2 clients= 4 write= 0% rep 2:     33.6 ops/s, 2016 ok, 0 failed, p95 ~542.9 ms
+2026-11-29T17:00:45Z     pg_default s2 clients= 4 write= 0% rep 3:     32.1 ops/s, 1926 ok, 0 failed, p95 ~583.2 ms
+2026-11-29T17:00:45Z     pg_default s2 clients= 4 write= 0% rep 4:     31.3 ops/s, 1879 ok, 0 failed, p95 ~600.7 ms
+2026-11-29T17:00:45Z     pg_default s2 clients= 4 write= 0% rep 5:     30.6 ops/s, 1833 ok, 0 failed, p95 ~613.1 ms
+2026-11-29T17:00:45Z [52/60] pg_default s2 clients 4: done in 6.5 min
+2026-11-29T17:00:45Z [53/60] pg_default s2 clients 8: start (reps 1-5)
+2026-11-29T17:07:03Z     pg_default s2 clients= 8 write= 0% rep 1:     13.1 ops/s, 786 ok, 0 failed, p95 ~2964.9 ms
+2026-11-29T17:07:03Z     pg_default s2 clients= 8 write= 0% rep 2:     13.7 ops/s, 824 ok, 0 failed, p95 ~2771.6 ms
+2026-11-29T17:07:03Z     pg_default s2 clients= 8 write= 0% rep 3:     13.6 ops/s, 813 ok, 0 failed, p95 ~2926.4 ms
+2026-11-29T17:07:03Z     pg_default s2 clients= 8 write= 0% rep 4:     13.9 ops/s, 837 ok, 0 failed, p95 ~2815.6 ms
+2026-11-29T17:07:03Z     pg_default s2 clients= 8 write= 0% rep 5:     14.0 ops/s, 842 ok, 0 failed, p95 ~2734.4 ms
+2026-11-29T17:07:03Z [53/60] pg_default s2 clients 8: done in 6.3 min
+2026-11-29T17:07:03Z [54/60] pg_default s2 clients 16: start (reps 1-5)
+2026-11-29T17:13:29Z     pg_default s2 clients=16 write= 0% rep 1:     13.0 ops/s, 782 ok, 0 failed, p95 ~5376.0 ms
+2026-11-29T17:13:29Z     pg_default s2 clients=16 write= 0% rep 2:     11.2 ops/s, 672 ok, 0 failed, p95 ~6145.6 ms
+2026-11-29T17:13:29Z     pg_default s2 clients=16 write= 0% rep 3:     12.8 ops/s, 770 ok, 0 failed, p95 ~5761.3 ms
+2026-11-29T17:13:29Z     pg_default s2 clients=16 write= 0% rep 4:     14.8 ops/s, 890 ok, 0 failed, p95 ~4865.6 ms
+2026-11-29T17:13:29Z     pg_default s2 clients=16 write= 0% rep 5:     11.6 ops/s, 694 ok, 0 failed, p95 ~6042.6 ms
+2026-11-29T17:13:29Z [54/60] pg_default s2 clients 16: done in 6.4 min
+2026-11-29T17:13:29Z [55/60] pg_default s2 clients 32: start (reps 1-5)
+2026-11-29T17:20:07Z     pg_default s2 clients=32 write= 0% rep 1:     11.2 ops/s, 670 ok, 0 failed, p95 ~12267.4 ms
+2026-11-29T17:20:07Z     pg_default s2 clients=32 write= 0% rep 2:     11.0 ops/s, 658 ok, 0 failed, p95 ~12361.8 ms
+2026-11-29T17:20:07Z     pg_default s2 clients=32 write= 0% rep 3:     11.6 ops/s, 693 ok, 0 failed, p95 ~11956.0 ms
+2026-11-29T17:20:07Z     pg_default s2 clients=32 write= 0% rep 4:     11.1 ops/s, 668 ok, 0 failed, p95 ~12063.5 ms
+2026-11-29T17:20:07Z     pg_default s2 clients=32 write= 0% rep 5:     11.7 ops/s, 701 ok, 0 failed, p95 ~11808.4 ms
+2026-11-29T17:20:07Z [55/60] pg_default s2 clients 32: done in 6.6 min
+2026-11-29T17:20:07Z [56/60] pg_default s3 clients 1: start (reps 1-5)
+2026-11-29T17:26:23Z     pg_default s3 clients= 1 write= 0% rep 1:      6.8 ops/s, 411 ok, 0 failed, p95 ~572.9 ms
+2026-11-29T17:26:23Z     pg_default s3 clients= 1 write= 0% rep 2:      7.3 ops/s, 436 ok, 0 failed, p95 ~559.6 ms
+2026-11-29T17:26:23Z     pg_default s3 clients= 1 write= 0% rep 3:      7.3 ops/s, 441 ok, 0 failed, p95 ~569.0 ms
+2026-11-29T17:26:23Z     pg_default s3 clients= 1 write= 0% rep 4:      6.9 ops/s, 415 ok, 0 failed, p95 ~607.0 ms
+2026-11-29T17:26:23Z     pg_default s3 clients= 1 write= 0% rep 5:      6.5 ops/s, 390 ok, 0 failed, p95 ~665.4 ms
+2026-11-29T17:26:23Z [56/60] pg_default s3 clients 1: done in 6.3 min
+2026-11-29T17:26:23Z [57/60] pg_default s3 clients 4: start (reps 1-5)
+2026-11-29T17:32:36Z     pg_default s3 clients= 4 write= 0% rep 1:      4.2 ops/s, 249 ok, 0 failed, p95 ~3941.5 ms
+2026-11-29T17:32:36Z     pg_default s3 clients= 4 write= 0% rep 2:      4.2 ops/s, 253 ok, 0 failed, p95 ~3805.4 ms
+2026-11-29T17:32:36Z     pg_default s3 clients= 4 write= 0% rep 3:      4.2 ops/s, 254 ok, 0 failed, p95 ~3649.5 ms
+2026-11-29T17:32:36Z     pg_default s3 clients= 4 write= 0% rep 4:      4.4 ops/s, 263 ok, 0 failed, p95 ~3867.7 ms
+2026-11-29T17:32:36Z     pg_default s3 clients= 4 write= 0% rep 5:      4.1 ops/s, 247 ok, 0 failed, p95 ~3828.8 ms
+2026-11-29T17:32:36Z [57/60] pg_default s3 clients 4: done in 6.2 min
+2026-11-29T17:32:36Z [58/60] pg_default s3 clients 8: start (reps 1-5)
+2026-11-29T17:38:51Z     pg_default s3 clients= 8 write= 0% rep 1:      3.3 ops/s, 196 ok, 0 failed, p95 ~8964.6 ms
+2026-11-29T17:38:51Z     pg_default s3 clients= 8 write= 0% rep 2:      3.3 ops/s, 199 ok, 0 failed, p95 ~8254.9 ms
+2026-11-29T17:38:51Z     pg_default s3 clients= 8 write= 0% rep 3:      3.2 ops/s, 195 ok, 0 failed, p95 ~8965.3 ms
+2026-11-29T17:38:51Z     pg_default s3 clients= 8 write= 0% rep 4:      3.4 ops/s, 204 ok, 0 failed, p95 ~9197.1 ms
+2026-11-29T17:38:51Z     pg_default s3 clients= 8 write= 0% rep 5:      3.1 ops/s, 188 ok, 0 failed, p95 ~8617.8 ms
+2026-11-29T17:38:51Z [58/60] pg_default s3 clients 8: done in 6.2 min
+2026-11-29T17:38:51Z [59/60] pg_default s3 clients 16: start (reps 1-5)
+2026-11-29T17:45:14Z     pg_default s3 clients=16 write= 0% rep 1:      3.0 ops/s, 177 ok, 0 failed, p95 ~17409.4 ms
+2026-11-29T17:45:14Z     pg_default s3 clients=16 write= 0% rep 2:      2.8 ops/s, 168 ok, 0 failed, p95 ~20665.6 ms
+2026-11-29T17:45:14Z     pg_default s3 clients=16 write= 0% rep 3:      3.0 ops/s, 177 ok, 0 failed, p95 ~20831.9 ms
+2026-11-29T17:45:14Z     pg_default s3 clients=16 write= 0% rep 4:      3.0 ops/s, 178 ok, 0 failed, p95 ~17309.2 ms
+2026-11-29T17:45:14Z     pg_default s3 clients=16 write= 0% rep 5:      2.9 ops/s, 174 ok, 0 failed, p95 ~19762.4 ms
+2026-11-29T17:45:14Z [59/60] pg_default s3 clients 16: done in 6.4 min
+2026-11-29T17:45:14Z [60/60] pg_default s3 clients 32: start (reps 1-5)
+2026-11-29T17:51:49Z     pg_default s3 clients=32 write= 0% rep 1:      3.1 ops/s, 185 ok, 0 failed, p95 ~22932.8 ms
+2026-11-29T17:51:49Z     pg_default s3 clients=32 write= 0% rep 2:      3.0 ops/s, 181 ok, 0 failed, p95 ~16456.3 ms
+2026-11-29T17:51:49Z     pg_default s3 clients=32 write= 0% rep 3:      3.2 ops/s, 194 ok, 0 failed, p95 ~23456.3 ms
+2026-11-29T17:51:49Z     pg_default s3 clients=32 write= 0% rep 4:      3.0 ops/s, 182 ok, 0 failed, p95 ~28789.1 ms
+2026-11-29T17:51:49Z     pg_default s3 clients=32 write= 0% rep 5:      3.1 ops/s, 187 ok, 0 failed, p95 ~23064.0 ms
+2026-11-29T17:51:49Z [60/60] pg_default s3 clients 32: done in 6.6 min
+2026-11-29T17:51:49Z E3 finished

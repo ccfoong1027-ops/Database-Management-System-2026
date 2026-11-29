@@ -1,0 +1,11 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error,client,write_pct,attempts
+de41775900e5,e3,mongo_base,s3,q1,rampup,1,5,4,read,2026-11-29T15:54:00.437639+00:00,125.1891,449,1,,1,0,
+de41775900e5,e3,mongo_base,s3,q5,rampup,2,5,4,read,2026-11-29T15:54:00.562443+00:00,69891.6452,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69874.73750114441ms, connectTimeoutMS: 20000.0ms)')",1,0,
+de41775900e5,e3,mongo_base,s3,q2,rampup,1,5,4,read,2026-11-29T15:54:00.437639+00:00,171.055,2970,1,,2,0,
+de41775900e5,e3,mongo_base,s3,q2,rampup,2,5,4,read,2026-11-29T15:54:00.609046+00:00,192.461,4589,1,,2,0,
+de41775900e5,e3,mongo_base,s3,q1,rampup,3,5,4,read,2026-11-29T15:54:00.800839+00:00,287.0512,154,1,,2,0,
+de41775900e5,e3,mongo_base,s3,q6,rampup,4,5,4,read,2026-11-29T15:54:01.087595+00:00,69397.8415,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69349.58529472351ms, connectTimeoutMS: 20000.0ms)')",2,0,
+de41775900e5,e3,mongo_base,s3,q1,rampup,1,5,4,read,2026-11-29T15:54:00.437639+00:00,128.036,626,1,,3,0,
+de41775900e5,e3,mongo_base,s3,q6,rampup,2,5,4,read,2026-11-29T15:54:00.565447+00:00,69908.1749,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69871.73366546631ms, connectTimeoutMS: 20000.0ms)')",3,0,
+de41775900e5,e3,mongo_base,s3,q4,rampup,1,5,4,read,2026-11-29T15:54:00.437639+00:00,845.1648,45138,1,,4,0,
+de41775900e5,e3,mongo_base,s3,q5,rampup,2,5,4,read,2026-11-29T15:54:01.282483+00:00,69199.547,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69154.69789505005ms, connectTimeoutMS: 20000.0ms)')",4,0,
