@@ -503,7 +503,8 @@ questions. Never delete entries; add corrections as new entries.
   - PG-tuned − settings: mixed. q2/q3 at s2 and q6 at s2/s3 slower (1.2–1.7x), but **q4 and q5 at
     s3 faster with the article's settings** (0.79x, 0.62x). q5 matches the E1 diagnosis (the tuned
     settings lost the parallel plan at s3). Several cells n.s.
-  - Note: Holm p for some medium/large deltas is high (e.g. covered q2 s1, delta 'negligible',
-    p 0.75); report CIs and deltas together.
+  - Note: a median ratio can be large while the runs overlap: covered q2 at s1 has ratio 1.53
+    (CI 1.22–1.72) but Cliff's delta is negligible and Holm p 0.75 (ms-level noise at s1).
+    Report the ratio CI, delta and Holm p together.
 - Reference check: E6's full Mongo-opt and PG-tuned medians are the E6 day's; E1's numbers are
   not used in these comparisons (D4).
