@@ -150,9 +150,9 @@ def drop_os_cache():
         return False
 
 
-def make_cold(config, dbname, drop_cache):
+def make_cold(config, dbname, drop_cache, container=None):
     """Restart the container so the database cache is empty; optionally drop the OS cache."""
-    sh("docker", "restart", CONTAINER[config])
+    sh("docker", "restart", container or CONTAINER[config])
     dropped = drop_os_cache() if drop_cache else False
     return wait_ready(config, dbname), dropped
 
@@ -226,13 +226,15 @@ def main():
                     help="article protocol: 15 runs, first 2 marked warm-up, no cold run")
     ap.add_argument("--queries", default=",".join(QUERY_IDS))
     ap.add_argument("--db", help="override the database name")
+    ap.add_argument("--container", help="override the container (E8: mongo-auth; credentials "
+                    "then come from the MONGO_URI environment variable)")
     ap.add_argument("--monitor", action="store_true",
                     help="E5: sample container CPU and memory every second (monitor.py)")
     a = ap.parse_args()
     if a.article_method:
         a.runs, a.warmup, a.cold = 13, 2, False
 
-    container = CONTAINER[a.config]
+    container = a.container or CONTAINER[a.config]
     if not container_running(container):
         raise SystemExit(f"Container '{container}' is not running. Start it first: "
                          f".\\docker\\switch.ps1 {container}")
@@ -246,7 +248,7 @@ def main():
     csv_path, meta_path = out_dir / f"{stem}.csv", out_dir / f"{stem}.meta.json"
 
     h = wait_ready(a.config, dbname)
-    meta = environment(a.config, h, a)
+    meta = environment(a.config, h, a, container)
     meta.update({"run_id": run_id, "database": dbname, "started_utc":
                  started.isoformat(timespec="seconds"), "cold_runs": [],
                  "os_cache_dropped": [], "timeout_s": TIMEOUT_S,
@@ -297,7 +299,7 @@ def main():
         for q in queries:
             if a.cold:
                 close(h)
-                h, dropped = make_cold(a.config, dbname, a.drop_os_cache)
+                h, dropped = make_cold(a.config, dbname, a.drop_os_cache, container)
                 meta["cold_runs"].append(q)
                 meta["os_cache_dropped"].append(dropped)
                 if timed_out(run_once(q, "cold", 0), q, "cold", 0):

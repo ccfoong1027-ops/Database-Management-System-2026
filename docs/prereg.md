@@ -12,6 +12,8 @@ it afterwards, and any change goes into a new version `prereg-v3` with date and 
 **Version 3, frozen as Git tag `prereg-v3` on 30 Nov 2026, before any timed E6 run:** sections
 1–9 and D1–D3 are unchanged; section 10 adds D4 (E6 protocol), approved by Che Hui. Shireen and
 Bryan review D1–D4 afterwards.
+**Version 4, frozen as Git tag `prereg-v4` on 30 Nov 2026, before any E8 run:** adds D5 (E8
+protocol), approved by Che Hui; everything else unchanged.
 
 ## 1. Research question
 
@@ -247,8 +249,31 @@ full configuration and add tests without information. The reference is re-timed 
 on another day. Family (4) named only Mongo-optimised although `pg_tuned.md` 5 already listed
 PG-tuned variants.
 
+### D5. E8 access control and authentication overhead (30 Nov 2026; sections 3, 5 W5, 7)
+
+**What:** W5 names the roles but not the operations or how the overhead is measured. Fixed
+before any E8 run:
+- **Access matrix:** 21 cases (`new/design/e8_cases.md`, from `CASES` in `new/experiments/e8.py`):
+  8 analyst, 9 customer_service, 2 admin, 2 connection checks, each with a predicted outcome for
+  PostgreSQL and MongoDB (`allowed`, `denied`, or `filtered` = runs but only permitted rows are
+  returned or changed). customer_service is limited to customers living in Cameroon (PostgreSQL
+  row-level security; MongoDB views, since it has no row-level rules). Run once on throw-away
+  copies of Stage I (PG-tuned's and Mongo-optimised's databases; access control does not
+  depend on the schema optimisations), MongoDB on `mongo-auth`.
+- **Authentication overhead:** E1–E6 ran MongoDB without authentication, PostgreSQL always with
+  password authentication. So the overhead measured is MongoDB's: Mongo-optimised's six queries,
+  E1 protocol (section 7), s1–s3, 3 sessions, authentication off (`mongo`) vs on (`mongo-auth`,
+  a read-only user), the order of off/on shuffled per session with `Random(20261127 + session)`;
+  plus 30 new connections per session and mode (connect, authenticate, first query).
+- **Statistics:** auth-on vs auth-off per (stage, query) with section 8's tests (Mann-Whitney U,
+  Cliff's delta, bootstrap CI of the ratio of medians), Holm over the 18 tests; connection times
+  reported as medians and ratio with bootstrap CI.
+
+**Why:** the prereg named W5 but not its operations; the tracker task (N17) asks for the
+overhead with authentication on, which only applies to MongoDB here.
+
 ### Open (not yet a deviation)
 
 - Stage III has 300,000 reviews (Table 2); the authors' code generates 200,000. This likely
   explains select_test5 at s3 (98,743 rows vs 70,070 in Table 4). To be agreed with Shireen;
-  recorded here as D5 if the data are changed.
+  recorded here as D6 if the data are changed.
