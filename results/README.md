@@ -36,6 +36,7 @@ Dates are UTC; Malaysia time is UTC+8. Details of every run: `docs/lab_notebook.
 | `smoke_e5` | smoke | CPU/memory monitor | 29 Nov | `new.harness.runner --monitor` |
 | `smoke_e6` | smoke | E6 driver and variant check on t0 | 30 Nov | `new.experiments.e6 --exp smoke_e6 ...` |
 | `smoke_e8`, `smoke_e8_auth`, `smoke_e8_noauth` | smoke | E8 overhead on t0 | 30 Nov | `new.experiments.e8 --overhead --exp smoke_e8 ...` |
+| `demo_video`, `demo_e7` | demo | Runs made by `scripts/video_demo.ps1` while recording the N23 video; git-ignored, never analysed (exist only on the recording machine) | — | `scripts/video_demo.ps1` |
 | `smoke_br04` | smoke | Harness through Shireen's BR04 connect module | 30 Nov | `new.harness.runner`, `new.harness.mixed` |
 
 `new/tests/test_layout.py` fails if a folder in `raw/` is missing from this index.

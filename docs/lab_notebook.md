@@ -686,3 +686,11 @@ questions. Never delete entries; add corrections as new entries.
   them (`docs/data.md`, `docs/baseline_run_conditions.md`, frozen `docs/prereg.md`) use file names
   only and stay correct. Check: `python base/tools/find_values.py` gives select_test3 rows
   364 / 639 / 1,955 as in `docs/data.md`. Suite 156 passed, 1 skipped. **Tell Shireen** (her files).
+- N23 video (30 Nov): **paused** by Che Hui. The brief only lists an "explanatory video" as an
+  example of supplementary material ("such as"), with no length or format rule; whether it is
+  mandatory is already an open question for the lecturer in the group handover. Prepared and
+  kept for later: `scripts/video_demo.ps1` (on-camera demo with pauses: tests, select_test6 at
+  Stage I Mongo-baseline vs Mongo-optimised (4,393 ms vs 2.8 ms, 257 rows each), E7 on
+  throw-away copies, verdicts and two figures), git-ignored demo output folders, index row in
+  `results/README.md`. Steps 1–2 timed (2 s, 30 s); step 3 timing interrupted. No script or
+  storyboard written yet. Resume after the lecturer answers.
