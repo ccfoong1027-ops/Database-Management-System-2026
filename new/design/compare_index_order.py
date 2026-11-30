@@ -56,7 +56,8 @@ def explain(db, q, index):
 
 
 def main():
-    mc = MongoClient("mongodb://localhost:27017", serverSelectionTimeoutMS=5000)
+    from base.common.connect import mongo_uri
+    mc = MongoClient(mongo_uri(), serverSelectionTimeoutMS=5000)
     out_dir = REPO / "results" / "raw" / "index_order"
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = []

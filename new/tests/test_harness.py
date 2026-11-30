@@ -107,9 +107,14 @@ def _latest(pattern):
     return files
 
 
+# Raw folders written by Shireen's base-reproduction benchmark (base/benchmark.py, tech-base),
+# merged 30 Nov: their own CSV and metadata schema.
+OTHER_HARNESS = ("baseline", "data_generation")
+
+
 def test_runner_csv_schema():
     for path in _latest("*/*.csv"):
-        if path.name.endswith(".resources.csv") or path.parent.name in ("index_order", "pg_diag")                 or path.name == "connections.csv":
+        if path.name.endswith(".resources.csv") or path.parent.name in ("index_order", "pg_diag")                 or path.name == "connections.csv" or path.parent.name in OTHER_HARNESS:
             continue          # monitor output / N05 design tuning / E8 connection times: own schemas
         with open(path, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
@@ -131,6 +136,8 @@ def test_run_metadata_has_provenance_and_no_secrets():
         text = path.read_text(encoding="utf-8")
         assert "password" not in text.lower(), path.name
         meta = json.loads(text)
+        if path.parent.name in OTHER_HARNESS:      # own schema; secrets check above still applies
+            continue
         for key in ("git_commit", "seed", "literals", "container", "server_version"):
             assert key in meta, (path.name, key)
         assert meta["seed"] == 20261127

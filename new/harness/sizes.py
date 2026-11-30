@@ -17,6 +17,7 @@ import csv
 import psycopg
 from pymongo import MongoClient
 
+from base.common.connect import mongo_uri as base_mongo_uri
 from new.harness.runner import REPO, pg_dsn
 
 MB = 1_048_576
@@ -73,7 +74,7 @@ def main():
     out = REPO / "results" / "processed"
     out.mkdir(parents=True, exist_ok=True)
     pg = pg_rows("pg_default", f"ecom_{a.stage}") + pg_rows("pg_tuned", f"ecom_{a.stage}_tuned")
-    mc = MongoClient("mongodb://localhost:27017", serverSelectionTimeoutMS=5000)
+    mc = MongoClient(base_mongo_uri(), serverSelectionTimeoutMS=5000)
     mg = (mongo_rows("mongo_base", mc[f"ecom_{a.stage}"]) +
           mongo_rows("mongo_opt", mc[f"ecom_{a.stage}_opt"]))
     write(out / f"pg_index_sizes_{a.stage}.csv", pg)

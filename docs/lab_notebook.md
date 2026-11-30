@@ -646,3 +646,17 @@ questions. Never delete entries; add corrections as new entries.
     ~1.9–2.5 GB in E3 even at 1 client (WiredTiger cache, warmed by earlier runs in the same
     container), so container memory is reported as observed, not as a per-query cost.
   - `run_all` re-run: all earlier committed outputs unchanged. Suite 152 passed, 1 skipped.
+- N08 / BR04 (30 Nov, at Che Hui's request): Shireen's `tech-base` merged into `tech-new`
+  (merge commit `d1d6be3`; no conflicts, her branch only adds files: BR04 `base/common/connect.py`,
+  her generators, baseline benchmark, `docs/data.md`, results). The harness now uses her module:
+  `runner.py` imports `pg_dsn` and `mongo_uri` from `base.common.connect` (re-exported, so
+  `pools.py`, `sizes.py`, `e8.py` follow), its own `pg_dsn` and `.env` loading removed;
+  `load.py`, `sizes.py`, `migrate_to_opt.py` and `compare_index_order.py` take the MongoDB address
+  from her `mongo_uri()` (`MONGO_URI` still overrides it, as E8 needs); E8 keeps its own URI helper
+  for the per-run test users. Her `mongo_uri()` ends in "/", so `load.py` trims it before adding
+  `?directConnection=true`. Strings are identical to before, so no earlier result is affected.
+  Tests: two harness tests scanned her `results/raw/baseline` files (own schema) and failed; her
+  folders are now exempt from the harness column/provenance rules but still checked for secrets
+  (none). Suite 152 passed, 1 skipped. Live check through her module (`results/raw/smoke_br04/`,
+  t0): PG-tuned and Mongo-optimised single-client rows 352 / 4 as in the equivalence checks; E4-style
+  run on `mongo-rs`, 0 failed, restore OK. (Docker Desktop had been closed; restarted.)

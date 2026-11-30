@@ -57,7 +57,8 @@ def run_read(config, h, spec):
 
 
 def mongo_uri(replset):
-    uri = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
+    from new.harness.runner import default_mongo_uri
+    uri = default_mongo_uri().rstrip("/")
     if replset:
         uri += ("&" if "?" in uri else "/?") + "directConnection=true"
     return uri

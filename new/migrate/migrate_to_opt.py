@@ -26,7 +26,6 @@ from pathlib import Path
 
 import psycopg
 import pymongo
-from dotenv import load_dotenv
 from psycopg.rows import dict_row
 from pymongo import MongoClient
 
@@ -245,11 +244,9 @@ def main():
     pg_db = a.pg_db or f"ecom_{a.stage}"
     mongo_db = a.mongo_db or f"ecom_{a.stage}_opt"
 
-    load_dotenv(REPO / "docker" / ".env")
-    dsn = (f"host={os.environ.get('PG_HOST', 'localhost')} "
-           f"port={os.environ.get('PG_PORT', '5432')} dbname={pg_db} "
-           f"user={os.environ['PG_USER']} password={os.environ['PG_PASSWORD']}")
-    client = MongoClient(os.environ.get("MONGO_URI", "mongodb://localhost:27017"),
+    from base.common.connect import mongo_uri, pg_dsn      # BR04
+    dsn = pg_dsn(pg_db)
+    client = MongoClient(os.environ.get("MONGO_URI") or mongo_uri(),
                          serverSelectionTimeoutMS=5000)
     client.drop_database(mongo_db)
     mdb = client[mongo_db]

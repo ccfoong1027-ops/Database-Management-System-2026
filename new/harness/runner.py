@@ -29,9 +29,10 @@ import psycopg.errors
 import pymongo.errors
 import psycopg
 import pymongo
-from dotenv import load_dotenv
 from pymongo import MongoClient
 
+from base.common.connect import mongo_uri as base_mongo_uri
+from base.common.connect import pg_dsn  # noqa: F401  (BR04; re-exported for the harness)
 from new.harness.queries import ARTICLE_NAMES, LITERALS, QUERIES, QUERY_IDS, VARIANTS
 
 REPO = Path(__file__).resolve().parents[2]
@@ -49,7 +50,6 @@ PG_SETTINGS = ["shared_buffers", "effective_cache_size", "work_mem", "maintenanc
                "random_page_cost", "effective_io_concurrency", "max_parallel_workers_per_gather",
                "jit", "track_io_timing", "synchronous_commit", "fsync"]
 
-load_dotenv(REPO / "docker" / ".env")
 
 
 def is_pg(config):
@@ -60,10 +60,9 @@ def db_name(config, stage):
     return f"ecom_{stage}{DB_SUFFIX[config]}"
 
 
-def pg_dsn(dbname):
-    return (f"host={os.environ.get('PG_HOST', 'localhost')} "
-            f"port={os.environ.get('PG_PORT', '5432')} dbname={dbname} "
-            f"user={os.environ['PG_USER']} password={os.environ['PG_PASSWORD']}")
+def default_mongo_uri():
+    """MONGO_URI if set (E8 passes a test user's URI), else Shireen's BR04 default."""
+    return os.environ.get("MONGO_URI") or base_mongo_uri()
 
 
 def connect(config, dbname, timeout_s=TIMEOUT_S):
@@ -75,7 +74,7 @@ def connect(config, dbname, timeout_s=TIMEOUT_S):
         conn = psycopg.connect(pg_dsn(dbname), autocommit=True, prepare_threshold=None)
         conn.execute(f"SET statement_timeout = {int(timeout_s * 1000)}")
         return conn
-    client = MongoClient(os.environ.get("MONGO_URI", "mongodb://localhost:27017"),
+    client = MongoClient(default_mongo_uri(),
                          serverSelectionTimeoutMS=3000, timeoutMS=int(timeout_s * 1000))
     return client[dbname]
 
