@@ -6,9 +6,9 @@ def test_all_figures_and_tables_build(tmp_path, monkeypatch):
     monkeypatch.setattr(figures, "OUT", tmp_path)
     figures.main()
     pngs = sorted(p.name for p in tmp_path.glob("*.png"))
-    assert len(pngs) == 7 and len(list(tmp_path.glob("*.svg"))) == 7
+    assert len(pngs) == 8 and len(list(tmp_path.glob("*.svg"))) == 8
     text = (tmp_path / "tables.md").read_text(encoding="utf-8")
-    assert "Table A" in text and "Table B" in text and "Table C" in text
+    assert all(f"Table {t}" in text for t in "ABCDE")
 
 
 def test_fixed_colour_and_marker_per_configuration():

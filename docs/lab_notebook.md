@@ -631,3 +631,18 @@ questions. Never delete entries; add corrections as new entries.
   - Reproducibility: `run_all` re-ran every analysis from `results/raw/`; all committed processed
     CSVs and PNGs came out byte-identical. SVGs differed only by their date and random ids; now
     fixed (`svg.hashsalt`, no date), identical across runs. Suite 152 passed, 1 skipped.
+- N14 E5 finished (30 Nov): the CPU/RAM data (sampled every second in E1, E3, E4) and the sizes
+  were collected earlier but never summarised. New `new/analysis/resources_summary.py`
+  (`resources_summary_e5.csv`, `storage_cost_e5.csv`, in `run_all`), figure 8
+  (`fig8_e3_cpu_memory`) and Tables D–E in `results/figures/tables.md`.
+  - Storage cost of the optimisations at s3: PG-tuned +109.6 MB over PG-default (14 indexes 82.0 MB;
+    stored total <= 22.5 MB, an upper bound: the one-off UPDATE left dead row versions);
+    Mongo-optimised +55.0 MB over Mongo-baseline (6 compound indexes 52.9 MB; document changes
+    only +2.7 MB, compressed). The optimisations cost mostly indexes in both systems.
+  - CPU: every configuration reaches the 4-CPU ceiling (~390–400 %) from 8 clients (E3, E4); at
+    1 client Mongo-optimised and PG-tuned use the least (64–88 % at s3), PG-default the most (172 %).
+    E4 Stage I with 30 % writes: PG-tuned 227 %, PG-default 322 % (waiting on commits/fsync).
+  - Memory stays below 2.6 GB of the 6 GB limit everywhere; Mongo-optimised's container holds
+    ~1.9–2.5 GB in E3 even at 1 client (WiredTiger cache, warmed by earlier runs in the same
+    container), so container memory is reported as observed, not as a per-query cost.
+  - `run_all` re-run: all earlier committed outputs unchanged. Suite 152 passed, 1 skipped.

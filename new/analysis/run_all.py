@@ -14,7 +14,7 @@ from new.analysis.stats import REPO
 STEPS = [
     ["summarise", "e1"], ["stats", "e1"], ["repeats"], ["scaling"],
     ["throughput", "e3"], ["throughput", "e4"],
-    ["resources", "e1"], ["resources", "e3"], ["resources", "e4"],
+    ["resources", "e1"], ["resources", "e3"], ["resources", "e4"], ["resources_summary"],
     ["write_latency"], ["stats", "e6"], ["auth_overhead"],
     ["figures"], ["hypotheses"],
 ]

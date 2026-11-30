@@ -337,6 +337,39 @@ def fig_ablation():
     return save(fig, "fig7_e6_ablation")
 
 
+# ----------------------------------------------------------------------------- F8 E3/E5
+def fig_e3_resources():
+    d = pd.read_csv(PROC / "resources_e3.csv")
+    g = d.groupby(["config", "stage", "clients"]).agg(cpu=("cpu_pct_mean", "median"),
+                                                      mem=("mem_mb_max", "max")).reset_index()
+    fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 4.4), sharex=True)
+    for j, st in enumerate(STAGES):
+        for c in CONFIGS:
+            h = g[(g.config == c) & (g.stage == st)].sort_values("clients")
+            kw = dict(color=COLOR[c], marker=MARKER[c], markeredgecolor="white",
+                      markeredgewidth=0.6, label=NAME[c])
+            axes[0, j].plot(h.clients, h.cpu, **kw)
+            axes[1, j].plot(h.clients, h.mem / 1024, **kw)
+        axes[0, j].axhline(400, color=INK2, lw=0.6, ls=":")
+        axes[0, j].text(1, 410, "4 CPUs", fontsize=6, color=INK2, va="bottom")
+        axes[0, j].set_ylim(0, 470)
+        axes[1, j].set_ylim(0, 6.2)
+        axes[1, j].axhline(6, color=INK2, lw=0.6, ls=":")
+        axes[1, j].text(1, 5.85, "6 GB limit", fontsize=6, color=INK2, va="top")
+        axes[0, j].set_title(STAGE_NAME[st], loc="left")
+        axes[1, j].set_xlabel("Concurrent clients")
+        for ax in axes[:, j]:
+            ax.set_xscale("log", base=2)
+            ax.set_xticks([1, 4, 8, 16, 32])
+            ax.set_xticklabels(["1", "4", "8", "16", "32"])
+            ax.minorticks_off()
+    axes[0, 0].set_ylabel("Container CPU (%, median)")
+    axes[1, 0].set_ylabel("Container memory (GB, max)")
+    fig.legend(handles=legend_handles(), loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.03))
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    return save(fig, "fig8_e3_cpu_memory")
+
+
 # ----------------------------------------------------------------------------- tables
 def tables():
     """E7 and E8 as report tables (markdown): outcomes are categories, so a table, not a chart."""
@@ -370,13 +403,37 @@ def tables():
             f"| on | {conn.median_on_ms:.1f} | {int(conn.n_on)} |", "",
             f"Ratio on/off {conn.ratio:.2f} (95% bootstrap CI {conn.ratio_lo:.2f}–{conn.ratio_hi:.2f}). "
             "Per query no systematic difference (`stats_e8.csv`)."]
+    from new.analysis.resources_summary import resources, storage_cost
+    sc = storage_cost()
+    out += ["", "## Table D. E5 storage cost of the optimisations (MB)", "",
+            "| System | What is added | Stage I | Stage II | Stage III |", "|---|---|---|---|---|"]
+    for (sysname, opt), g in sc.groupby(["system", "optimisation"], sort=False):
+        v = g.set_index("stage").mb
+        out.append(f"| {sysname} | {opt} | {v['s1']:.1f} | {v['s2']:.1f} | {v['s3']:.1f} |")
+    out += ["", "PG-tuned's stored-total figure is an upper bound: the one-off UPDATE that "
+            "filled the column left dead row versions that VACUUM does not return to the "
+            "operating system. MongoDB sizes are compressed (WiredTiger).",
+            "", "## Table E. E5 CPU and memory per configuration (Stage III)", "",
+            "| Workload | " + " | ".join(NAME[c] for c in CONFIGS) + " |",
+            "|---|" + "---|" * len(CONFIGS)]
+    r = resources()
+    r = r[r.stage == "s3"]
+    for exp, g in r.groupby("experiment", sort=False):
+        g = g.set_index("config")
+        out.append(f"| {exp} | " + " | ".join(
+            f"{g.loc[c, 'cpu_pct_median_of_means']:.0f}% / {g.loc[c, 'mem_mb_max'] / 1024:.1f} GB"
+            for c in CONFIGS) + " |")
+    out += ["", "CPU: median over sessions/repetitions of each run's mean container CPU (400% = "
+            "all 4 CPUs). Memory: largest container memory seen, which includes the database "
+            "cache and so depends on what ran before in the same container. All stages: "
+            "`resources_summary_e5.csv`."]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tables.md").write_text(chr(10).join(out) + chr(10), encoding="utf-8")
     return "tables"
 
 
 FIGURES = [fig_latency_vs_size, fig_h2_ratio, fig_e3_throughput, fig_e3_p95, fig_e4, fig_storage,
-           fig_ablation, tables]
+           fig_ablation, fig_e3_resources, tables]
 
 
 def main(names=None):
