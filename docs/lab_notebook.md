@@ -617,7 +617,7 @@ questions. Never delete entries; add corrections as new entries.
   values) and `new/analysis/run_all.py`. Verdicts:
   - **H1** supported for select_test4 at s2 and s3 (opt 0.47x / 0.49x of baseline, Holm p ~1e-30,
     also with m = 6); select_test5/6 at s2/s3 **not testable** (Mongo-baseline never finished
-    within 600 s, D3; Mongo-optimised medians 88–179 ms, i.e. at least 3,000x faster). Holm here
+    within 600 s, D3; Mongo-optimised medians 8.5–179 ms, i.e. at least 3,000x faster). Holm here
     runs over H1's own tests as prereg 3 says, not over all of family 1.
   - **H2** gap closed in 4 of 18 cells (select_test6 at s1–s3, select_test5 at s3); gap remains
     in 14, including select_test4 at every stage (expected closed). Two cells change with the E1
