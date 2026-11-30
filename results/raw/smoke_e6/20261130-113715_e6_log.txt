@@ -1,0 +1,7 @@
+2026-11-30T11:37:15Z E6 start: 10 cells, runs=3, warmup=1, exp=smoke_e6, keep-awake=True
+2026-11-30T11:37:21Z service pg-tuned healthy
+2026-11-30T11:37:21Z created ecom_t0_tuned_noidx from ecom_t0_tuned without 14 indexes (1 s)
+2026-11-30T11:37:22Z variant check pg-tuned t0: done
+2026-11-30T11:37:29Z service mongo healthy
+2026-11-30T11:37:30Z hid 6 indexes in ecom_t0_opt
+2026-11-30T11:37:30Z unhid 6 indexes in ecom_t0_opt

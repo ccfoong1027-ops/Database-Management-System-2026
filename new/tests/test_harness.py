@@ -11,7 +11,7 @@ import pandas as pd
 import pytest
 
 from new.analysis.summarise import pctl, session_medians, summarise
-from new.harness.queries import LITERALS, QUERIES, QUERY_IDS
+from new.harness.queries import LITERALS, QUERIES, QUERY_IDS, VARIANTS
 from new.harness.load import LOAD_COLS
 from new.harness.runner import COLS,CONTAINER, DB_SUFFIX, db_name
 
@@ -20,7 +20,7 @@ CONFIGS = ["pg_default", "pg_tuned", "mongo_base", "mongo_opt"]
 
 
 def test_every_configuration_has_all_six_queries():
-    assert sorted(QUERIES) == sorted(CONFIGS)
+    assert sorted(QUERIES) == sorted(CONFIGS + list(VARIANTS))
     for config in CONFIGS:
         assert sorted(QUERIES[config]) == QUERY_IDS, config
 
@@ -65,7 +65,7 @@ def test_database_and_container_names():
     assert db_name("pg_tuned", "s3") == "ecom_s3_tuned"
     assert db_name("mongo_base", "s3") == "ecom_s3"
     assert db_name("mongo_opt", "s3") == "ecom_s3_opt"
-    assert set(DB_SUFFIX) == set(CONTAINER) == set(CONFIGS)
+    assert set(DB_SUFFIX) == set(CONTAINER) == set(CONFIGS) | set(VARIANTS)
 
 
 def test_percentile_is_numpy_linear():
@@ -145,3 +145,17 @@ def test_timeout_is_600_s_and_recognised():
     assert is_timeout(psycopg.errors.QueryCanceled("canceling statement due to statement timeout"))
     assert is_timeout(pymongo.errors.ExecutionTimeout("operation exceeded time limit"))
     assert not is_timeout(ValueError("syntax error"))
+
+
+def test_e6_variants_change_only_their_queries():
+    for v, d in VARIANTS.items():
+        base = QUERIES[d["base"]]
+        assert sorted(QUERIES[v]) == QUERY_IDS and d["queries"]
+        changed = [q for q in QUERY_IDS if QUERIES[v][q] is not base[q]]
+        if v.endswith(("_noidx", "_noset")):
+            assert changed == [] and d["queries"] == QUERY_IDS, v    # same queries, other setup
+        else:
+            assert changed == d["queries"], v
+    assert db_name("pg_tuned_noidx", "s2") == "ecom_s2_tuned_noidx"
+    assert CONTAINER["pg_tuned_noset"] == "pg-default"
+    assert db_name("mongo_opt_nocover", "s1") == "ecom_s1_opt"

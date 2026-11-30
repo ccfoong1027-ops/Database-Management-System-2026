@@ -32,7 +32,7 @@ import pymongo
 from dotenv import load_dotenv
 from pymongo import MongoClient
 
-from new.harness.queries import ARTICLE_NAMES, LITERALS, QUERIES, QUERY_IDS
+from new.harness.queries import ARTICLE_NAMES, LITERALS, QUERIES, QUERY_IDS, VARIANTS
 
 REPO = Path(__file__).resolve().parents[2]
 SEED = 20261127
@@ -42,6 +42,9 @@ CONTAINER = {"pg_default": "pg-default", "pg_tuned": "pg-tuned",
              "mongo_base": "mongo", "mongo_opt": "mongo"}
 COLS = ["run_id", "exp", "config", "stage", "query", "phase", "iter", "session", "clients",
         "op_type", "start_ts", "latency_ms", "rows", "ok", "error"]
+CONFIGS = list(DB_SUFFIX)                       # the four configurations
+DB_SUFFIX.update({v: d["suffix"] for v, d in VARIANTS.items()})        # E6 variants
+CONTAINER.update({v: d["container"] for v, d in VARIANTS.items()})
 PG_SETTINGS = ["shared_buffers", "effective_cache_size", "work_mem", "maintenance_work_mem",
                "random_page_cost", "effective_io_concurrency", "max_parallel_workers_per_gather",
                "jit", "track_io_timing", "synchronous_commit", "fsync"]
@@ -201,7 +204,8 @@ def environment(config, h, args, container=None):
         meta["cmd_line"] = safe(lambda: admin.command("getCmdLineOpts")["argv"])
         meta["wiredtiger_cache_bytes"] = safe(lambda: admin.command("serverStatus")[
             "wiredTiger"]["cache"]["maximum bytes configured"])
-        meta["indexes"] = {c: [i["name"] for i in h[c].list_indexes()]
+        meta["indexes"] = {c: [i["name"] + (" (hidden)" if i.get("hidden") else "")
+                               for i in h[c].list_indexes()]
                            for c in sorted(h.list_collection_names())}
     return meta
 

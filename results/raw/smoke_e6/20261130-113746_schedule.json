@@ -1,0 +1,208 @@
+{
+ "seed": 20261127,
+ "rule": "per session: configs shuffled with Random(seed + session); each config runs the stages in order",
+ "runs": 3,
+ "warmup": 1,
+ "schedule": [
+  [
+   1,
+   "pg_tuned_noidx",
+   "t0"
+  ],
+  [
+   1,
+   "mongo_opt_nocomputed",
+   "t0"
+  ],
+  [
+   1,
+   "mongo_opt_nocover",
+   "t0"
+  ],
+  [
+   1,
+   "pg_tuned_nostored",
+   "t0"
+  ],
+  [
+   1,
+   "pg_tuned_noset",
+   "t0"
+  ],
+  [
+   1,
+   "mongo_opt_noidx",
+   "t0"
+  ],
+  [
+   1,
+   "pg_tuned",
+   "t0"
+  ],
+  [
+   1,
+   "mongo_opt_nosummary",
+   "t0"
+  ],
+  [
+   1,
+   "mongo_opt",
+   "t0"
+  ],
+  [
+   1,
+   "mongo_opt_noextref",
+   "t0"
+  ]
+ ],
+ "queries": {
+  "pg_tuned": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "mongo_opt": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "pg_tuned_noidx": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "pg_tuned_noset": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "pg_tuned_nostored": [
+   "q4"
+  ],
+  "mongo_opt_noidx": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "mongo_opt_nocomputed": [
+   "q4"
+  ],
+  "mongo_opt_noextref": [
+   "q6"
+  ],
+  "mongo_opt_nosummary": [
+   "q5"
+  ],
+  "mongo_opt_nocover": [
+   "q1",
+   "q2",
+   "q5"
+  ]
+ },
+ "variants": {
+  "pg_tuned_noidx": {
+   "base": "pg_tuned",
+   "container": "pg-tuned",
+   "suffix": "_tuned_noidx",
+   "queries": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6"
+   ],
+   "removes": "the indexes of pg_tuned.md section 2"
+  },
+  "pg_tuned_noset": {
+   "base": "pg_tuned",
+   "container": "pg-default",
+   "suffix": "_tuned",
+   "queries": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6"
+   ],
+   "removes": "the tuned settings (pg-default service)"
+  },
+  "pg_tuned_nostored": {
+   "base": "pg_tuned",
+   "container": "pg-tuned",
+   "suffix": "_tuned",
+   "queries": [
+    "q4"
+   ],
+   "removes": "the stored gross total"
+  },
+  "mongo_opt_noidx": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6"
+   ],
+   "removes": "the compound indexes (hidden)"
+  },
+  "mongo_opt_nocomputed": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q4"
+   ],
+   "removes": "the computed gross total"
+  },
+  "mongo_opt_noextref": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q6"
+   ],
+   "removes": "the extended reference"
+  },
+  "mongo_opt_nosummary": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q5"
+   ],
+   "removes": "the review summary"
+  },
+  "mongo_opt_nocover": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q1",
+    "q2",
+    "q5"
+   ],
+   "removes": "the covered projections"
+  }
+ }
+}

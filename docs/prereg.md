@@ -9,6 +9,9 @@ of a new version `prereg-v2`, with date and reason.
 are unchanged from `prereg-v1`; section 10 adds deviations D1–D3, approved by Che Hui. Che Hui
 froze it before Shireen's and Bryan's review of section 10, so that E1 can start; they review
 it afterwards, and any change goes into a new version `prereg-v3` with date and reason.
+**Version 3, frozen as Git tag `prereg-v3` on 30 Nov 2026, before any timed E6 run:** sections
+1–9 and D1–D3 are unchanged; section 10 adds D4 (E6 protocol), approved by Che Hui. Shireen and
+Bryan review D1–D4 afterwards.
 
 ## 1. Research question
 
@@ -206,8 +209,46 @@ steps (`new/harness/equivalence.py --two-step`: distinct product IDs of low-rate
 the products; PayPal orders joined in Python with the customers of the chosen country), as in
 Shireen's `query_check.py`. This checks the data, not the query's speed.
 
+### D4. E6 ablation protocol (30 Nov 2026; sections 3, 7 and 8)
+
+**What:** the prereg names E6 and its comparison family but not which queries each variant
+times. Fixed before any E6 timing:
+
+| Variant (removes one optimisation) | Queries timed | How it is made |
+|---|---|---|
+| PG-tuned − indexes | all six | copy `ecom_sN_tuned_noidx` of the PG-tuned database, the indexes of `pg_tuned_indexes.sql` dropped, `ANALYZE`; settings and stored total kept |
+| PG-tuned − settings | all six | the PG-tuned database served by the `pg-default` service (article settings, same data volume) |
+| PG-tuned − stored total | select_test4 | the article's select_test4 (GROUP BY over order items) on the PG-tuned database |
+| Mongo-optimised − compound indexes | all six | the six indexes of `mongo_opt_indexes.js` hidden (`hideIndex`) during the cell, unhidden after it; `_id` kept |
+| Mongo-optimised − computed total | select_test4 | total recomputed with `$unwind` + `$group` over the items |
+| Mongo-optimised − extended reference | select_test6 | home country reached with `$lookup` into customers (by customer ID) |
+| Mongo-optimised − review summary | select_test5 | low-rated reviews, `$lookup` into products, `$group` |
+| Mongo-optimised − covered projection | select_test1, 2, 5 | whole documents returned (no projection) |
+
+- A variant times only the queries its optimisation serves (the design tables in
+  `new/design/pg_tuned.md` 5 and `mongo_opt.md` 7); for an unaffected query it would run the
+  same query on the same indexes as the full configuration.
+- **The full PG-tuned and Mongo-optimised are timed again inside E6** (all six queries), and
+  each variant is compared with these, not with E1, so both sides share the same day and
+  machine state.
+- Stages s1–s3, the E1 protocol (section 7: restart, 1 cold, 5 warm-up, 30 measured runs,
+  3 sessions; the ten configurations shuffled per session with `Random(20261127 + session)`),
+  600 s limit (D3). Code: `new/experiments/e6.py`, `VARIANTS` in `new/harness/queries.py`.
+- Before timing, every variant's timed queries must return the same rows (count, key hash,
+  totals) as its full configuration at every stage.
+- **Statistics:** family (4) of section 8 is read as two families: (4a) each Mongo-optimised
+  variant vs full Mongo-optimised, (4b) each PG-tuned variant vs full PG-tuned; Holm within each,
+  over the (variant, query, stage) tests. Same tests as section 8 (Mann-Whitney U, Cliff's delta,
+  bootstrap CI of the ratio of medians). No hypothesis is attached to E6: it is reported as
+  "what each optimisation is worth", including optimisations whose removal changes nothing.
+
+**Why:** the prereg left the query set open; timing unaffected queries would only repeat the
+full configuration and add tests without information. The reference is re-timed because E1 ran
+on another day. Family (4) named only Mongo-optimised although `pg_tuned.md` 5 already listed
+PG-tuned variants.
+
 ### Open (not yet a deviation)
 
 - Stage III has 300,000 reviews (Table 2); the authors' code generates 200,000. This likely
   explains select_test5 at s3 (98,743 rows vs 70,070 in Table 4). To be agreed with Shireen;
-  recorded here as D4 if the data are changed.
+  recorded here as D5 if the data are changed.

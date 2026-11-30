@@ -1,0 +1,6 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error
+2a65fa7a1273,smoke_e6,mongo_opt_noextref,t0,q6,cold,0,1,1,read,2026-11-30T11:40:13.086137+00:00,23.9938,4,1,
+2a65fa7a1273,smoke_e6,mongo_opt_noextref,t0,q6,warmup,1,1,1,read,2026-11-30T11:40:13.111966+00:00,15.2257,4,1,
+2a65fa7a1273,smoke_e6,mongo_opt_noextref,t0,q6,measured,1,1,1,read,2026-11-30T11:40:13.127746+00:00,14.6836,4,1,
+2a65fa7a1273,smoke_e6,mongo_opt_noextref,t0,q6,measured,2,1,1,read,2026-11-30T11:40:13.141661+00:00,15.8664,4,1,
+2a65fa7a1273,smoke_e6,mongo_opt_noextref,t0,q6,measured,3,1,1,read,2026-11-30T11:40:13.157089+00:00,10.5906,4,1,

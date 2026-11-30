@@ -5,6 +5,7 @@
 | `e1.py` | E1 four-configuration comparison (N10), also the data for E2 scalability (N11) and E5 resources (N14); `--repeat-high-cv` repeats sessions with CV > 15% (prereg 7) | Run 29 Nov; repeats run 29 Nov |
 | `e3.py` | E3 concurrency (N12): 4 configurations × s1–s3 × 1/4/8/16/32 clients × 5 reps | Smoke-tested 29 Nov |
 | `e4.py` | E4 read/write mix (N13): 4 configurations × s1–s3 × 0/10/30% writes × 8 clients × 5 reps (MongoDB on `mongo-rs`) | Smoke-tested 30 Nov |
+| `e6.py` | E6 ablation (N15, prereg-v3 D4): PG-tuned, Mongo-optimised and 8 variants × s1–s3 × 3 sessions, E1 protocol, each variant only its affected queries | Smoke-tested 30 Nov |
 
 ## E1 (`e1.py`)
 
@@ -72,3 +73,23 @@ Smoke test 30 Nov (`results/raw/smoke_e4x/`, t0, 2 reps, 2 s + 5 s): all 12 leve
 restored after every repetition (up to 742 orders inserted and deleted per repetition), data
 check OK after every level; each repetition took about 7 s more than its ramp + window
 (start-up, restore, fingerprint). Fingerprint at s3: 0.1 s PostgreSQL, 0.9 s MongoDB.
+
+## E6 (`e6.py`)
+
+```powershell
+python -m new.experiments.e6 --dry-run      # 90 cells, 333 cell-queries, and which are done
+python -m new.experiments.e6                # the real E6
+```
+
+- Ten configurations: full PG-tuned and Mongo-optimised (all six queries, the reference) and
+  the eight variants of `VARIANTS` in `new/harness/queries.py`, each timed only on the queries
+  its removed optimisation serves (prereg-v3 D4). Shuffled per session with
+  `Random(20261127 + session)`; each runs s1, s2, s3; one `runner.py --cold --monitor` call per
+  cell, as E1.
+- Variant set-up leaves the E1 databases unchanged: `ecom_sN_tuned_noidx` is a copy (made once);
+  Mongo-optimised's indexes are hidden only during the `mongo_opt_noidx` cell and unhidden in a
+  `finally` and again whenever the driver switches to `mongo`; PG-tuned − settings uses the
+  `pg-default` service on the same volume.
+- Preflight also checks that every variant's timed queries return the same rows as the full
+  configuration at every stage (`results/processed/equivalence_e6.csv`).
+- Restartable like E1: complete cells skipped, interrupted ones kept as `.csv.incomplete`.

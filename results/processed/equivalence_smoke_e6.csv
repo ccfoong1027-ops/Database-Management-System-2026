@@ -1,0 +1,26 @@
+stage,variant,query,rows,key_hash,value_sum,same_as_full
+t0,pg_tuned_noidx,q1,7,cc4a0c0ad438e27e6ed24b43b70401a0edeeeb1415b1d1f3a49938066600fa7e,,True
+t0,pg_tuned_noidx,q2,10,8a6b21d3b072e4e9045a14c3c7ae5a7eacf0419cc534a6b42cd0d037fd8f6ba6,,True
+t0,pg_tuned_noidx,q3,4,9218a90a3844dc5521d577b0232b4070e38dd3a8119e2f9a29b1823e40c382aa,,True
+t0,pg_tuned_noidx,q4,298,a4cd700a4f585b4ee6ed0dc7591a0558eb6ba1c9b343f367f7313b56ba732590,2545276.42,True
+t0,pg_tuned_noidx,q5,352,a5eee1e8e46b2c3d6d171f1a343da67b8db568d54ec7619cdc3badfefce17544,,True
+t0,pg_tuned_noidx,q6,4,63e6c45a6b1c766574422d65c5c049622acc6c36f375bffa469db90c932d1551,51571.31,True
+t0,pg_tuned_nostored,q4,298,a4cd700a4f585b4ee6ed0dc7591a0558eb6ba1c9b343f367f7313b56ba732590,2545276.42,True
+t0,mongo_opt_noidx,q1,7,cc4a0c0ad438e27e6ed24b43b70401a0edeeeb1415b1d1f3a49938066600fa7e,,True
+t0,mongo_opt_noidx,q2,10,8a6b21d3b072e4e9045a14c3c7ae5a7eacf0419cc534a6b42cd0d037fd8f6ba6,,True
+t0,mongo_opt_noidx,q3,4,9218a90a3844dc5521d577b0232b4070e38dd3a8119e2f9a29b1823e40c382aa,,True
+t0,mongo_opt_noidx,q4,298,a4cd700a4f585b4ee6ed0dc7591a0558eb6ba1c9b343f367f7313b56ba732590,2545276.42,True
+t0,mongo_opt_noidx,q5,352,a5eee1e8e46b2c3d6d171f1a343da67b8db568d54ec7619cdc3badfefce17544,,True
+t0,mongo_opt_noidx,q6,4,63e6c45a6b1c766574422d65c5c049622acc6c36f375bffa469db90c932d1551,51571.31,True
+t0,mongo_opt_nocomputed,q4,298,a4cd700a4f585b4ee6ed0dc7591a0558eb6ba1c9b343f367f7313b56ba732590,2545276.42,True
+t0,mongo_opt_noextref,q6,4,63e6c45a6b1c766574422d65c5c049622acc6c36f375bffa469db90c932d1551,51571.31,True
+t0,mongo_opt_nosummary,q5,352,a5eee1e8e46b2c3d6d171f1a343da67b8db568d54ec7619cdc3badfefce17544,,True
+t0,mongo_opt_nocover,q1,7,cc4a0c0ad438e27e6ed24b43b70401a0edeeeb1415b1d1f3a49938066600fa7e,,True
+t0,mongo_opt_nocover,q2,10,8a6b21d3b072e4e9045a14c3c7ae5a7eacf0419cc534a6b42cd0d037fd8f6ba6,,True
+t0,mongo_opt_nocover,q5,352,a5eee1e8e46b2c3d6d171f1a343da67b8db568d54ec7619cdc3badfefce17544,,True
+t0,pg_tuned_noset,q1,7,cc4a0c0ad438e27e6ed24b43b70401a0edeeeb1415b1d1f3a49938066600fa7e,,"n/a (same SQL, same database)"
+t0,pg_tuned_noset,q2,10,8a6b21d3b072e4e9045a14c3c7ae5a7eacf0419cc534a6b42cd0d037fd8f6ba6,,"n/a (same SQL, same database)"
+t0,pg_tuned_noset,q3,4,9218a90a3844dc5521d577b0232b4070e38dd3a8119e2f9a29b1823e40c382aa,,"n/a (same SQL, same database)"
+t0,pg_tuned_noset,q4,298,a4cd700a4f585b4ee6ed0dc7591a0558eb6ba1c9b343f367f7313b56ba732590,2545276.42,"n/a (same SQL, same database)"
+t0,pg_tuned_noset,q5,352,a5eee1e8e46b2c3d6d171f1a343da67b8db568d54ec7619cdc3badfefce17544,,"n/a (same SQL, same database)"
+t0,pg_tuned_noset,q6,4,63e6c45a6b1c766574422d65c5c049622acc6c36f375bffa469db90c932d1551,51571.31,"n/a (same SQL, same database)"

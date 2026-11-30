@@ -457,3 +457,21 @@ questions. Never delete entries; add corrections as new entries.
   - Mongo-opt vs PG-tuned: they differ in every cell, but not in one direction: Mongo-opt is
     lower at s2 and s3 (0 of 5 reps higher, both write shares) and mixed at s1 (1/5 at 10%,
     4/5 at 30%).
+- N15 E6 decision (Che Hui, 30 Nov): each variant times only the queries its optimisation serves
+  (all six for the indexes and PG-tuned's settings); full PG-tuned and Mongo-optimised are
+  re-timed inside E6 as the reference. Written as prereg D4 (E6 protocol, families 4a/4b) and
+  frozen as tag `prereg-v3` before any E6 timing; the open reviews question is now "D5 if
+  changed".
+- E6 code: variants in `new/harness/queries.py` (`VARIANTS`, 8 variants; runner knows their
+  database and container), driver `new/experiments/e6.py` (90 cells = 10 configurations x
+  s1-s3 x 3 sessions, 333 cell-queries; E1 protocol). PG-tuned − indexes is a copy
+  `ecom_sN_tuned_noidx` (14 indexes dropped, ANALYZE); Mongo-optimised − indexes hides the
+  6 compound indexes only during its cell (`hideIndex`, unhidden in `finally` and on every
+  switch to `mongo`; the runner's meta now marks hidden indexes). Tests `test_e6.py` (3) and
+  one in `test_harness.py`; suite 139 passed, 1 skipped.
+- E6 smoke test (`results/raw/smoke_e6/`, t0, 1 session, 3 runs + 1 warm-up): first try
+  stopped in the variant check (a pymongo Database cannot be used as a truth value; fixed), second
+  try: all 25 variant-queries return the same rows, keys and totals as the full configuration
+  (`equivalence_smoke_e6.csv`), all 10 cells ran. Checked by hand: with the indexes hidden
+  MongoDB uses COLLSCAN, after unhiding the index again; PG-tuned − settings ran with
+  shared_buffers 128 MB and work_mem 4 MB; PG-tuned − indexes has 16 of PG-tuned's 30 indexes.
