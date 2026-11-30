@@ -694,3 +694,18 @@ questions. Never delete entries; add corrections as new entries.
   throw-away copies, verdicts and two figures), git-ignored demo output folders, index row in
   `results/README.md`. Steps 1–2 timed (2 s, 30 s); step 3 timing interrupted. No script or
   storyboard written yet. Resume after the lecturer answers.
+- N24 check (30 Nov), part 1 (scan; nothing changed):
+  - Secrets: the real PG and MongoDB admin passwords from `docker/.env` occur in none of the 78
+    commits on any branch (searched without printing them); `docker/.env` was never committed;
+    no token or key patterns (ghp_, AKIA, private keys) tracked.
+  - Private data: no local user name or Windows path in tracked files; none of the 795 raw
+    metadata files contains the computer name or Windows user; no personal e-mail addresses in
+    files (the generated customers' e-mails are Faker addresses on example domains). Commit
+    metadata does carry the team's personal Gmail addresses (normal on GitHub; public once the
+    repository is public).
+  - Third-party: the only third-party file tracked is the authors' `generate_data_v6.py` (CC BY
+    4.0), attributed with all seven changes in `NOTICE.md`; article and Zenodo cited in README and
+    NOTICE; no PDFs, Office files, dumps or archives tracked.
+  - Open: **no LICENSE file** (needs a group choice); the group Drive link in `docs/data.md`
+    (section 11) becomes public with the repository; `docs/data.md` still has two stale TODOs
+    (change 7 and the replacement values were approved on 29 Nov, prereg-v2 D1/D2).
