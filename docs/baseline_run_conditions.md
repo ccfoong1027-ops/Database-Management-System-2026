@@ -11,7 +11,7 @@ Prepared by Shireen. Drafted with an AI assistant (Claude); include in the group
 
 ## Machine and software
 
-- Windows laptop, WSL2 limited by `.wslconfig` to memory 14 GB, 16 processors, swap 4 GB. CPU model, storage and OS version: **CONFIRM** (see `docs/machine_and_config.md` if it exists).
+- Windows 11 Home laptop: Intel Core i5-12500H (12 cores, 16 threads), 23.7 GB RAM, WD NVMe SSD 477 GB; WSL2 limited by `.wslconfig` to memory 14 GB, 16 processors, swap 4 GB. Full details in `docs/machine_and_config.md`.
 - Docker 29.9.3, Python 3.12.10, Faker 40.63.0 (data generation only), images `postgres:17.5` and `mongo:7.0.14`.
 - Differences from the article's machine (Ryzen 5 2500U, 8 GB RAM, SATA SSD, native Windows 10): Linux containers in Docker on Windows, more RAM and threads, different CPU.
 
@@ -19,10 +19,10 @@ Prepared by Shireen. Drafted with an AI assistant (Claude); include in the group
 
 - Date: 29 November 2026, about 22:25 to 23:31.
 - Only one database container ran at a time, switched with `docker/switch.ps1` (pg-default, then mongo, and so on).
-- Order of the run sets (from the file time stamps): pg s1 (22:24), mongo s1 (22:34), pg s2 (22:43), pg s3 (22:44), mongo s2 (22:47), mongo s3 (23:09). Containers were switched between database runs; no restart between stages of the same database. **CONFIRM** whether `switch.ps1` restarted the container each time.
+- Order of the run sets (from the file time stamps): pg s1 (22:24), mongo s1 (22:34), pg s2 (22:43), pg s3 (22:44), mongo s2 (22:47), mongo s3 (23:09). `docker/switch.ps1` stops the other database containers and starts the target one, so each database container was freshly started at the beginning of its run set (pg s1, mongo s1, pg s2 and s3, mongo s2 and s3). Stages run back to back on the same container (pg s2 then s3; mongo s2 then s3) were not restarted in between.
 - Cache state: runs 1-2 of every query are excluded, so a warm cache is expected. The first run is visibly slower in the CSV files.
-- Laptop plugged in and awake: **CONFIRM**. Power mode: **CONFIRM**. Other programs closed: **CONFIRM** (list any exceptions).
-- Unusual events (updates, battery warnings, anything else): **CONFIRM** (write "none" if none).
+- Laptop plugged in and awake: <yes/no>. Power plan: Balanced (the plan active when this record was made; <not changed / changed to ...> before the runs). Other programs closed: <yes / no, list exceptions>.
+- Unusual events during the runs (updates, battery warnings, anything else): <none / describe>.
 
 ## Result files
 
