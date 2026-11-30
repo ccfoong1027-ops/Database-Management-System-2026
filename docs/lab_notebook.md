@@ -539,3 +539,32 @@ questions. Never delete entries; add corrections as new entries.
   - Checked afterwards: every accepted MongoDB write is stored and the rolled-back order is absent.
   - Limitation for the report: the validator exists only in the E7 copy; E1–E6 ran without it,
     so its write cost is not measured.
+- N17 E8 (access control, H5): protocol written as prereg D5 and tagged `prereg-v4`, with the
+  21-case access matrix and its predictions (`new/design/e8_cases.md`) and `new/experiments/e8.py`,
+  committed before any E8 run (`e4ea161`). The MongoDB admin user (from `docker/.env`, role root)
+  was created on the shared Mongo volume first (none existed); runner got `--container`.
+- E8 access run (13:00 UTC, on throw-away copies `e8_s1` of PG-tuned and `ecom_e8_s1_opt` of
+  Mongo-optimised; role passwords random per run, never stored). First try stopped in set-up
+  (`CREATE ROLE ... PASSWORD $1`: DDL takes no parameters; fixed with a quoted literal) before
+  any case ran. Second try: **42 of 42 outcomes as predicted** (`results/processed/access_e8.csv`):
+  - analyst: reads orders, products and customer names/cities (PG column grant; MongoDB view
+    `customers_public`); denied emails, insert, update, delete and create in both.
+  - customer_service (Cameroon, 544 of 5,000 customers; 1,005 of 9,000 orders): PG RLS returns
+    only Cameroon rows for the whole table (`filtered`), MongoDB denies the collection and gives
+    the same rows through views. **Differences:** changing the phone of a customer elsewhere is
+    filtered by PG RLS (0 rows) but allowed in MongoDB (update privilege covers the whole
+    collection); changing an order's total is denied by PG (UPDATE granted on statusid only) but
+    allowed in MongoDB (no field-level update rights).
+  - admin: delete and create allowed in both. No credentials / wrong password: denied in both
+    (PG "no password supplied" / "password authentication failed"; MongoDB codes 13 / 18).
+  - Checked by hand: the analyst's MongoDB `create` is refused by the command itself (code 13),
+    not only by pymongo's `listCollections` check.
+- E8 authentication overhead (13:01–13:09 UTC; smoke on t0 first, `smoke_e8_*`): 18 cells, no
+  failures (`results/raw/e8_noauth`, `e8_auth`; analysis `new/analysis/auth_overhead.py`,
+  `stats_e8.csv`, `connections_e8.csv`). Auth-on runs confirmed on `mongo-auth` with `--auth`.
+  - Queries: no systematic cost. 8 of 18 (stage, query) tests significant after Holm, in both
+    directions (5 faster, 3 slower with auth on; ratios 0.75–1.25); the rest n.s. Authentication
+    happens once per connection, and the harness keeps one connection per session.
+  - New connections (connect, authenticate, first query): median 46.3 ms on vs 37.7 ms off,
+    ratio 1.23 (CI 1.13–1.43), large delta: about 8.5 ms per new connection (SCRAM handshake).
+    Matters only for applications that open many short connections without a pool.

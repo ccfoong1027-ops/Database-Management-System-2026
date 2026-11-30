@@ -42,6 +42,7 @@ from urllib.parse import quote_plus
 
 import psutil
 import psycopg
+import psycopg.sql
 from pymongo import MongoClient
 from pymongo.errors import OperationFailure, PyMongoError
 
@@ -119,7 +120,8 @@ def pg_setup(pw, log):
             admin.execute(f"DROP ROLE IF EXISTS e8_{r}")
         admin.execute(f'CREATE DATABASE "{PG_DB}" TEMPLATE "{PG_SRC}"')
         for r in ROLES:
-            admin.execute(f"CREATE ROLE e8_{r} LOGIN PASSWORD %s", (pw[r],))
+            admin.execute(psycopg.sql.SQL("CREATE ROLE {} LOGIN PASSWORD {}").format(
+                psycopg.sql.Identifier(f"e8_{r}"), psycopg.sql.Literal(pw[r])))
     finally:
         close(admin)
     h = connect("pg_tuned", PG_DB)
