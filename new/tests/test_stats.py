@@ -240,3 +240,15 @@ def test_timed_out_cell_is_reported_not_tested():
     assert not out.loc["q6", "significant"]
     assert out.loc["q5", "note"] == "" and out.loc["q5", "p_holm"] == pytest.approx(
         out.loc["q5", "p"])                                 # Holm over 1 test only
+
+
+def test_pg_variants_form_family_5_and_only_their_timed_queries():
+    """prereg-v3 D4: PG-tuned variants vs PG-tuned; a variant only on the queries it timed."""
+    full = synthetic_runs({"pg_tuned": 10, "mongo_opt": 11}, queries=("q4", "q5"))
+    var = synthetic_runs({"pg_tuned_nostored": 40, "mongo_opt_nosummary": 30}, queries=("q4",))
+    var.loc[var["config"] == "mongo_opt_nosummary", "query"] = "q5"
+    out = st.compare(pd.concat([full, var], ignore_index=True), n_boot=500)
+    f5, f4 = out[out["family"] == 5], out[out["family"] == 4]
+    assert list(zip(f5["a"], f5["b"], f5["query"])) == [("pg_tuned_nostored", "pg_tuned", "q4")]
+    assert list(zip(f4["a"], f4["query"])) == [("mongo_opt_nosummary", "q5")]
+    assert f5["note"].eq("").all() and f4["note"].eq("").all()

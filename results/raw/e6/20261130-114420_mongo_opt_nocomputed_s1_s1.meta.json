@@ -1,0 +1,104 @@
+{
+  "git_commit": "c461598819416590c8eeb9b8ca4957944d3c40f6",
+  "git_dirty": true,
+  "args": {
+    "exp": "e6",
+    "config": "mongo_opt_nocomputed",
+    "stage": "s1",
+    "session": 1,
+    "runs": 30,
+    "warmup": 5,
+    "cold": true,
+    "drop_os_cache": false,
+    "article_method": false,
+    "queries": "q4",
+    "db": null,
+    "monitor": true
+  },
+  "seed": 20261127,
+  "literals": {
+    "city": "New Angel",
+    "brand_prefix": "A",
+    "price_min": 100,
+    "price_max": 300,
+    "brand_from": "E",
+    "brand_to": "M",
+    "categories": [
+      "Cultural",
+      "Population",
+      "Role"
+    ],
+    "stock_min": 10,
+    "date_from": "2024-01-01",
+    "date_to": "2024-12-31",
+    "total_min": 300,
+    "rating_below": 3,
+    "country": "Cameroon",
+    "payment": "PayPal"
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gb": 15.6,
+    "power_plugged": true
+  },
+  "python": "3.12.10",
+  "psycopg": "3.3.9",
+  "pymongo": "4.20.2",
+  "container": {
+    "name": "mongo",
+    "image": "mongo:7.0.14",
+    "image_digest": "sha256:0032d2ca20db5fa34926f196c8a43b74e34ed239a7f2453ff1505b6f12ba8ea6",
+    "nano_cpus": "4000000000",
+    "memory_bytes": "6442450944"
+  },
+  "server_version": "7.0.14",
+  "cmd_line": [
+    "mongod",
+    "--bind_ip_all"
+  ],
+  "wiredtiger_cache_bytes": 2684354560,
+  "indexes": {
+    "customers": [
+      "_id_",
+      "ix_q1_city_covered"
+    ],
+    "orders": [
+      "_id_",
+      "ix_q4_date_gross",
+      "ix_q6_pay_country_date"
+    ],
+    "products": [
+      "_id_",
+      "ix_q2_brand_price_covered",
+      "ix_q3_cat_brand_stock",
+      "ix_q5_minrating_covered"
+    ],
+    "reviews": [
+      "_id_"
+    ]
+  },
+  "run_id": "41be0b0a42a8",
+  "database": "ecom_s1_opt",
+  "started_utc": "2026-11-30T11:44:20+00:00",
+  "cold_runs": [
+    "q4"
+  ],
+  "os_cache_dropped": [
+    false
+  ],
+  "timeout_s": 600,
+  "skipped_after_timeout": [],
+  "resources": {
+    "cpu_pct_mean": 53.95,
+    "cpu_pct_max": 75.11,
+    "mem_mb_mean": 186.55,
+    "mem_mb_max": 188.58,
+    "samples": 4,
+    "monitor_error": null,
+    "gaps": 0,
+    "file": "20261130-114420_mongo_opt_nocomputed_s1_s1.resources.csv"
+  },
+  "finished_utc": "2026-11-30T11:44:26+00:00"
+}

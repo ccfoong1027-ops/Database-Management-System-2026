@@ -16,6 +16,9 @@ For each pair of configurations and each (stage, query), on measured, successful
     2. mongo_opt vs pg_tuned  (adds ``gap_closed`` for H2: ratio CI includes 1.0 or lies below it)
     3. pg_tuned vs pg_default
     4. each ablation variant (config named ``mongo_opt_<variant>``) vs mongo_opt
+    5. each PG-tuned variant (``pg_tuned_<variant>``) vs pg_tuned (prereg-v3 D4 splits family 4
+       into 4a = family 4 here and 4b = family 5 here)
+  An ablation variant is compared only on the (stage, query) cells it timed (D4).
 - Session-level medians are reported next to the run-level test (median of the session medians
   of each configuration, and their ratio), because consecutive runs are not fully independent.
 
@@ -45,7 +48,7 @@ FAMILIES = {                               # family number -> list of (a, b); ra
     # 4: filled from the data: every mongo_opt_<variant> vs mongo_opt
 }
 FAMILY_NAMES = {1: "opt_vs_baseline", 2: "opt_vs_pg_tuned", 3: "pg_tuned_vs_default",
-                4: "ablation_vs_opt"}
+                4: "ablation_vs_opt", 5: "ablation_vs_pg_tuned"}
 OUT_COLS = ["family", "family_name", "a", "b", "stage", "query", "n_a", "n_b",
             "median_a", "median_a_lo", "median_a_hi", "median_b", "median_b_lo", "median_b_hi",
             "ratio", "ratio_lo", "ratio_hi", "u", "p", "p_holm", "significant",
@@ -155,6 +158,8 @@ def pairs_for(df):
            if a in configs and b in configs]
     if "mongo_opt" in configs:
         out += [(4, c, "mongo_opt") for c in sorted(configs) if c.startswith("mongo_opt_")]
+    if "pg_tuned" in configs:
+        out += [(5, c, "pg_tuned") for c in sorted(configs) if c.startswith("pg_tuned_")]
     return out
 
 
@@ -190,7 +195,8 @@ def compare(df, n_boot=N_BOOT, seed=SEED, alpha=ALPHA):
         "TIMEOUT"), ["config", "stage", "query"]].drop_duplicates().to_numpy()))
     rows = []
     for fam, a, b in pairs_for(df):
-        for (stage, query), _ in df[df["config"].isin([a, b])].groupby(["stage", "query"]):
+        cells = df[df["config"] == a] if fam in (4, 5) else df[df["config"].isin([a, b])]
+        for (stage, query), _ in cells.groupby(["stage", "query"]):
             g = ok[(ok["stage"] == stage) & (ok["query"] == query)]
             xa = g.loc[g["config"] == a, "latency_ms"].to_numpy(float)
             xb = g.loc[g["config"] == b, "latency_ms"].to_numpy(float)

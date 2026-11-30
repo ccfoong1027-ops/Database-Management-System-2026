@@ -475,3 +475,35 @@ questions. Never delete entries; add corrections as new entries.
   (`equivalence_smoke_e6.csv`), all 10 cells ran. Checked by hand: with the indexes hidden
   MongoDB uses COLLSCAN, after unhiding the index again; PG-tuned − settings ran with
   shared_buffers 128 MB and work_mem 4 MB; PG-tuned − indexes has 16 of PG-tuned's 30 indexes.
+- E6 run (30 Nov 11:41–12:30 UTC, 19:41–20:30 Malaysia; log `results/raw/e6/20261130-114104_e6_log.txt`):
+  preflight passed (139 tests; equivalence s1–s3; mains power; 128 GB free); variant check: all
+  75 variant-queries (8 variants x their queries x s1–s3) return the same rows, keys and totals
+  as the full configuration (`results/processed/equivalence_e6.csv`). 90/90 cells, no timeout,
+  no failed run, no row-count warning. 47 min, far below the 2–3 h estimate: the `$lookup`
+  variants use the `_id` index (point lookups), unlike Mongo-baseline's `$lookup` on an
+  unindexed field, so none came near 600 s.
+- E6 statistics (`new/analysis/stats.py`: new family 5 = PG-tuned variants vs PG-tuned, D4's 4b;
+  a variant is compared only on the queries it timed; test added, 41 stats tests pass;
+  `results/processed/stats_e6.csv`). 75 tests, 61 significant after Holm. Ratio = median(variant)
+  / median(full), > 1 = the optimisation helps:
+  - Mongo − extended reference (q6): 11.7x / 161x / 395x at s1 / s2 / s3 (4–5 ms -> 1.8 s at s3).
+    The largest single effect.
+  - Mongo − review summary (q5): 29.7x / 14.3x / 19.0x.
+  - Mongo − computed total (q4): 2.4x / 1.8x / 1.9x. PG-tuned − stored total (q4): 1.6x / 2.1x /
+    2.1x. The stored total is worth about 2x in both systems.
+  - Mongo − covered projection: q5 5.3x / 5.0x / 6.6x (large); q1 2.1x / 1.9x / **0.63x** and q2
+    1.5x (n.s.) / 3.2x / 1.15x: covering helps q5 clearly, q1/q2 mixed (q1 at s3 faster with
+    whole documents).
+  - Mongo − compound indexes: q1–q3 and q6 2–22x slower (grows with stage); q5 1.3–1.5x; **q4
+    faster without its index** (0.85x at s2, 0.72x at s3; s1 n.s.): about half of all orders are
+    in 2024, so the date-range index costs more than a collection scan.
+  - PG-tuned − indexes: q1 1.2x / 4.5x / 11.3x, q2 2.4–5.2x, q3 1.3–2.8x, q6 1.3x (n.s.) / 1.6x /
+    2.6x; q5 no effect (n.s. at all stages); **q4 faster without indexes** (0.87x s2, 0.85x s3),
+    the same pattern as MongoDB.
+  - PG-tuned − settings: mixed. q2/q3 at s2 and q6 at s2/s3 slower (1.2–1.7x), but **q4 and q5 at
+    s3 faster with the article's settings** (0.79x, 0.62x). q5 matches the E1 diagnosis (the tuned
+    settings lost the parallel plan at s3). Several cells n.s.
+  - Note: Holm p for some medium/large deltas is high (e.g. covered q2 s1, delta 'negligible',
+    p 0.75); report CIs and deltas together.
+- Reference check: E6's full Mongo-opt and PG-tuned medians are the E6 day's; E1's numbers are
+  not used in these comparisons (D4).
