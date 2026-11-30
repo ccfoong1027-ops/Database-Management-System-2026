@@ -660,3 +660,22 @@ questions. Never delete entries; add corrections as new entries.
   (none). Suite 152 passed, 1 skipped. Live check through her module (`results/raw/smoke_br04/`,
   t0): PG-tuned and Mongo-optimised single-client rows 352 / 4 as in the equivalence checks; E4-style
   run on `mongo-rs`, 0 failed, restore OK. (Docker Desktop had been closed; restarted.)
+- N21 + N22 (30 Nov): layout and README.
+  - Top-level `README.md` rewritten: status, layout (incl. Shireen's four root helper scripts,
+    left in place: they are hers, moving them needs her OK), requirements, set-up, data (restore
+    our dumps or regenerate), building PG-tuned / Mongo-optimised / pools, equivalence and tests,
+    every experiment command with our run times, `run_all` and the expected outputs.
+  - `results/README.md`: index of all 28 `results/raw/` folders (real vs smoke, date, command);
+    raw folders not moved (the notebook and metadata refer to these paths). Empty root
+    `figures/` removed (figures live in `results/figures/`). `new/README.md` and
+    `new/experiments/README.md` brought up to date (E7, E8, statuses).
+  - `python -m new.experiments.e8 --create-admin` added (the MongoDB admin user E8 needs had been
+    created by hand); tried: idempotent.
+  - New `new/tests/test_layout.py` (4 tests): every raw folder indexed, every figure captioned, no
+    `.env` / dump / > 50 MB file tracked, every `python -m` command in the README points at an
+    existing module. Suite 156 passed, 1 skipped.
+  - README commands tried for real: PostgreSQL `pg_restore` and `mongorestore` of the Stage I dumps
+    into throw-away databases (9,000 orders each, then dropped; real data untouched); PG-tuned
+    build in PowerShell exactly as written into a throw-away database (14 indexes, dropped).
+    `pg_tuned_indexes.sql` is plain ASCII, so PowerShell 5.1 piping cannot alter it. Corrected a
+    first-draft claim: only E1, E3, E4 and E6 run the preflight tests (E8 `--overhead` checks power).

@@ -3,9 +3,11 @@
 | Script | Experiment | Status |
 |---|---|---|
 | `e1.py` | E1 four-configuration comparison (N10), also the data for E2 scalability (N11) and E5 resources (N14); `--repeat-high-cv` repeats sessions with CV > 15% (prereg 7) | Run 29 Nov; repeats run 29 Nov |
-| `e3.py` | E3 concurrency (N12): 4 configurations × s1–s3 × 1/4/8/16/32 clients × 5 reps | Smoke-tested 29 Nov |
-| `e4.py` | E4 read/write mix (N13): 4 configurations × s1–s3 × 0/10/30% writes × 8 clients × 5 reps (MongoDB on `mongo-rs`) | Smoke-tested 30 Nov |
-| `e6.py` | E6 ablation (N15, prereg-v3 D4): PG-tuned, Mongo-optimised and 8 variants × s1–s3 × 3 sessions, E1 protocol, each variant only its affected queries | Smoke-tested 30 Nov |
+| `e3.py` | E3 concurrency (N12): 4 configurations × s1–s3 × 1/4/8/16/32 clients × 5 reps | Run 29–30 Nov (6.4 h) |
+| `e4.py` | E4 read/write mix (N13): 4 configurations × s1–s3 × 0/10/30% writes × 8 clients × 5 reps (MongoDB on `mongo-rs`) | Run 30 Nov (3.7 h) |
+| `e6.py` | E6 ablation (N15, prereg-v3 D4): PG-tuned, Mongo-optimised and 8 variants × s1–s3 × 3 sessions, E1 protocol, each variant only its affected queries | Run 30 Nov (47 min) |
+| `e7.py` | E7 integrity (N16): 23 fixed cases × 4 configurations on throw-away Stage I copies; predictions in `new/design/e7_cases.md` | Run 30 Nov (92/92 as predicted) |
+| `e8.py` | E8 access control (N17, prereg-v4 D5): `--access` 21 cases × PostgreSQL/MongoDB (predictions `new/design/e8_cases.md`); `--overhead` Mongo-optimised with authentication off/on; `--create-admin` the MongoDB admin user | Run 30 Nov (42/42; overhead 9 min) |
 
 ## E1 (`e1.py`)
 

@@ -24,6 +24,7 @@ the E1 protocol at s1-s3, 3 sessions, authentication off (``mongo``) and on (``m
 read-only user), the order of the two shuffled per session with ``Random(20261127 + session)``;
 plus 30 new connections each way (connect, authenticate, first query).
 
+    python -m new.experiments.e8 --create-admin    # once, with mongo or mongo-rs running
     python -m new.experiments.e8 --write-cases
     python -m new.experiments.e8 --access
     python -m new.experiments.e8 --overhead
@@ -256,6 +257,19 @@ def mongo_uri(user=None, pw=None, source="admin"):
         return f"mongodb://{host}/?directConnection=true"
     return (f"mongodb://{quote_plus(user)}:{quote_plus(pw)}@{host}/?directConnection=true"
             f"&authSource={source}")
+
+
+def create_admin():
+    """The admin user mongo-auth needs; users stored without --auth take effect with it."""
+    c = MongoClient(mongo_uri(), serverSelectionTimeoutMS=5000)
+    try:
+        u = os.environ["MONGO_ADMIN_USER"]
+        if any(x["user"] == u for x in c.admin.command("usersInfo")["users"]):
+            return "MongoDB admin user already exists"
+        c.admin.command("createUser", u, pwd=os.environ["MONGO_ADMIN_PASSWORD"], roles=["root"])
+        return "MongoDB admin user created (role root)"
+    finally:
+        c.close()
 
 
 def mongo_admin():
@@ -506,6 +520,9 @@ def run_overhead(log, stages, sessions, runs, warmup, exp="e8"):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="E8: access control and authentication overhead")
     ap.add_argument("--write-cases", action="store_true")
+    ap.add_argument("--create-admin", action="store_true",
+                    help="create the MongoDB admin user from docker/.env (root role) if missing; "
+                         "run once with mongo or mongo-rs (no --auth) running")
     ap.add_argument("--access", action="store_true")
     ap.add_argument("--overhead", action="store_true")
     ap.add_argument("--stages", default="s1,s2,s3")
@@ -514,6 +531,9 @@ def main(argv=None):
     ap.add_argument("--warmup", type=int, default=5)
     ap.add_argument("--exp", default="e8")
     a = ap.parse_args(argv)
+    if a.create_admin:
+        print(create_admin())
+        return
     if a.write_cases:
         write_cases()
         print("wrote new/design/e8_cases.md")
