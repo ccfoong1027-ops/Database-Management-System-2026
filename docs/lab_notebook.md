@@ -584,3 +584,20 @@ questions. Never delete entries; add corrections as new entries.
     entirely below 1 = sublinear, entirely above 1 = superlinear, otherwise "about linear".
   - Cells with no successful run (Mongo-baseline q5/q6 at s2/s3, > 600 s, prereg-v2 D3):
     reported as "> 600 s", with k as a lower bound from 600 s.
+- E2 results (`new/analysis/scaling.py`, `results/processed/scaling_e2.csv`; tests
+  `test_scaling.py`). Data grow 33.1x from s1 to s3; exponent k = how latency grows relative
+  to that (1 = in step). Result sizes also grow (rows returned s1 -> s3: q1 8x, q2 56x, q3 5x,
+  q4 33x, q5 22x, q6 1.6x), which drives most of the q4/q5 growth.
+  - **q4 grows in step with the data in every configuration** (it returns about half of all 2024
+    orders): k = 0.97 PG-default, 0.93 PG-tuned, 1.03 Mongo-optimised (all about linear or just
+    below), 1.07 Mongo-baseline (superlinear, CI 1.04–1.11).
+  - **Indexed lookups barely grow:** Mongo-optimised q6 k = 0.04 (7.5 -> 8.5 ms) and q3 0.26;
+    PG-tuned q1 0.15 (1.5 -> 2.5 ms) and q6 0.26. Without the query-matched indexes the same
+    queries grow much more: PG-default q1 0.65, q6 0.71; Mongo-baseline q1–q3 0.80–0.91.
+  - Everything else is sublinear (k 0.37–0.81), i.e. grows slower than the data.
+  - **Mongo-baseline q5/q6:** median 15.3 s and 4.2 s at s1, > 600 s at s2/s3: k >= 1.05 and
+    >= 1.42 (lower bounds), i.e. at least in step with the data and for q6 clearly faster than it,
+    consistent with `$lookup` scanning a whole collection per document (prereg-v2 D3).
+  - Fixed on the way: `test_harness.test_runner_csv_schema` failed on E8's
+    `results/raw/e8_auth/connections.csv` (own schema, pushed in `f52228e` without running the full
+    suite); the test now skips that file like the other non-runner files. Suite 148 passed, 1 skipped.
