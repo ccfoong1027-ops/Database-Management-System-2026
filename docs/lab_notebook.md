@@ -610,3 +610,24 @@ questions. Never delete entries; add corrections as new entries.
   Each figure viewed and fixed: timeouts drawn as open markers at the 600 s limit, plain log
   tick labels, legends moved off the data, tilted bar labels, "no operation finished" markers
   placed below every real value. Tests `test_figures.py` (2); suite 150 passed, 1 skipped.
+- N19 statistics (30 Nov): all experiment statistics already existed (E1 families 1–3 + repeats
+  sensitivity, E2 scaling, E3/E4 mean and range as the prereg says (no test), E6, E8); added
+  `new/analysis/hypotheses.py`, which applies each prereg section-3 rule
+  (`results/processed/hypotheses.md` / `.csv`), `write_latency_e4_reps.csv` (per-repetition H3
+  values) and `new/analysis/run_all.py`. Verdicts:
+  - **H1** supported for select_test4 at s2 and s3 (opt 0.47x / 0.49x of baseline, Holm p ~1e-30,
+    also with m = 6); select_test5/6 at s2/s3 **not testable** (Mongo-baseline never finished
+    within 600 s, D3; Mongo-optimised medians 88–179 ms, i.e. at least 3,000x faster). Holm here
+    runs over H1's own tests as prereg 3 says, not over all of family 1.
+  - **H2** gap closed in 4 of 18 cells (select_test6 at s1–s3, select_test5 at s3); gap remains
+    in 14, including select_test4 at every stage (expected closed). Two cells change with the E1
+    repeats (select_test3 s3, select_test5 s2: remains -> closed): reported as not robust.
+  - **H3** (a) not supported (Mongo-optimised never above baseline; 2 cells not testable at s2);
+    (b) supported at s2 and s3 (Mongo-optimised write p95 always below PG-tuned, about 60 vs
+    110 ms), not at s1 (1/5 and 4/5 repetitions).
+  - **H4** supported at s1–s3 (baseline 8.5 / 87.5 / 260.5 < optimised 9.0 / 106.3 / 315.4 <
+    PG-tuned 16.0 / 163.5 / 488.1 MB).
+  - **H5** supported (E7 92/92, E8 42/42).
+  - Reproducibility: `run_all` re-ran every analysis from `results/raw/`; all committed processed
+    CSVs and PNGs came out byte-identical. SVGs differed only by their date and random ids; now
+    fixed (`svg.hashsalt`, no date), identical across runs. Suite 152 passed, 1 skipped.

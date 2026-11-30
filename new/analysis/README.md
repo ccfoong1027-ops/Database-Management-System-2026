@@ -4,6 +4,13 @@
 |---|---|
 | `summarise.py` | Per (config, stage, query): n, failed, mean, SD, min, p50/p95/p99, max, CV, row counts; plus session medians. `python -m new.analysis.summarise e1` |
 | `stats.py` | The statistics frozen in `docs/prereg.md` section 8. `python -m new.analysis.stats e1` -> `results/processed/stats_e1.csv` |
+| `repeats.py` | E1 high-CV repeats sensitivity -> `stats_e1_with_repeats.csv` |
+| `scaling.py` | E2 growth ratios and scaling exponents -> `scaling_e2.csv` |
+| `throughput.py`, `resources.py`, `write_latency.py` | E3/E4 throughput and latency, CPU/RAM, H3 write p95 (summary + per repetition) |
+| `auth_overhead.py` | E8 authentication on vs off -> `stats_e8.csv`, `connections_e8.csv` |
+| `figures.py` | N20 figures and tables -> `results/figures/` |
+| `hypotheses.py` | N19 verdict per hypothesis H1–H5 (prereg 3 rules) -> `hypotheses.csv`, `hypotheses.md` |
+| `run_all.py` | Regenerates all of the above from `results/raw/` (`python -m new.analysis.run_all`); reproduces the committed files byte for byte |
 
 ## `stats.py` in short
 

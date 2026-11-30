@@ -2,7 +2,8 @@
 
     python -m new.analysis.write_latency
 
-Writes results/processed/write_latency_e4.csv."""
+Writes results/processed/write_latency_e4.csv (summary) and write_latency_e4_reps.csv
+(one row per repetition, used for the H3 verdict in hypotheses.py)."""
 import glob
 import re
 
@@ -23,6 +24,8 @@ s = (r.groupby(["config", "stage", "write_pct"])
            p95_mean=("p95", "mean"), p95_min=("p95", "min"), p95_max=("p95", "max")).round(1))
 print(s.to_string())
 s.to_csv("results/processed/write_latency_e4.csv")
+(r.drop(columns="ops").sort_values(["config", "stage", "write_pct", "rep"])
+  .to_csv("results/processed/write_latency_e4_reps.csv", index=False, float_format="%.4f"))
 p = r.pivot_table(index=["stage", "write_pct", "rep"], columns="config", values="p95")
 for (st, wp), q in p.groupby(level=[0, 1]):
     base = q.get("mongo_base")

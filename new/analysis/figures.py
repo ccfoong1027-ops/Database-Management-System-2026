@@ -45,7 +45,7 @@ plt.rcParams.update({
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "axes.axisbelow": True,
     "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
     "lines.linewidth": 1.5, "lines.markersize": 5, "savefig.dpi": 300,
-    "svg.fonttype": "none",
+    "svg.fonttype": "none", "svg.hashsalt": "seg2102",   # reproducible SVG ids
 })
 
 
@@ -68,7 +68,8 @@ def legend_handles(configs=CONFIGS, bars=False):
 def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "svg"):
-        fig.savefig(OUT / f"{name}.{ext}", bbox_inches="tight", facecolor="white")
+        fig.savefig(OUT / f"{name}.{ext}", bbox_inches="tight", facecolor="white",
+                    metadata={"Date": None} if ext == "svg" else None)
     plt.close(fig)
     return name
 
