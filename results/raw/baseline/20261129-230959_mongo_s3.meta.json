@@ -1,0 +1,80 @@
+{
+  "timestamp": "20261129-230959",
+  "db": "mongo",
+  "stage": "s3",
+  "runs": 15,
+  "warmup_excluded": 2,
+  "timeout_s": 600,
+  "python": "3.12.10",
+  "t6_mode": "home",
+  "literals": {
+    "city": "New Angel",
+    "country": "Cameroon",
+    "payment": "PayPal",
+    "cats": [
+      "Cultural",
+      "Population",
+      "Role"
+    ]
+  },
+  "server": "MongoDB 7.0.14",
+  "pymongo": "4.20.2",
+  "indexes": {
+    "orders": [
+      "_id_"
+    ],
+    "review": [
+      "_id_"
+    ],
+    "customers": [
+      "_id_"
+    ],
+    "products": [
+      "_id_"
+    ]
+  },
+  "summary": [
+    {
+      "query": "select_test1",
+      "rows": 438,
+      "mean_ms": 169.3050846157488,
+      "sd_ms": 22.10714036138264,
+      "n_used": 13
+    },
+    {
+      "query": "select_test2",
+      "rows": 1729,
+      "mean_ms": 201.87973077162707,
+      "sd_ms": 23.682297204587652,
+      "n_used": 13
+    },
+    {
+      "query": "select_test3",
+      "rows": 1952,
+      "mean_ms": 323.3505153833763,
+      "sd_ms": 30.422583814129652,
+      "n_used": 13
+    },
+    {
+      "query": "select_test4",
+      "rows": 150559,
+      "mean_ms": 2743.7347538484923,
+      "sd_ms": 158.52670695930715,
+      "n_used": 13
+    },
+    {
+      "query": "select_test5",
+      "rows": null,
+      "mean_ms": null,
+      "sd_ms": null,
+      "n_used": 0
+    },
+    {
+      "query": "select_test6",
+      "rows": null,
+      "mean_ms": null,
+      "sd_ms": null,
+      "n_used": 0
+    }
+  ]
+}

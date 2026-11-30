@@ -1,0 +1,86 @@
+{
+  "timestamp": "20261129-224303",
+  "db": "pg",
+  "stage": "s2",
+  "runs": 15,
+  "warmup_excluded": 2,
+  "timeout_s": 600,
+  "python": "3.12.10",
+  "t6_mode": "home",
+  "literals": {
+    "city": "New Angel",
+    "country": "Cameroon",
+    "payment": "PayPal",
+    "cats": [
+      "Cultural",
+      "Population",
+      "Role"
+    ]
+  },
+  "server": "PostgreSQL 17.5 (Debian 17.5-1.pgdg130+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "shared_buffers": "128MB",
+  "effective_cache_size": "4GB",
+  "work_mem": "4MB",
+  "indexes": [
+    "address_pkey",
+    "brand_pkey",
+    "category_pkey",
+    "city_pkey",
+    "country_countryname_key",
+    "country_pkey",
+    "customer_email_key",
+    "customer_pkey",
+    "customerorder_pkey",
+    "orderitem_pkey",
+    "orderstatus_pkey",
+    "paymentmethod_pkey",
+    "product_pkey",
+    "productcategory_pkey",
+    "review_pkey",
+    "street_pkey"
+  ],
+  "summary": [
+    {
+      "query": "select_test1",
+      "rows": 411,
+      "mean_ms": 22.1571923074617,
+      "sd_ms": 1.5146137763712593,
+      "n_used": 13
+    },
+    {
+      "query": "select_test2",
+      "rows": 583,
+      "mean_ms": 24.719869228787363,
+      "sd_ms": 3.979055860629796,
+      "n_used": 13
+    },
+    {
+      "query": "select_test3",
+      "rows": 639,
+      "mean_ms": 25.968992306913535,
+      "sd_ms": 4.306505048713134,
+      "n_used": 13
+    },
+    {
+      "query": "select_test4",
+      "rows": 50002,
+      "mean_ms": 539.5434461534023,
+      "sd_ms": 23.378154994273963,
+      "n_used": 13
+    },
+    {
+      "query": "select_test5",
+      "rows": 32866,
+      "mean_ms": 80.09120769230111,
+      "sd_ms": 10.292291012731429,
+      "n_used": 13
+    },
+    {
+      "query": "select_test6",
+      "rows": 413,
+      "mean_ms": 123.40919230840743,
+      "sd_ms": 5.498120795036472,
+      "n_used": 13
+    }
+  ]
+}
