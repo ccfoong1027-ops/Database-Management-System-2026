@@ -601,3 +601,12 @@ questions. Never delete entries; add corrections as new entries.
   - Fixed on the way: `test_harness.test_runner_csv_schema` failed on E8's
     `results/raw/e8_auth/connections.csv` (own schema, pushed in `f52228e` without running the full
     suite); the test now skips that file like the other non-runner files. Suite 148 passed, 1 skipped.
+- N20 figures (`new/analysis/figures.py`, output `results/figures/`, captions in its README):
+  7 figures (PNG 300 dpi + SVG, 16 cm wide) and `tables.md` (E7, E8 access, E8 connection cost).
+  Planned figures 1 (E1 per stage) and 3 (E2 vs size) merged into one (same medians; tracker:
+  no redundant charts); E8 connection cost became Table C instead of a chart. Palette: categorical
+  slots 1–4 of the reference palette, validated (adjacent CVD ΔE 9.1, normal-vision 22.9; two
+  colours below 3:1 on white, so every series also has its own marker or hatch and a legend).
+  Each figure viewed and fixed: timeouts drawn as open markers at the 600 s limit, plain log
+  tick labels, legends moved off the data, tilted bar labels, "no operation finished" markers
+  placed below every real value. Tests `test_figures.py` (2); suite 150 passed, 1 skipped.
