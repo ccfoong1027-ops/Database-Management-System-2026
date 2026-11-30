@@ -36,7 +36,7 @@ original is kept unchanged. Changes:
 6. The MongoDB `review` collection is dropped before regeneration, like the other collections.
 7. Per-stage numbers of countries, cities, streets, brands and categories from Table 2 of the
    article (the original uses the Stage III numbers for every stage); Stage III is unchanged.
-   Confirmed by Che Hui on 29 Nov 2026 (`docs/prereg.md` section 10, D2).
+   Approved on 29 Nov 2026 (`docs/prereg.md` section 10, D2).
 
 Change 3 follows Table 2 also for Stage III reviews (300,000); the original code generates
 200,000 (see `docs/data.md`). No other changes were made.

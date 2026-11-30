@@ -1,4 +1,4 @@
-"""N21: the repository layout stays documented and free of secrets and dumps (no database)."""
+"""The repository layout stays documented and free of secrets and dumps (no database)."""
 import re
 import subprocess
 from pathlib import Path

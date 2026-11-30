@@ -1,4 +1,4 @@
-"""N19 hypothesis verdicts from the committed processed results (no database)."""
+"""Hypothesis verdicts from the committed processed results (no database)."""
 import pandas as pd
 
 from new.analysis import hypotheses as hy

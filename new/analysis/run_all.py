@@ -1,4 +1,4 @@
-"""Regenerate every processed result, figure and hypothesis verdict from results/raw/ (N19).
+"""Regenerate every processed result, figure and hypothesis verdict from results/raw/.
 
     python -m new.analysis.run_all
 

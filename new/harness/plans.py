@@ -1,4 +1,4 @@
-"""Save execution plans for the six queries (N08; used by N04, N05 and the results discussion).
+"""Save execution plans for the six queries (used by the designs and the results discussion).
 
 PostgreSQL: ``EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)``. MongoDB: ``explain("executionStats")``
 (for aggregations, the aggregate command with ``explain``). Plans are collected separately from

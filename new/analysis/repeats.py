@@ -1,5 +1,5 @@
 """E1 sensitivity analysis for the repeated sessions (prereg section 7; plan fixed in
-``docs/lab_notebook.md`` 29 Nov before the repeats were run).
+``docs/experiment_log.md``, written before the repeats were run).
 
 The primary analysis stays ``stats_e1.csv`` (three original sessions). Here each repeated
 (configuration, stage, session, query) from ``results/raw/e1_repeat/`` replaces its original

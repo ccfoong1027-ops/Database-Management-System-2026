@@ -1,4 +1,4 @@
-"""Compare the alternative Mongo-optimised index orders for select_test3 and select_test4 (N05,
+"""Compare the alternative Mongo-optimised index orders for select_test3 and select_test4 (
 ``mongo_opt.md`` section 9 step 4). Design tuning before E1, not an experiment.
 
 | Query | Current (design) | Alternative |

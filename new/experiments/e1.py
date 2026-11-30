@@ -1,4 +1,4 @@
-"""E1 (N10): four-configuration comparison, run end to end (``docs/prereg.md`` sections 5 W1,
+"""E1: four-configuration comparison, run end to end (``docs/prereg.md`` sections 5 W1,
 7 and 10).
 
 For each session (1–3) the order of the four configurations is shuffled with

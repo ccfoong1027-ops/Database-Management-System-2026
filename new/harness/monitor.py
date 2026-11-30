@@ -1,4 +1,4 @@
-"""Container resource monitor for E5 (N14; ``docs/prereg.md`` section 6: container CPU % and
+"""Container resource monitor for E5 (``docs/prereg.md`` section 6: container CPU % and
 memory, sampled every 1 s).
 
 A background thread reads the Docker stats stream of one container (one sample about every

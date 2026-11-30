@@ -1,4 +1,4 @@
-"""Record storage and index sizes per stage (N04/N05 step 5; input for H4 and E5).
+"""Record storage and index sizes per stage (input for H4 and E5).
 
 PostgreSQL (``ecom_<stage>`` = PG-default, ``ecom_<stage>_tuned`` = PG-tuned): per table
 ``pg_table_size`` (data incl. TOAST), ``pg_indexes_size``, ``pg_total_relation_size``, and per

@@ -1,4 +1,4 @@
-"""E5 resource summary (N14): container CPU % and memory per run, from the ``*.resources.csv``
+"""E5 resource summary: container CPU % and memory per run, from the ``*.resources.csv``
 files the monitor writes next to each timing file, plus the storage sizes from ``sizes.py``.
 
 For every run (timing CSV + ``.meta.json`` + ``.resources.csv``) in ``results/raw/<exp>/``:

@@ -2,7 +2,7 @@
 Ranks replacement values that exist in ALL three stages by how close their row counts are to the
 article's Table 4 (select_test1 city, select_test6 country, select_test3 categories).
 Run from the repo root (venv active):  python base/tools/find_values.py
-Suggestions only: Che Hui approves the final values (prereg-v2).
+Suggestions only; the values chosen are recorded in docs/prereg.md section 10, D1.
 """
 import os
 import psycopg2

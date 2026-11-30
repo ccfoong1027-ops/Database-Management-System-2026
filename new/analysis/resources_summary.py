@@ -1,4 +1,4 @@
-"""N14 (E5): resource use and the storage cost of the optimisations, summarised for the report.
+"""E5: resource use and the storage cost of the optimisations, summarised for the report.
 
 - ``resources_summary_e5.csv``: container CPU % (400 % = all 4 CPUs) and memory per configuration
   and stage, in E1 (single client, cold + warm runs), E3 (1, 8 and 32 clients, read-only) and E4

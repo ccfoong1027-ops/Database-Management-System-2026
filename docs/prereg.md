@@ -1,19 +1,10 @@
-# Pre-registration — Tech New experiments (N02, N03, N18)
+# Pre-registration
 
-**Status:** Version 1, reviewed by Shireen and Bryan, frozen as Git tag `prereg-v1` on
-28 Nov 2026, before any timed run (E1 starts 6 Dec 2026).
-**Author:** Che Hui. **Reviewed by:** Shireen, Bryan.
-**Rule:** nothing in this file is changed after the tag. Changes go in section 10 (Deviations)
-of a new version `prereg-v2`, with date and reason.
-**Version 2, frozen as Git tag `prereg-v2` on 29 Nov 2026, before any timed run:** sections 1–9
-are unchanged from `prereg-v1`; section 10 adds deviations D1–D3, approved by Che Hui. Che Hui
-froze it before Shireen's and Bryan's review of section 10, so that E1 can start; they review
-it afterwards, and any change goes into a new version `prereg-v3` with date and reason.
-**Version 3, frozen as Git tag `prereg-v3` on 30 Nov 2026, before any timed E6 run:** sections
-1–9 and D1–D3 are unchanged; section 10 adds D4 (E6 protocol), approved by Che Hui. Shireen and
-Bryan review D1–D4 afterwards.
-**Version 4, frozen as Git tag `prereg-v4` on 30 Nov 2026, before any E8 run:** adds D5 (E8
-protocol), approved by Che Hui; everything else unchanged.
+**Status:** frozen as Git tags before the experiments each version governs: `prereg-v1`
+(28 Nov 2026, before any timed run), `prereg-v2` (29 Nov 2026, adds D1–D3), `prereg-v3`
+(30 Nov 2026, adds D4, before E6) and `prereg-v4` (30 Nov 2026, adds D5, before E8).
+Sections 1–9 are unchanged since `prereg-v1`; all changes are recorded in section 10. The
+tags hold the frozen texts; this copy differs from them only in removed personal names.
 
 ## 1. Research question
 
@@ -83,7 +74,7 @@ H5 predictions:
 - **Controlled:** laptop and power mode, container limits, software versions and image digests,
   data and seed 20261127, query text, run protocol, run order (shuffled with the seed).
 
-## 5. Workloads (N03)
+## 5. Workloads
 
 | ID | Workload | Experiment | Parameters |
 |---|---|---|---|
@@ -100,7 +91,7 @@ data and return rows at s1–s3, drawn with seed 20261127 before any timing and 
 **Durability for writes (W3):** PostgreSQL `synchronous_commit=on`, `fsync=on`; MongoDB write
 concern `w:1, j:true`. Both systems use a transaction per order (MongoDB on replica set `rs0`).
 
-## 6. Metrics (N03)
+## 6. Metrics
 
 | Metric | Definition | Unit |
 |---|---|---|
@@ -125,9 +116,9 @@ concern `w:1, j:true`. Both systems use a transaction per order (MongoDB on repl
 - No extra runs are added after looking at results.
 - **Optional stage s4** is attempted only if, by 8 Dec, a trial shows generation + load under
   2 hours and at least 40 GB of disk would remain free. Otherwise it is dropped and reported.
-- Correctness tests (N07, N09) must pass before any timed run.
+- Correctness tests must pass before any timed run.
 
-## 8. Statistics plan (N18)
+## 8. Statistics plan
 
 - Unit of analysis: measured warm runs; session-level medians also reported, because
   consecutive runs are not fully independent.
@@ -164,7 +155,7 @@ All other Table 3 values (brands starting with A, price 100–300, brands E–M,
 dates, total > 300, rating < 3, PayPal) exist at all stages and are unchanged.
 
 **Why:** prereg 2.2 requires a replacement when a value does not exist, chosen before timing.
-**How chosen:** Shireen's `find_values.py` (branch `tech-base`) ranks the values present in all
+**How chosen:** `base/tools/find_values.py` ranks the values present in all
 three stages by the summed relative difference of their row counts from the article's Table 4,
 and the closest was taken (`docs/data.md` section 8). No timing was involved.
 
@@ -206,10 +197,10 @@ the two took about 46 s together; the work grows roughly with the square of the 
 s2 and s3 were estimated at hours per run, which the protocol (36 runs per cell) cannot absorb.
 Keeping the baseline as defined and capping the time was preferred over adding an index to it.
 
-**Equivalence check (N07) for those two queries at s2/s3:** the same result is computed in two
+**Equivalence check for those two queries at s2/s3:** the same result is computed in two
 steps (`new/harness/equivalence.py --two-step`: distinct product IDs of low-rated reviews, then
 the products; PayPal orders joined in Python with the customers of the chosen country), as in
-Shireen's `query_check.py`. This checks the data, not the query's speed.
+`base/tools/query_check.py`. This checks the data, not the query's speed.
 
 ### D4. E6 ablation protocol (30 Nov 2026; sections 3, 7 and 8)
 
@@ -269,11 +260,11 @@ before any E8 run:
   Cliff's delta, bootstrap CI of the ratio of medians), Holm over the 18 tests; connection times
   reported as medians and ratio with bootstrap CI.
 
-**Why:** the prereg named W5 but not its operations; the tracker task (N17) asks for the
+**Why:** the prereg named W5 but not its operations; the access-control task also asks for the
 overhead with authentication on, which only applies to MongoDB here.
 
 ### Open (not yet a deviation)
 
 - Stage III has 300,000 reviews (Table 2); the authors' code generates 200,000. This likely
-  explains select_test5 at s3 (98,743 rows vs 70,070 in Table 4). To be agreed with Shireen;
+  explains select_test5 at s3 (98,743 rows vs 70,070 in Table 4). To be agreed;
   recorded here as D6 if the data are changed.

@@ -1,4 +1,4 @@
-# analysis/ — summaries and statistics (N08, N18, N19)
+# analysis/ — summaries and statistics
 
 | File | What it does |
 |---|---|
@@ -8,9 +8,9 @@
 | `scaling.py` | E2 growth ratios and scaling exponents -> `scaling_e2.csv` |
 | `throughput.py`, `resources.py`, `write_latency.py` | E3/E4 throughput and latency, CPU/RAM, H3 write p95 (summary + per repetition) |
 | `auth_overhead.py` | E8 authentication on vs off -> `stats_e8.csv`, `connections_e8.csv` |
-| `resources_summary.py` | N14/E5 CPU and memory summary and storage cost per optimisation -> `resources_summary_e5.csv`, `storage_cost_e5.csv` |
-| `figures.py` | N20 figures and tables -> `results/figures/` |
-| `hypotheses.py` | N19 verdict per hypothesis H1–H5 (prereg 3 rules) -> `hypotheses.csv`, `hypotheses.md` |
+| `resources_summary.py` | E5 CPU and memory summary and storage cost per optimisation -> `resources_summary_e5.csv`, `storage_cost_e5.csv` |
+| `figures.py` | Figures and tables -> `results/figures/` |
+| `hypotheses.py` | Verdict per hypothesis H1–H5 (prereg 3 rules) -> `hypotheses.csv`, `hypotheses.md` |
 | `run_all.py` | Regenerates all of the above from `results/raw/` (`python -m new.analysis.run_all`); reproduces the committed files byte for byte |
 
 ## `stats.py` in short

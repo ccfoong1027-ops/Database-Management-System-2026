@@ -1,4 +1,4 @@
-// Mongo-optimised indexes (N05). Design and reasons: new/design/mongo_opt.md section 4.
+// Mongo-optimised indexes. Design and reasons: new/design/mongo_opt.md section 4.
 // Run on each optimised database, e.g.:
 //   Get-Content new/design/mongo_opt_indexes.js -Raw | docker exec -i mongo mongosh ecom_s3_opt --quiet
 // createIndex is idempotent: running it again with the same key and name does nothing.

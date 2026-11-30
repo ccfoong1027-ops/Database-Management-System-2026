@@ -1,5 +1,5 @@
 psycopg[binary]>=3.2,<3.4
-psycopg2-binary>=2.9    # only for the authors' generator (Shireen's data generation)
+psycopg2-binary>=2.9    # authors' generator and the base-reproduction scripts
 pymongo>=4.10,<5
 pandas>=2.2
 numpy>=2.0

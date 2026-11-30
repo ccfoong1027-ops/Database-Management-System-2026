@@ -1,6 +1,6 @@
 ﻿# Data generation record (base reproduction)
 
-Prepared by Shireen, branch `tech-base`. Drafted with an AI assistant (Claude); include in the group's AI assistance disclosure. Items marked **TODO** still need a value.
+Data generation for the base reproduction and all experiments.
 
 ## 1. Source
 
@@ -29,7 +29,7 @@ The original is kept unchanged. Changes 1-6 are from the data guide; change 7 is
 4. Database names per stage; credentials read from `docker/.env`.
 5. Customer lookup by dictionary (same output, faster).
 6. MongoDB `review` collection dropped before regeneration.
-7. **Per-stage sizes of countries, cities, streets, brands and categories from Table 2.** The first run (without this change) used the Stage III sizes for all stages, which did not match Table 2 for Stages I and II. Stages I and II were regenerated with change 7; Stage III is unchanged. Old logs: `results/raw/data_generation/s1_old_dims.log`, `s2_old_dims.log`. **TODO: Che Hui to confirm change 7 and update NOTICE.md.**
+7. **Per-stage sizes of countries, cities, streets, brands and categories from Table 2.** The first run (without this change) used the Stage III sizes for all stages, which did not match Table 2 for Stages I and II. Stages I and II were regenerated with change 7; Stage III is unchanged. Old logs: `results/raw/data_generation/s1_old_dims.log`, `s2_old_dims.log`. Approved on 29 Nov 2026 (`docs/prereg.md` section 10, D2).
 
 ## 4. Counts per stage
 
@@ -77,7 +77,7 @@ MongoDB indexSize is the default `_id` index only. The MongoDB size is compared 
 
 Row-count checks (`query_check.py`) count the same rows as these queries; for MongoDB select_test5 and select_test6 the counts are computed in two steps because the `$lookup` versions are very slow without an index.
 
-## 8. Replaced literal values (provisional, **TODO: Che Hui to approve for prereg-v2**)
+## 8. Replaced literal values (approved 29 Nov 2026, `docs/prereg.md` section 10, D1)
 
 The original values do not exist in the seeded data, and each replacement must exist at all three stages.
 

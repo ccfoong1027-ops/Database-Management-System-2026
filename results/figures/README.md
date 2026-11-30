@@ -1,4 +1,4 @@
-# Figures and tables for the report (N20)
+# Figures and tables for the report
 
 Made by `python -m new.analysis.figures` (from the repository root) from the processed results
 in `results/processed/`; nothing is measured here. Each figure is saved as PNG (300 dpi) and SVG,

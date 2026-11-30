@@ -106,7 +106,7 @@ def build(stages, seed=SEED, size=POOL_SIZE):
                     break
             reads[q], counts[q] = keep, len(cand[q])
         # Write pools are drawn per stage: customer and product IDs differ between stages
-        # (Shireen regenerated Stages I and II, so their serial IDs start at 5001 / 100001).
+        # (Stages I and II were regenerated, so their serial IDs start at 5001 / 100001).
         writes = {}
         for stage, c in zip(stages, curs):
             c.execute("SELECT customerid FROM customer ORDER BY 1")

@@ -1,4 +1,4 @@
-"""E3 (N12): concurrency, run end to end (``docs/prereg.md`` W2, sections 7 and 10).
+"""E3: concurrency, run end to end (``docs/prereg.md`` W2, sections 7 and 10).
 
 Every configuration × stage (s1, s2, s3) × client count (1, 4, 8, 16, 32) × 5 repetitions of
 10 s ramp-up + 60 s measured window (``new/harness/concurrent.py``, engine ``load.py``):

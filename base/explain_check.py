@@ -1,5 +1,5 @@
 """
-base/explain_check.py - was the index really used? (tracker B23, article Section 6.5)
+base/explain_check.py - was the index really used? (article Section 6.5)
 Run from the repo root, venv active, with the database container running and the indexes created:
   python base\\explain_check.py --db pg      (Stage III, select_test2 and select_test4 SQL)
   python base\\explain_check.py --db mongo   (select_test2 find, and the $match of select_test4)

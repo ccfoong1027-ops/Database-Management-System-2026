@@ -1,5 +1,5 @@
 """
-base/common/connect.py - shared connection helpers (tracker BR04). Che Hui's harness imports this.
+base/common/connect.py - shared connection helpers, used by base/ and new/.
 Reads docker/.env (PG_USER, PG_PASSWORD, MONGO_ADMIN_USER, MONGO_ADMIN_PASSWORD). Never prints passwords.
 
     from base.common.connect import pg_dsn, mongo_uri

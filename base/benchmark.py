@@ -1,5 +1,5 @@
 """
-base/benchmark.py - baseline runner, article method (tracker B15-B21).
+base/benchmark.py - baseline runner, article method.
   15 runs per query, first 2 excluded, mean + sample standard deviation, rows returned.
   Result sets are read fully (Mongo cursors are lazy). No indexes, default configuration.
 

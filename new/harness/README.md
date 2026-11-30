@@ -1,4 +1,4 @@
-# Benchmark harness (N08)
+# Benchmark harness
 
 | File | Purpose |
 |---|---|
@@ -55,7 +55,7 @@ all four configurations; results in `results/raw/smoke/` and
   q5 = 352; q1, q3 and q6 return 0 because Port John, the five categories and Estonia do not
   exist in the small test data).
 - `--drop-os-cache` works on this Docker Desktop (WSL2): all six drops reported success.
-- Plans: PG-tuned uses the N04 indexes (e.g. select_test2 `Index Scan using
+- Plans: PG-tuned uses its query indexes (e.g. select_test2 `Index Scan using
   ix_product_brand_price`, select_test5 `Index Only Scan using ix_review_lowrating_product`);
   Mongo-optimised select_test1, 2, 3, 5 and 6 examine 0 documents; Mongo-baseline scans every
   collection.

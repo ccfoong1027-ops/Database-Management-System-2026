@@ -1,4 +1,4 @@
-"""Result equivalence fingerprints (N07, N09).
+"""Result equivalence fingerprints.
 
 For one configuration and stage, runs each query once and records a fingerprint of its result:
 

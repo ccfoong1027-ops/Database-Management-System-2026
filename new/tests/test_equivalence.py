@@ -1,4 +1,4 @@
-"""Result equivalence between configurations (N07, N09).
+"""Result equivalence between configurations.
 
 Reads ``results/processed/equivalence_<stage>.csv`` (written by ``new.harness.equivalence``,
 once per configuration) and compares every configuration with PG-default, the reference.

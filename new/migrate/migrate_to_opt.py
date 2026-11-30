@@ -1,4 +1,4 @@
-"""Build the Mongo-optimised database from PostgreSQL (N06).
+"""Build the Mongo-optimised database from PostgreSQL.
 
 Reads the normalised PostgreSQL database of one stage (default ``ecom_<stage>``) and writes the
 documents described in ``new/design/mongo_opt.md`` section 3 into ``ecom_<stage>_opt``:
@@ -244,7 +244,7 @@ def main():
     pg_db = a.pg_db or f"ecom_{a.stage}"
     mongo_db = a.mongo_db or f"ecom_{a.stage}_opt"
 
-    from base.common.connect import mongo_uri, pg_dsn      # BR04
+    from base.common.connect import mongo_uri, pg_dsn
     dsn = pg_dsn(pg_db)
     client = MongoClient(os.environ.get("MONGO_URI") or mongo_uri(),
                          serverSelectionTimeoutMS=5000)
@@ -271,7 +271,7 @@ def main():
     all_ok = all(ok for *_, ok in checks)
 
     log = {
-        "task": "N06 migration PostgreSQL -> Mongo-optimised",
+        "task": "migration PostgreSQL -> Mongo-optimised",
         "stage": a.stage, "source": f"postgresql/{pg_db}", "target": f"mongodb/{mongo_db}",
         "started_utc": started.isoformat(timespec="seconds"),
         "total_seconds": round(sum(s["seconds"] for s in steps.values()), 2),

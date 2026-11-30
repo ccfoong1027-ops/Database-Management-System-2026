@@ -1,4 +1,4 @@
-"""E4 (N13): read/write mix, run end to end (``docs/prereg.md`` W3, H3, sections 7 and 10).
+"""E4: read/write mix, run end to end (``docs/prereg.md`` W3, H3, sections 7 and 10).
 
 Every configuration × stage (s1, s2, s3) × write share (0, 10, 30%) × 5 repetitions of 10 s
 ramp-up + 60 s measured window with 8 closed-loop clients (``new/harness/mixed.py``): writes are

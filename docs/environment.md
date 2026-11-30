@@ -1,4 +1,4 @@
-# Experiment environment (Che Hui's laptop)
+# Experiment environment (enhancement experiments)
 
 Recorded 27–28 Nov 2026. Update whenever anything changes, with the date.
 

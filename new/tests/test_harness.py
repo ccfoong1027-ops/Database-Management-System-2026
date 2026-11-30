@@ -1,4 +1,4 @@
-"""Tests of the harness itself (N09). No database needed.
+"""Tests of the harness itself. No database needed.
 
     python -m pytest new/tests -q
 """
@@ -107,7 +107,7 @@ def _latest(pattern):
     return files
 
 
-# Raw folders written by Shireen's base-reproduction benchmark (base/benchmark.py, tech-base),
+# Raw folders written by the base-reproduction benchmark (base/benchmark.py),
 # merged 30 Nov: their own CSV and metadata schema.
 OTHER_HARNESS = ("baseline", "data_generation")
 
@@ -115,7 +115,7 @@ OTHER_HARNESS = ("baseline", "data_generation")
 def test_runner_csv_schema():
     for path in _latest("*/*.csv"):
         if path.name.endswith(".resources.csv") or path.parent.name in ("index_order", "pg_diag")                 or path.name == "connections.csv" or path.parent.name in OTHER_HARNESS:
-            continue          # monitor output / N05 design tuning / E8 connection times: own schemas
+            continue          # monitor output / design tuning / E8 connection times: own schemas
         with open(path, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             if reader.fieldnames == LOAD_COLS:      # written by load.py (E3/E4)

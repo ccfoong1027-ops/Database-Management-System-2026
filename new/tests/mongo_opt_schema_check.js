@@ -1,4 +1,4 @@
-// Schema check for Mongo-optimised (N05): builds a throwaway database from hand-written
+// Schema check for Mongo-optimised: builds a throwaway database from hand-written
 // documents in the shape of new/design/mongo_opt.md section 3, creates the indexes, runs the six
 // queries, checks the row counts and the plans, then drops the database.
 //

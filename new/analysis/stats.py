@@ -1,4 +1,4 @@
-"""Statistical comparisons of configurations (N18, N19), as frozen in ``docs/prereg.md`` section 8.
+"""Statistical comparisons of configurations, as frozen in ``docs/prereg.md`` section 8.
 
 For each pair of configurations and each (stage, query), on measured, successful warm runs:
 

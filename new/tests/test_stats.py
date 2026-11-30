@@ -1,4 +1,4 @@
-"""Tests of the statistics module (N18/N19) on synthetic data. No database needed.
+"""Tests of the statistics module on synthetic data. No database needed.
 
     python -m pytest new/tests/test_stats.py -q
 """

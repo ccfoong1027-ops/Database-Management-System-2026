@@ -1,4 +1,4 @@
-"""N20: every figure and the tables build from the committed processed results."""
+"""every figure and the tables build from the committed processed results."""
 from new.analysis import figures
 
 

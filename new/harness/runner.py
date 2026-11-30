@@ -1,4 +1,4 @@
-"""Single-client latency runner (N08), used by E1, E2 and E6.
+"""Single-client latency runner, used by E1, E2 and E6.
 
 For one configuration and one stage it runs each query: optionally a cold run (container
 restarted, optional OS page-cache drop), then warm-up runs, then measured runs. Latency is
@@ -32,7 +32,7 @@ import pymongo
 from pymongo import MongoClient
 
 from base.common.connect import mongo_uri as base_mongo_uri
-from base.common.connect import pg_dsn  # noqa: F401  (BR04; re-exported for the harness)
+from base.common.connect import pg_dsn  # noqa: F401  (re-exported for the harness)
 from new.harness.queries import ARTICLE_NAMES, LITERALS, QUERIES, QUERY_IDS, VARIANTS
 
 REPO = Path(__file__).resolve().parents[2]
@@ -61,7 +61,7 @@ def db_name(config, stage):
 
 
 def default_mongo_uri():
-    """MONGO_URI if set (E8 passes a test user's URI), else Shireen's BR04 default."""
+    """MONGO_URI if set (E8 passes a test user's URI), else the shared default (base/common/connect.py)."""
     return os.environ.get("MONGO_URI") or base_mongo_uri()
 
 
@@ -210,7 +210,7 @@ def environment(config, h, args, container=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Single-client latency runner (N08)")
+    ap = argparse.ArgumentParser(description="Single-client latency runner")
     ap.add_argument("--exp", required=True, help="experiment id, e.g. e1, e2, e6, smoke")
     ap.add_argument("--config", required=True, choices=list(DB_SUFFIX))
     ap.add_argument("--stage", required=True, help="s1, s2, s3, s4 or a test stage such as t0")

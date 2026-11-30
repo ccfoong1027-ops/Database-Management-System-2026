@@ -1,4 +1,4 @@
-"""Check restored Stage I–III databases against the counts in docs/data.md section 4 (Shireen).
+"""Check restored Stage I–III databases against the counts in docs/data.md section 4.
 
 Needs pg-default and mongo running together. Read-only.
 
@@ -14,7 +14,7 @@ from pymongo import MongoClient
 REPO = Path(__file__).resolve().parents[1]
 load_dotenv(REPO / "docker" / ".env")
 
-# docs/data.md section 4 (branch tech-base, 29 Nov 2026)
+# docs/data.md section 4
 EXPECTED = {
     "s1": dict(product=5_000, customer=5_000, customerorder=9_000, review=30_000,
                orderitem=48_963, country=10, city=100, street=250, brand=130, category=25),

@@ -1,4 +1,4 @@
-"""E2 (N11): how latency grows with data size, from the E1 runs (method: lab notebook 30 Nov).
+"""E2: how latency grows with data size, from the E1 runs (method fixed before computing).
 
 Per (configuration, query): median warm latency per stage (bootstrap 95% CI), growth ratios
 s2/s1 and s3/s1 (bootstrap CI of the ratio of medians) and the scaling exponent

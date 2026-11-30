@@ -1,4 +1,4 @@
-"""E6 (N15): ablation, run end to end (``docs/prereg.md`` section 7 and section 10, D4).
+"""E6: ablation, run end to end (``docs/prereg.md`` section 7 and section 10, D4).
 
 Each variant removes one optimisation from PG-tuned or Mongo-optimised
 (``new/design/pg_tuned.md`` 5, ``new/design/mongo_opt.md`` 7; list in

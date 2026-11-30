@@ -1,14 +1,31 @@
-# base/ — reproduction of the base article (Shireen)
+# base/ — reproduction of the base article
 
-Planned contents (see `Shireen_Data_Generation_Guide.pdf` and tracker Tech Base, BR01–BR11):
+Reproduces the article's read benchmark on PG-default and Mongo-baseline with the article's
+method (15 runs per query, runs 1–2 excluded).
 
-- `data/zenodo_latest/` — unchanged files from the **latest** Zenodo version (record 18450184):
-  `generate_data_v6.py`, `ecommerceDB_postgre.sql`, `Readme.md`, `indexed_validation_section_6_5.zip`
-- `data/generate_data_v6_seeded.py` — the seeded copy with six fixes (listed in `NOTICE.md`)
-- `common/connect.py` — shared connection module (`pg_dsn(dbname)`, `mongo_uri()`), reading `docker/.env`
-- the reproduction benchmark runner (article method: 15 runs, first 2 excluded) and its analysis
-- `tools/` — helper scripts used for `docs/data.md`, run from the repo root (e.g. `python base/tools/query_check.py`): `add_dims.py` (generator change 7), `category_mismatch.py` (BR11), `find_values.py` (replacement literals, prereg D1), `query_check.py` (row counts, BR08). Moved here from the repository root on 30 Nov 2026 (only their run instructions changed).
+| Path | Content |
+|---|---|
+| `data/zenodo_latest/generate_data_v6.py` | The authors' data generator, unchanged (CC BY 4.0) |
+| `data/generate_data_v6_seeded.py` | Seeded copy with the seven changes listed in `NOTICE.md` |
+| `common/connect.py` | Connection helpers (`pg_dsn`, `mongo_uri`), shared with `new/` |
+| `queries.py` | The six article queries with the adaptations in `docs/data.md` section 7 |
+| `benchmark.py` | Benchmark runner |
+| `analyze_baseline.py` | Statistics and the published-vs-reproduced comparison |
+| `explain_check.py` | Index-use check for the article's Section 6.5 |
+| `tools/` | Data checks used for `docs/data.md` (row counts, category mismatch, replacement values, generator change 7) |
 
-The six queries are **not** kept here: both parts use the single shared file
-`new/harness/queries.py` (all four configurations), so the query text cannot drift apart.
-Data generation notes and every query adaptation go in `docs/data.md`.
+## Run
+
+From the repository root with the virtual environment active and the data restored (top-level
+README, section 3):
+
+```powershell
+.\docker\switch.ps1 pg-default
+python base/benchmark.py --db pg --stage s1
+.\docker\switch.ps1 mongo
+python base/benchmark.py --db mongo --stage s1
+python base/analyze_baseline.py
+```
+
+Repeat the benchmark for `s2` and `s3`. Output: `results/raw/baseline/` and
+`results/processed/baseline_*.csv`; run conditions in `docs/baseline_run_conditions.md`.

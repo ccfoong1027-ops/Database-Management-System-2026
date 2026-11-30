@@ -1,4 +1,4 @@
-// The six queries for Mongo-optimised (N05), as mongosh code, for manual use and for
+// The six queries for Mongo-optimised, as mongosh code, for manual use and for
 // new/tests/mongo_opt_schema_check.js. The harness uses new/harness/queries.py, which is the
 // single source of truth: if a query changes there, change it here too.
 // Literal values here follow Table 3 (the schema check uses them). Experiments use the

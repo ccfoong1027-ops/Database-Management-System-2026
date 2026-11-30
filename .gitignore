@@ -21,7 +21,7 @@ Thumbs.db
 desktop.ini
 ~$*
 
-# N23 video demo output (scripts/video_demo.ps1), never analysed
+# video demo output (scripts/video_demo.ps1), never analysed
 results/raw/demo_video/
 results/raw/demo_e7/
 results/processed/integrity_demo_e7.csv

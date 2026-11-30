@@ -1,4 +1,4 @@
-"""Summarise raw timing CSVs (N08).
+"""Summarise raw timing CSVs.
 
 Reads every CSV in ``results/raw/<exp>/`` and writes two tables:
 - ``results/processed/summary_<exp>.csv``: per (config, stage, query) over all measured, ok

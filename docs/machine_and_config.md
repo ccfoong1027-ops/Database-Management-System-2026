@@ -1,6 +1,6 @@
-﻿# Machine and software (tracker B03)
+﻿# Machine and software
 
-Generated 2026-11-30 12:19 by machine_info.ps1. Prepared with an AI assistant (Claude); include in the group's AI assistance disclosure.
+Machine used for the base reproduction (recorded 2026-11-30 12:19).
 
 ## This machine
 

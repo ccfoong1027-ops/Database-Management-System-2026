@@ -1,7 +1,7 @@
 ﻿"""
-Row-count check for guide step 8 / tracker BR08. Run from the repo root (venv active):
+Row-count check for the six queries. Run from the repo root (venv active):
     python base/tools/query_check.py      (from the repo root)
-Edit the three values below ONLY after Che Hui agrees a replacement (record it in docs/data.md).
+The literal values below are those of docs/prereg.md section 10, D1.
 
 NOTE: these are COUNT checks, not the benchmark queries. For Mongo select_test5/6 the counts are
 computed in two steps (the $lookup versions are very slow without an index on 300k documents),

@@ -1,6 +1,6 @@
-# N23: the live part of the explanatory video (Che Hui). Run from the repository root with the
+# Live demonstration for the explanatory video. Run from the repository root with the
 # venv active and Docker Desktop open. It pauses before each step so you can talk over it.
-# Script and timings: docs/video/n23_video_script.md. Takes about 3 minutes of machine time.
+# Takes about 3 minutes of machine time.
 # Demo output goes to results/raw/demo_video, results/raw/demo_e7 and
 # results/processed/integrity_demo_e7.csv (all git-ignored); the real results are not touched.
 # NEVER open docker\.env on screen (it holds the passwords).

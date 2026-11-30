@@ -1,19 +1,17 @@
-# SEG2102 Database Management Systems — Group Project (September 2026)
+# Schema-Optimised and Index-Tuned MongoDB versus PostgreSQL for E-Commerce Read Workloads
 
-**Working title:** Schema-Optimised and Index-Tuned MongoDB versus PostgreSQL for E-Commerce
-Read Workloads under Concurrency *(provisional)*
+SEG2102 Database Management Systems group project (September 2026) by Bryan, Shireen and
+Che Hui. This repository holds the code, configuration, data-generation scripts, raw results,
+analysis and figures of the study.
 
-This repository holds the code, configuration, data-generation scripts, raw results, analysis
-and plotting scripts for our SEG2102 final assessment. It has two parts:
+| Part | Folder | What it does |
+|---|---|---|
+| Base reproduction | `base/` | Reproduces the base article's PostgreSQL vs MongoDB read benchmark |
+| Enhancement | `new/` | PG-tuned and Mongo-optimised designs; experiments E1–E8 |
 
-| Part | Owner | Folder | What it does |
-|---|---|---|---|
-| Base reproduction | Shireen | `base/` | Reproduces the base article's PostgreSQL vs MongoDB read benchmark |
-| Enhancement (Tech New) | Che Hui | `new/` | PG-tuned and Mongo-optimised designs; experiments E1–E8 |
-
-> **Status (30 Nov 2026):** all experiments E1–E8 have been run on Stages I–III and analysed
-> (verdicts: `results/processed/hypotheses.md`; figures and tables: `results/figures/`). The
-> optional Stage IV was not run (decision by 8 Dec, prereg section 7).
+All experiments E1–E8 have been run on Stages I–III and analysed (verdicts:
+`results/processed/hypotheses.md`; figures and tables: `results/figures/`). The optional
+Stage IV was not run.
 
 ## Base article and data
 
@@ -32,11 +30,11 @@ See [NOTICE.md](NOTICE.md) for attribution and the changes we made.
 
 ```
 docker/            compose.yaml (all database services), .env.example, switch.ps1
-base/              base-article reproduction (Shireen): generator, benchmark, connect module (BR04)
+base/              base-article reproduction: generator, benchmark, shared connect module
   common/connect.py    shared connection helpers, used by both parts
   tools/               helper scripts (docs/data.md): add_dims.py, category_mismatch.py,
                        find_values.py, query_check.py; run from the repo root
-new/               enhancement (Che Hui), every folder has its own README
+new/               enhancement; every folder has its own README
   design/              PG-tuned and Mongo-optimised designs, index SQL/JS, validator, E7/E8 case lists
   migrate/             PostgreSQL -> Mongo-optimised migration
   harness/             queries (all configurations and E6 variants), runners, pools, equivalence
@@ -44,7 +42,7 @@ new/               enhancement (Che Hui), every folder has its own README
   analysis/            statistics, summaries, hypothesis verdicts, figures; run_all.py
   tests/               automatic tests (pytest), test-data generator
 results/           raw/ (never edited), processed/, figures/, plans/  -> results/README.md
-docs/              prereg.md, environment.md, data.md, lab_notebook.md, ...
+docs/              prereg.md, experiment_log.md, environment.md, data.md, ...
 scripts/           smoke.py (connection check), verify_restore.py (restored data counts)
 ```
 
@@ -136,7 +134,7 @@ python -m new.harness.pools --stage s1 --stage s2 --stage s3
 python -m new.experiments.e8 --create-admin
 ```
 
-Then check that all four configurations return the same results (N07), one configuration at a
+Then check that all four configurations return the same results, one configuration at a
 time with its service running, and run the tests:
 
 ```powershell
@@ -192,7 +190,7 @@ minutes). On our raw files it reproduces the committed outputs byte for byte, so
 python -m pytest -q
 ```
 
-157 tests (one skipped on test data). They cover the harness, the statistics against reference
+158 tests (one skipped on test data). They cover the harness, the statistics against reference
 implementations, the equivalence results, the experiment schedules, the figures and the
 repository layout. Run them before any timed experiment (E1, E3, E4 and E6 refuse to start
 otherwise).
@@ -203,11 +201,10 @@ otherwise).
 |---|---|
 | [docs/prereg.md](docs/prereg.md) | Research question, hypotheses, workloads, metrics, statistics plan; frozen as tags `prereg-v1` to `prereg-v4` (deviations D1–D5 in section 10) |
 | [docs/environment.md](docs/environment.md) | Hardware, versions, image digests, verified database settings |
-| [docs/data.md](docs/data.md) | Data generation, counts, query adaptations, dumps (Shireen) |
-| [docs/baseline_run_conditions.md](docs/baseline_run_conditions.md), [docs/machine_and_config.md](docs/machine_and_config.md) | Base-reproduction run conditions and machine record (Shireen) |
+| [docs/data.md](docs/data.md) | Data generation, counts, query adaptations, dumps |
+| [docs/baseline_run_conditions.md](docs/baseline_run_conditions.md), [docs/machine_and_config.md](docs/machine_and_config.md) | Base-reproduction run conditions and machine record |
 | [docs/novelty_check.md](docs/novelty_check.md) | Literature search log and what is (not) new |
-| [docs/lab_notebook.md](docs/lab_notebook.md) | Dated record of all work, problems and findings |
-| [docs/section4_outline.md](docs/section4_outline.md) | Report Section 4 (Methodology) evidence outline |
+| [docs/experiment_log.md](docs/experiment_log.md) | How each experiment was run: decisions, problems and fixes |
 | [results/README.md](results/README.md) | Index of every raw-results folder |
 | [new/README.md](new/README.md) | Enhancement code, by folder |
 
@@ -215,8 +212,7 @@ otherwise).
 
 The group's code is under the MIT licence ([LICENSE](LICENSE)). Material reused from the base article's authors (their data generator and our modified copies) stays under CC BY 4.0; attribution and changes: [NOTICE.md](NOTICE.md).
 
-## Team and AI assistance
+## AI assistance
 
-Bryan, Shireen, Che Hui. Group contribution table: see the report. Code, documents and report
-drafts were partly produced with an AI assistant (Claude); this is stated in the group's
-AI-assistance disclosure.
+Parts of the code and documentation were written with the help of an AI assistant; this is
+declared in the report.

@@ -1,8 +1,8 @@
 """
-base/queries.py - the six article queries for the baseline reproduction (tracker B15, BR07).
+base/queries.py - the six article queries for the baseline reproduction.
 Printed Table 3 queries with ONLY the adaptations listed in docs/data.md section 7 and the
-replacement literals from section 8 (provisional until Che Hui approves for prereg-v2).
-Compare with new/harness/queries.py (pg_default / mongo_base) before the timed runs (BR07).
+replacement literals from section 8 (docs/prereg.md section 10, D1).
+Compare with new/harness/queries.py (pg_default / mongo_base) before the timed runs.
 """
 import os
 from datetime import datetime
