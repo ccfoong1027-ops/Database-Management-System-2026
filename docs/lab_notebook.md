@@ -714,3 +714,12 @@ questions. Never delete entries; add corrections as new entries.
   `NOTICE.md`; README has a Licence section, NOTICE points to it; `test_layout.py` checks both.
   Suite 157 passed, 1 skipped. Left for others: Drive folder sharing (group), the two stale TODOs
   in `docs/data.md` (Shireen).
+- N26 (30 Nov): `docs/results_handover.md` for Shireen (Section 5): where every result is, the
+  configuration table, the numbers to quote per experiment with source files, a suggested order
+  for R63, surprises, limitations and a "do not claim" list (incl. keeping her reproduction and
+  E1 in separate tables: different protocols). Checked against the processed results. To refresh
+  at the freeze (17 Dec) only if something changes (e.g. Stage IV).
+- Also for Che Hui (not in the repository): a private 11-page guide for Bryan
+  (`C:\seg2102\report\Bryan_Project_Guide.pdf`) explaining the project in plain English and his
+  tasks step by step (literature review R30–R37, Introduction R20–R26, references R84–R86, IEEE
+  layout R88–R91). It covers part of N27 (briefing Bryan).
