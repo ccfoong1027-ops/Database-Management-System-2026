@@ -429,3 +429,31 @@ questions. Never delete entries; add corrections as new entries.
   unconfirmed attempts cleaned up. Restore at s3 under 1 s. Suite 135 passed, 1 skipped.
 - The interrupted repetition's files are kept as `*.restore_failed` (not analysed); the level
   is rerun from rep 1. Levels 1–2 are kept (their restore was verified by the fingerprint).
+- E4 finished (start 3, 07:25–11:08 UTC, 15:25–19:08 Malaysia; log
+  `results/raw/e4/20261130-072510_e4_log.txt`): 36 levels x 5 reps = 180 repetitions, every
+  `restore_ok` true and data check OK after every level, no failed operations
+  (`failed` = 0 everywhere; the only `ok = 0` rows are window-end stops, prereg-v2 D3).
+  `unconfirmed_order_attempts`: 175 reps 0, 3 reps 1, 2 reps 2, all removed by the restore.
+  Level time 6.3–7.0 min.
+- E4 results (`throughput_e4.csv`, `latency_e4.csv`, `resources_e4.csv`,
+  `write_latency_e4.csv`; new script `new/analysis/write_latency.py`). Mean ops/s at
+  0 / 10 / 30% writes:
+  - s1: PG-tuned 410 / 607 / 530, Mongo-opt 639 / 542 / 488, PG-default 187 / 264 / 440,
+    Mongo-baseline 0.13 / 0.19 / 0.14.
+  - s2: Mongo-opt 62 / 70 / 81, PG-tuned 36 / 39 / 52, PG-default 14 / 14 / 17,
+    Mongo-baseline 0.01 / 0 / 0.
+  - s3: Mongo-opt 24 / 25 / 28, PG-tuned 13 / 13 / 17, PG-default 3.1 / 4.4 / 4.5,
+    Mongo-baseline 0.15 / 0.09 / 0.07.
+  - Throughput rises with the write share at s2/s3 because a write is much cheaper than the
+    average read (reads include the heavy q5/q6); this is a property of the mix, not a sign
+    that writes speed up reads.
+- H3 (write p95, all 5 reps; prereg: supported only if all 5 reps go the expected way):
+  - Mongo-opt write p95 36–103 ms (s1), 48–68 ms (s2), 54–71 ms (s3); PG-tuned 61–70 / 105–121
+    / 105–124 ms; PG-default 59–95 / 119–131 / 124–161 ms.
+  - Mongo-opt vs Mongo-baseline: **not supported**. Mongo-opt is never higher (0 of 5 reps at
+    s1 and s3). Caveat: Mongo-baseline completed only 1–3 writes per repetition (its 8 clients
+    sit in the q5/q6 $lookup reads) and none at s2, so its write p95 rests on very few
+    writes, and at s3 they queue behind the reads (p95 0.6–4.0 s).
+  - Mongo-opt vs PG-tuned: they differ in every cell, but not in one direction: Mongo-opt is
+    lower at s2 and s3 (0 of 5 reps higher, both write shares) and mixed at s1 (1/5 at 10%,
+    4/5 at 30%).

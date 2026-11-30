@@ -1,0 +1,25 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error,client,write_pct,attempts
+cddb312e25ff,e4,mongo_base,s3,q1,rampup,1,2,8,read,2026-11-30T10:05:03.126255+00:00,790.613,449,1,,1,30,
+cddb312e25ff,e4,mongo_base,s3,q5,rampup,2,2,8,read,2026-11-30T10:05:03.915777+00:00,69243.9851,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69209.33032035828ms, connectTimeoutMS: 20000.0ms)')",1,30,
+cddb312e25ff,e4,mongo_base,s3,w_stock,rampup,1,2,8,write_stock,2026-11-30T10:05:03.126255+00:00,798.8675,1,1,,2,30,1
+cddb312e25ff,e4,mongo_base,s3,q2,rampup,2,2,8,read,2026-11-30T10:05:03.925277+00:00,991.2374,4589,1,,2,30,
+cddb312e25ff,e4,mongo_base,s3,w_order,rampup,3,2,8,write_order,2026-11-30T10:05:04.914871+00:00,4217.3747,6,1,,2,30,1
+cddb312e25ff,e4,mongo_base,s3,q1,rampup,4,2,8,read,2026-11-30T10:05:09.132425+00:00,776.9322,434,1,,2,30,
+cddb312e25ff,e4,mongo_base,s3,q6,rampup,5,2,8,read,2026-11-30T10:05:09.909759+00:00,63261.8332,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 63215.34872055054ms, connectTimeoutMS: 20000.0ms)')",2,30,
+cddb312e25ff,e4,mongo_base,s3,q1,rampup,1,2,8,read,2026-11-30T10:05:03.126255+00:00,805.1675,626,1,,3,30,
+cddb312e25ff,e4,mongo_base,s3,q6,rampup,2,2,8,read,2026-11-30T10:05:03.931003+00:00,69197.2354,,0,"TIMEOUT (window end): ExecutionTimeout(""PlanExecutor error during aggregation :: caused by :: operation exceeded time limit, full error: {'ok': 0.0, 'errmsg': 'PlanExecutor error during aggregation :: caused by :: operation exceeded time limit', 'code': 50, 'codeName': 'M",3,30,
+cddb312e25ff,e4,mongo_base,s3,q4,rampup,1,2,8,read,2026-11-30T10:05:03.126255+00:00,3475.1925,45138,1,,4,30,
+cddb312e25ff,e4,mongo_base,s3,q5,rampup,2,2,8,read,2026-11-30T10:05:06.597988+00:00,66550.722,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 66527.11963653564ms, connectTimeoutMS: 20000.0ms)')",4,30,
+cddb312e25ff,e4,mongo_base,s3,q2,rampup,1,2,8,read,2026-11-30T10:05:03.126255+00:00,1014.4216,1729,1,,5,30,
+cddb312e25ff,e4,mongo_base,s3,q4,rampup,2,2,8,read,2026-11-30T10:05:04.141294+00:00,9020.5104,132274,1,,5,30,
+cddb312e25ff,e4,mongo_base,s3,q3,measured,3,2,8,read,2026-11-30T10:05:13.162176+00:00,1891.672,2683,1,,5,30,
+cddb312e25ff,e4,mongo_base,s3,q1,measured,4,2,8,read,2026-11-30T10:05:15.047698+00:00,660.4994,160,1,,5,30,
+cddb312e25ff,e4,mongo_base,s3,q6,tail,5,2,8,read,2026-11-30T10:05:15.714073+00:00,57450.7048,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 57411.03434562683ms, connectTimeoutMS: 20000.0ms)')",5,30,
+cddb312e25ff,e4,mongo_base,s3,w_order,rampup,1,2,8,write_order,2026-11-30T10:05:03.126255+00:00,2727.7886,5,1,,6,30,1
+cddb312e25ff,e4,mongo_base,s3,q5,rampup,2,2,8,read,2026-11-30T10:05:05.847601+00:00,67320.7491,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 67277.50611305237ms, connectTimeoutMS: 20000.0ms)')",6,30,
+cddb312e25ff,e4,mongo_base,s3,q5,rampup,1,2,8,read,2026-11-30T10:05:03.126255+00:00,70045.7196,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69998.85272979736ms, connectTimeoutMS: 20000.0ms)')",7,30,
+cddb312e25ff,e4,mongo_base,s3,q4,rampup,1,2,8,read,2026-11-30T10:05:03.126255+00:00,9868.9769,150001,1,,8,30,
+cddb312e25ff,e4,mongo_base,s3,w_stock,rampup,2,2,8,write_stock,2026-11-30T10:05:12.994753+00:00,1034.589,1,1,,8,30,1
+cddb312e25ff,e4,mongo_base,s3,q2,measured,3,2,8,read,2026-11-30T10:05:14.029686+00:00,1118.0909,2075,1,,8,30,
+cddb312e25ff,e4,mongo_base,s3,w_order,measured,4,2,8,write_order,2026-11-30T10:05:15.148066+00:00,3881.5891,6,1,,8,30,1
+cddb312e25ff,e4,mongo_base,s3,q6,tail,5,2,8,read,2026-11-30T10:05:19.028014+00:00,54143.3714,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 54097.0938205719ms, connectTimeoutMS: 20000.0ms)')",8,30,

@@ -1,0 +1,221 @@
+{
+  "git_commit": "73523799e9a67184110f94791b7d334a2c4fd5ce",
+  "git_dirty": true,
+  "args": {
+    "exp": "e4",
+    "config": "mongo_base",
+    "stage": "s3",
+    "clients": "8",
+    "reps": 5,
+    "first_rep": 1,
+    "ramp": 10.0,
+    "window": 60.0,
+    "db": null,
+    "pool_stage": null,
+    "write_pct": "30",
+    "write_pcts": [
+      30
+    ]
+  },
+  "seed": 20261127,
+  "literals": {
+    "city": "New Angel",
+    "brand_prefix": "A",
+    "price_min": 100,
+    "price_max": 300,
+    "brand_from": "E",
+    "brand_to": "M",
+    "categories": [
+      "Cultural",
+      "Population",
+      "Role"
+    ],
+    "stock_min": 10,
+    "date_from": "2024-01-01",
+    "date_to": "2024-12-31",
+    "total_min": 300,
+    "rating_below": 3,
+    "country": "Cameroon",
+    "payment": "PayPal"
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gb": 15.6,
+    "power_plugged": true
+  },
+  "python": "3.12.10",
+  "psycopg": "3.3.9",
+  "pymongo": "4.20.2",
+  "container": {
+    "name": "mongo-rs",
+    "image": "mongo:7.0.14",
+    "image_digest": "sha256:0032d2ca20db5fa34926f196c8a43b74e34ed239a7f2453ff1505b6f12ba8ea6",
+    "nano_cpus": "4000000000",
+    "memory_bytes": "6442450944"
+  },
+  "server_version": "7.0.14",
+  "cmd_line": [
+    "mongod",
+    "--bind_ip_all",
+    "--replSet",
+    "rs0"
+  ],
+  "wiredtiger_cache_bytes": 2684354560,
+  "indexes": {
+    "customers": [
+      "_id_"
+    ],
+    "orders": [
+      "_id_"
+    ],
+    "products": [
+      "_id_"
+    ],
+    "review": [
+      "_id_"
+    ]
+  },
+  "database": "ecom_s3",
+  "pools_built_from": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "protocol": {
+    "ramp_s": 10.0,
+    "window_s": 60.0,
+    "reps": 5,
+    "closed_loop": true,
+    "think_time_s": 0,
+    "client_seed": "20261127 + client number"
+  },
+  "run_id": "3d06fe53bcb4",
+  "clients": 8,
+  "write_pct": 30,
+  "rep": 4,
+  "started_utc": "2026-11-30T10:07:35+00:00",
+  "fingerprint_before": {
+    "orders": 300000,
+    "orderitems": 1651125,
+    "stock_sum": 15008543
+  },
+  "durability": {
+    "mongodb_write_concern": {
+      "w": 1,
+      "j": true
+    },
+    "transactions": "replica set rs0, with_transaction"
+  },
+  "t_start_utc": "2026-11-30T10:07:39.248662+00:00",
+  "resources": {
+    "cpu_pct_mean": 372.21,
+    "cpu_pct_max": 400.97,
+    "mem_mb_mean": 1451.31,
+    "mem_mb_max": 1513.32,
+    "samples": 74,
+    "monitor_error": null,
+    "gaps": 0,
+    "window_cpu_pct_mean": 390.46,
+    "window_cpu_pct_max": 400.97,
+    "window_mem_mb_mean": 1452.65,
+    "window_mem_mb_max": 1513.32,
+    "window_samples": 60,
+    "file": "20261130-100735_mongo_base_s3_c8_w30_r4.resources.csv"
+  },
+  "host_cpu_pct_1s": [
+    40.1,
+    52.9,
+    51.9,
+    45.7,
+    46.1,
+    44.3,
+    54.6,
+    59.4,
+    65.1,
+    62.2,
+    83.7,
+    78.3,
+    72.3,
+    48.8,
+    41.7,
+    41.1,
+    45.2,
+    44.7,
+    45.3,
+    43.0,
+    44.6,
+    45.9,
+    38.0,
+    42.2,
+    47.9,
+    47.9,
+    41.0,
+    41.3,
+    39.8,
+    43.8,
+    39.6,
+    43.7,
+    43.3,
+    43.1,
+    40.5,
+    42.6,
+    41.8,
+    43.2,
+    42.6,
+    40.4,
+    41.7,
+    43.2,
+    43.5,
+    40.1,
+    43.5,
+    48.7,
+    43.7,
+    37.1,
+    42.9,
+    41.8,
+    41.6,
+    38.4,
+    42.2,
+    41.0,
+    44.2,
+    42.9,
+    40.4,
+    41.8,
+    41.3,
+    45.4,
+    37.8,
+    44.4,
+    41.8,
+    42.8,
+    38.7,
+    41.7,
+    43.2,
+    41.6,
+    39.9,
+    39.8,
+    39.0
+  ],
+  "client_errors": [],
+  "ops_per_client": {
+    "1": 2,
+    "2": 5,
+    "3": 2,
+    "4": 2,
+    "5": 5,
+    "6": 2,
+    "7": 1,
+    "8": 5
+  },
+  "inserted_orders": 3,
+  "unconfirmed_order_attempts": 0,
+  "stock_decremented": 48,
+  "fingerprint_after_restore": {
+    "orders": 300000,
+    "orderitems": 1651125,
+    "stock_sum": 15008543
+  },
+  "restore_ok": true,
+  "finished_utc": "2026-11-30T10:08:53+00:00"
+}

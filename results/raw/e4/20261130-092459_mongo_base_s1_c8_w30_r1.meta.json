@@ -1,0 +1,221 @@
+{
+  "git_commit": "73523799e9a67184110f94791b7d334a2c4fd5ce",
+  "git_dirty": true,
+  "args": {
+    "exp": "e4",
+    "config": "mongo_base",
+    "stage": "s1",
+    "clients": "8",
+    "reps": 5,
+    "first_rep": 1,
+    "ramp": 10.0,
+    "window": 60.0,
+    "db": null,
+    "pool_stage": null,
+    "write_pct": "30",
+    "write_pcts": [
+      30
+    ]
+  },
+  "seed": 20261127,
+  "literals": {
+    "city": "New Angel",
+    "brand_prefix": "A",
+    "price_min": 100,
+    "price_max": 300,
+    "brand_from": "E",
+    "brand_to": "M",
+    "categories": [
+      "Cultural",
+      "Population",
+      "Role"
+    ],
+    "stock_min": 10,
+    "date_from": "2024-01-01",
+    "date_to": "2024-12-31",
+    "total_min": 300,
+    "rating_below": 3,
+    "country": "Cameroon",
+    "payment": "PayPal"
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gb": 15.6,
+    "power_plugged": true
+  },
+  "python": "3.12.10",
+  "psycopg": "3.3.9",
+  "pymongo": "4.20.2",
+  "container": {
+    "name": "mongo-rs",
+    "image": "mongo:7.0.14",
+    "image_digest": "sha256:0032d2ca20db5fa34926f196c8a43b74e34ed239a7f2453ff1505b6f12ba8ea6",
+    "nano_cpus": "4000000000",
+    "memory_bytes": "6442450944"
+  },
+  "server_version": "7.0.14",
+  "cmd_line": [
+    "mongod",
+    "--bind_ip_all",
+    "--replSet",
+    "rs0"
+  ],
+  "wiredtiger_cache_bytes": 2684354560,
+  "indexes": {
+    "customers": [
+      "_id_"
+    ],
+    "orders": [
+      "_id_"
+    ],
+    "products": [
+      "_id_"
+    ],
+    "review": [
+      "_id_"
+    ]
+  },
+  "database": "ecom_s1",
+  "pools_built_from": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "protocol": {
+    "ramp_s": 10.0,
+    "window_s": 60.0,
+    "reps": 5,
+    "closed_loop": true,
+    "think_time_s": 0,
+    "client_seed": "20261127 + client number"
+  },
+  "run_id": "dcd2c63dbc74",
+  "clients": 8,
+  "write_pct": 30,
+  "rep": 1,
+  "started_utc": "2026-11-30T09:24:59+00:00",
+  "fingerprint_before": {
+    "orders": 9000,
+    "orderitems": 48963,
+    "stock_sum": 247888
+  },
+  "durability": {
+    "mongodb_write_concern": {
+      "w": 1,
+      "j": true
+    },
+    "transactions": "replica set rs0, with_transaction"
+  },
+  "t_start_utc": "2026-11-30T09:25:01.409610+00:00",
+  "resources": {
+    "cpu_pct_mean": 373.41,
+    "cpu_pct_max": 399.43,
+    "mem_mb_mean": 337.93,
+    "mem_mb_max": 402.25,
+    "samples": 73,
+    "monitor_error": null,
+    "gaps": 0,
+    "window_cpu_pct_mean": 390.2,
+    "window_cpu_pct_max": 399.43,
+    "window_mem_mb_mean": 339.06,
+    "window_mem_mb_max": 400.45,
+    "window_samples": 60,
+    "file": "20261130-092459_mongo_base_s1_c8_w30_r1.resources.csv"
+  },
+  "host_cpu_pct_1s": [
+    31.0,
+    43.1,
+    39.0,
+    42.0,
+    45.3,
+    43.8,
+    41.0,
+    40.9,
+    44.2,
+    45.8,
+    46.3,
+    38.1,
+    42.2,
+    45.0,
+    45.7,
+    41.7,
+    39.7,
+    45.1,
+    61.3,
+    60.1,
+    47.6,
+    46.7,
+    49.1,
+    46.8,
+    44.9,
+    41.8,
+    43.4,
+    52.1,
+    51.1,
+    43.2,
+    52.0,
+    55.2,
+    46.8,
+    55.0,
+    52.8,
+    55.5,
+    49.5,
+    46.0,
+    46.1,
+    46.8,
+    45.9,
+    48.9,
+    37.6,
+    43.0,
+    44.8,
+    44.4,
+    41.7,
+    42.3,
+    48.1,
+    47.3,
+    43.9,
+    51.5,
+    55.1,
+    52.5,
+    51.1,
+    42.4,
+    43.4,
+    43.3,
+    46.0,
+    42.2,
+    38.6,
+    45.7,
+    40.9,
+    43.2,
+    44.2,
+    38.2,
+    43.4,
+    43.1,
+    41.8,
+    37.5,
+    37.8
+  ],
+  "client_errors": [],
+  "ops_per_client": {
+    "1": 2,
+    "2": 6,
+    "3": 5,
+    "4": 2,
+    "5": 11,
+    "6": 5,
+    "7": 1,
+    "8": 6
+  },
+  "inserted_orders": 5,
+  "unconfirmed_order_attempts": 0,
+  "stock_decremented": 55,
+  "fingerprint_after_restore": {
+    "orders": 9000,
+    "orderitems": 48963,
+    "stock_sum": 247888
+  },
+  "restore_ok": true,
+  "finished_utc": "2026-11-30T09:26:14+00:00"
+}

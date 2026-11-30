@@ -1,0 +1,25 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error,client,write_pct,attempts
+336c82ac366c,e4,mongo_base,s3,q1,rampup,1,5,8,read,2026-11-30T10:08:56.494440+00:00,937.9363,449,1,,1,30,
+336c82ac366c,e4,mongo_base,s3,q5,rampup,2,5,8,read,2026-11-30T10:08:57.432585+00:00,69110.0503,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69060.6107711792ms, connectTimeoutMS: 20000.0ms)')",1,30,
+336c82ac366c,e4,mongo_base,s3,w_stock,rampup,1,5,8,write_stock,2026-11-30T10:08:56.495452+00:00,1133.2386,1,1,,2,30,1
+336c82ac366c,e4,mongo_base,s3,q2,rampup,2,5,8,read,2026-11-30T10:08:57.628817+00:00,1662.2178,4589,1,,2,30,
+336c82ac366c,e4,mongo_base,s3,w_order,rampup,3,5,8,write_order,2026-11-30T10:08:59.289233+00:00,3225.8777,6,1,,2,30,1
+336c82ac366c,e4,mongo_base,s3,q1,rampup,4,5,8,read,2026-11-30T10:09:02.516875+00:00,827.6496,434,1,,2,30,
+336c82ac366c,e4,mongo_base,s3,q6,rampup,5,5,8,read,2026-11-30T10:09:03.344810+00:00,63197.7404,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 63147.83000946045ms, connectTimeoutMS: 20000.0ms)')",2,30,
+336c82ac366c,e4,mongo_base,s3,q1,rampup,1,5,8,read,2026-11-30T10:08:56.495452+00:00,658.8786,626,1,,3,30,
+336c82ac366c,e4,mongo_base,s3,q6,rampup,2,5,8,read,2026-11-30T10:08:57.154714+00:00,69383.4571,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69338.48237991333ms, connectTimeoutMS: 20000.0ms)')",3,30,
+336c82ac366c,e4,mongo_base,s3,q4,rampup,1,5,8,read,2026-11-30T10:08:56.493915+00:00,3412.4801,45138,1,,4,30,
+336c82ac366c,e4,mongo_base,s3,q5,rampup,2,5,8,read,2026-11-30T10:08:59.901180+00:00,66642.1733,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 66592.01622009277ms, connectTimeoutMS: 20000.0ms)')",4,30,
+336c82ac366c,e4,mongo_base,s3,q2,rampup,1,5,8,read,2026-11-30T10:08:56.493915+00:00,1069.7226,1729,1,,5,30,
+336c82ac366c,e4,mongo_base,s3,q4,rampup,2,5,8,read,2026-11-30T10:08:57.562574+00:00,8141.7833,132274,1,,5,30,
+336c82ac366c,e4,mongo_base,s3,q3,rampup,3,5,8,read,2026-11-30T10:09:05.696964+00:00,1156.1423,2683,1,,5,30,
+336c82ac366c,e4,mongo_base,s3,q1,measured,4,5,8,read,2026-11-30T10:09:06.861428+00:00,855.6437,160,1,,5,30,
+336c82ac366c,e4,mongo_base,s3,q6,tail,5,5,8,read,2026-11-30T10:09:07.717448+00:00,58818.3477,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 58775.74801445007ms, connectTimeoutMS: 20000.0ms)')",5,30,
+336c82ac366c,e4,mongo_base,s3,w_order,rampup,1,5,8,write_order,2026-11-30T10:08:56.494440+00:00,2843.6321,5,1,,6,30,1
+336c82ac366c,e4,mongo_base,s3,q5,rampup,2,5,8,read,2026-11-30T10:08:59.337280+00:00,67217.4188,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 67155.91621398926ms, connectTimeoutMS: 20000.0ms)')",6,30,
+336c82ac366c,e4,mongo_base,s3,q5,rampup,1,5,8,read,2026-11-30T10:08:56.495452+00:00,70051.2102,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 69997.74408340454ms, connectTimeoutMS: 20000.0ms)')",7,30,
+336c82ac366c,e4,mongo_base,s3,q4,rampup,1,5,8,read,2026-11-30T10:08:56.494440+00:00,9351.1807,150001,1,,8,30,
+336c82ac366c,e4,mongo_base,s3,w_stock,rampup,2,5,8,write_stock,2026-11-30T10:09:05.843900+00:00,864.1707,1,1,,8,30,1
+336c82ac366c,e4,mongo_base,s3,q2,measured,3,5,8,read,2026-11-30T10:09:06.709049+00:00,955.3187,2075,1,,8,30,
+336c82ac366c,e4,mongo_base,s3,w_order,measured,4,5,8,write_order,2026-11-30T10:09:07.665209+00:00,3254.9763,6,1,,8,30,1
+336c82ac366c,e4,mongo_base,s3,q6,tail,5,5,8,read,2026-11-30T10:09:10.919468+00:00,55632.7217,,0,"TIMEOUT (window end): NetworkTimeout('localhost:27017: timed out (configured timeouts: timeoutMS: 55573.72760772705ms, connectTimeoutMS: 20000.0ms)')",8,30,
