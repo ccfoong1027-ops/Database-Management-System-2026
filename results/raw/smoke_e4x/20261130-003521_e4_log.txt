@@ -1,0 +1,54 @@
+2026-11-30T00:35:21Z E4 start: 12 levels x 2 reps, exp=smoke_e4x, keep-awake=True
+2026-11-30T00:35:29Z service mongo-rs healthy
+2026-11-30T00:35:29Z [1/12] mongo_opt t0 write 0%: start (reps 1-2)
+2026-11-30T00:36:03Z     mongo_opt t0 clients= 8 write= 0% rep 1:   3267.2 ops/s, 16336 ok, 0 failed, p95 ~4.6 ms
+2026-11-30T00:36:03Z     mongo_opt t0 clients= 8 write= 0% rep 2:   3445.4 ops/s, 17227 ok, 0 failed, p95 ~4.4 ms
+2026-11-30T00:36:03Z [1/12] mongo_opt t0 write 0%: done in 0.6 min; data check OK
+2026-11-30T00:36:03Z [2/12] mongo_opt t0 write 10%: start (reps 1-2)
+2026-11-30T00:36:37Z     mongo_opt t0 clients= 8 write=10% rep 1:   2160.0 ops/s, 10800 ok, 0 failed, p95 ~7.9 ms
+2026-11-30T00:36:37Z     mongo_opt t0 clients= 8 write=10% rep 2:   1965.8 ops/s, 9829 ok, 0 failed, p95 ~8.1 ms
+2026-11-30T00:36:37Z [2/12] mongo_opt t0 write 10%: done in 0.6 min; data check OK
+2026-11-30T00:36:37Z [3/12] mongo_opt t0 write 30%: start (reps 1-2)
+2026-11-30T00:37:11Z     mongo_opt t0 clients= 8 write=30% rep 1:    751.2 ops/s, 3756 ok, 0 failed, p95 ~28.6 ms
+2026-11-30T00:37:11Z     mongo_opt t0 clients= 8 write=30% rep 2:    745.4 ops/s, 3727 ok, 0 failed, p95 ~26.2 ms
+2026-11-30T00:37:11Z [3/12] mongo_opt t0 write 30%: done in 0.6 min; data check OK
+2026-11-30T00:37:19Z service pg-tuned healthy
+2026-11-30T00:37:19Z [4/12] pg_tuned t0 write 0%: start (reps 1-2)
+2026-11-30T00:37:53Z     pg_tuned t0 clients= 8 write= 0% rep 1:   3241.8 ops/s, 16209 ok, 0 failed, p95 ~2.6 ms
+2026-11-30T00:37:53Z     pg_tuned t0 clients= 8 write= 0% rep 2:   2636.2 ops/s, 13181 ok, 0 failed, p95 ~3.3 ms
+2026-11-30T00:37:53Z [4/12] pg_tuned t0 write 0%: done in 0.6 min; data check OK
+2026-11-30T00:37:53Z [5/12] pg_tuned t0 write 10%: start (reps 1-2)
+2026-11-30T00:38:27Z     pg_tuned t0 clients= 8 write=10% rep 1:   1363.8 ops/s, 6819 ok, 0 failed, p95 ~9.7 ms
+2026-11-30T00:38:27Z     pg_tuned t0 clients= 8 write=10% rep 2:   1388.6 ops/s, 6943 ok, 0 failed, p95 ~7.8 ms
+2026-11-30T00:38:27Z [5/12] pg_tuned t0 write 10%: done in 0.6 min; data check OK
+2026-11-30T00:38:27Z [6/12] pg_tuned t0 write 30%: start (reps 1-2)
+2026-11-30T00:38:58Z     pg_tuned t0 clients= 8 write=30% rep 1:    744.8 ops/s, 3724 ok, 0 failed, p95 ~55.8 ms
+2026-11-30T00:38:58Z     pg_tuned t0 clients= 8 write=30% rep 2:    656.6 ops/s, 3283 ok, 0 failed, p95 ~60.0 ms
+2026-11-30T00:38:58Z [6/12] pg_tuned t0 write 30%: done in 0.5 min; data check OK
+2026-11-30T00:39:04Z service mongo-rs healthy
+2026-11-30T00:39:04Z [7/12] mongo_base t0 write 0%: start (reps 1-2)
+2026-11-30T00:39:37Z     mongo_base t0 clients= 8 write= 0% rep 1:     28.0 ops/s, 140 ok, 0 failed, p95 ~1177.1 ms
+2026-11-30T00:39:37Z     mongo_base t0 clients= 8 write= 0% rep 2:     22.2 ops/s, 111 ok, 0 failed, p95 ~1492.2 ms
+2026-11-30T00:39:37Z [7/12] mongo_base t0 write 0%: done in 0.5 min; data check OK
+2026-11-30T00:39:37Z [8/12] mongo_base t0 write 10%: start (reps 1-2)
+2026-11-30T00:40:09Z     mongo_base t0 clients= 8 write=10% rep 1:     24.8 ops/s, 124 ok, 0 failed, p95 ~1625.0 ms
+2026-11-30T00:40:09Z     mongo_base t0 clients= 8 write=10% rep 2:     23.8 ops/s, 119 ok, 0 failed, p95 ~1672.3 ms
+2026-11-30T00:40:09Z [8/12] mongo_base t0 write 10%: done in 0.5 min; data check OK
+2026-11-30T00:40:09Z [9/12] mongo_base t0 write 30%: start (reps 1-2)
+2026-11-30T00:40:41Z     mongo_base t0 clients= 8 write=30% rep 1:     32.4 ops/s, 162 ok, 0 failed, p95 ~1106.9 ms
+2026-11-30T00:40:41Z     mongo_base t0 clients= 8 write=30% rep 2:     28.6 ops/s, 143 ok, 1 failed, p95 ~1067.1 ms
+2026-11-30T00:40:41Z [9/12] mongo_base t0 write 30%: done in 0.5 min; data check OK
+2026-11-30T00:40:46Z service pg-default healthy
+2026-11-30T00:40:46Z [10/12] pg_default t0 write 0%: start (reps 1-2)
+2026-11-30T00:41:15Z     pg_default t0 clients= 8 write= 0% rep 1:   1857.8 ops/s, 9289 ok, 0 failed, p95 ~5.9 ms
+2026-11-30T00:41:15Z     pg_default t0 clients= 8 write= 0% rep 2:   1638.0 ops/s, 8190 ok, 0 failed, p95 ~6.4 ms
+2026-11-30T00:41:15Z [10/12] pg_default t0 write 0%: done in 0.5 min; data check OK
+2026-11-30T00:41:15Z [11/12] pg_default t0 write 10%: start (reps 1-2)
+2026-11-30T00:41:49Z     pg_default t0 clients= 8 write=10% rep 1:   1380.8 ops/s, 6904 ok, 0 failed, p95 ~10.1 ms
+2026-11-30T00:41:49Z     pg_default t0 clients= 8 write=10% rep 2:   1337.0 ops/s, 6685 ok, 0 failed, p95 ~10.7 ms
+2026-11-30T00:41:49Z [11/12] pg_default t0 write 10%: done in 0.6 min; data check OK
+2026-11-30T00:41:49Z [12/12] pg_default t0 write 30%: start (reps 1-2)
+2026-11-30T00:42:20Z     pg_default t0 clients= 8 write=30% rep 1:    768.2 ops/s, 3841 ok, 0 failed, p95 ~54.3 ms
+2026-11-30T00:42:20Z     pg_default t0 clients= 8 write=30% rep 2:    779.8 ops/s, 3899 ok, 0 failed, p95 ~54.0 ms
+2026-11-30T00:42:20Z [12/12] pg_default t0 write 30%: done in 0.5 min; data check OK
+2026-11-30T00:42:20Z E4 finished

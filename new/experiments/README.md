@@ -4,6 +4,7 @@
 |---|---|---|
 | `e1.py` | E1 four-configuration comparison (N10), also the data for E2 scalability (N11) and E5 resources (N14); `--repeat-high-cv` repeats sessions with CV > 15% (prereg 7) | Run 29 Nov; repeats run 29 Nov |
 | `e3.py` | E3 concurrency (N12): 4 configurations × s1–s3 × 1/4/8/16/32 clients × 5 reps | Smoke-tested 29 Nov |
+| `e4.py` | E4 read/write mix (N13): 4 configurations × s1–s3 × 0/10/30% writes × 8 clients × 5 reps (MongoDB on `mongo-rs`) | Smoke-tested 30 Nov |
 
 ## E1 (`e1.py`)
 
@@ -46,3 +47,28 @@ python -m new.analysis.throughput e3; python -m new.analysis.resources e3
 Smoke test 29 Nov (`results/raw/smoke_e3x/`, t0, 1 and 4 clients, 2 reps, 5 s windows): all
 four configurations, 0 failed operations; removing one `.meta.json` made the re-run keep that
 repetition as `.incomplete`, redo only rep 2 of that level and skip the rest.
+
+## E4 (`e4.py`)
+
+```powershell
+python -m new.experiments.e4 --dry-run      # schedule and which levels are done
+python -m new.experiments.e4                # the real E4: 36 levels x 5 reps, about 4 h
+python -m new.analysis.throughput e4; python -m new.analysis.resources e4
+```
+
+- Same order rule as E3 (mongo_opt, pg_tuned, mongo_base, pg_default); each runs s1, s2, s3;
+  write shares 0, 10, 30% ascending. 8 clients.
+- Each level = `mixed.py --write-pct W`: 5 × (10 s + 60 s), monitor on; MongoDB on the
+  replica-set container `mongo-rs` (transactions, `w:1, j:true`); PostgreSQL fsync and
+  synchronous_commit checked to be on.
+- After every repetition the writes are undone and the data fingerprint must match. After
+  every level the driver checks that all repetitions of that configuration and stage started
+  from the same fingerprint and were restored.
+- Restartable: complete levels skipped. A repetition without `.meta.json` may have left writes
+  in the database, so the driver **stops** instead of resuming: check or restore the data,
+  rename the CSV to `.csv.incomplete`, run again.
+
+Smoke test 30 Nov (`results/raw/smoke_e4x/`, t0, 2 reps, 2 s + 5 s): all 12 levels, data
+restored after every repetition (up to 742 orders inserted and deleted per repetition), data
+check OK after every level; each repetition took about 7 s more than its ramp + window
+(start-up, restore, fingerprint). Fingerprint at s3: 0.1 s PostgreSQL, 0.9 s MongoDB.

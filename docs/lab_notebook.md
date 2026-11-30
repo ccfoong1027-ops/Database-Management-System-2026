@@ -391,3 +391,15 @@ questions. Never delete entries; add corrections as new entries.
   - Memory: Mongo-optimised about 1.9–2.5 GB (WiredTiger cache), Mongo-baseline 0.3–2.2 GB,
     PG-tuned 0.1–1.3 GB, PG-default 0.05–1.9 GB (container memory grows with clients).
   - Throughput is reported as mean and range of 5 reps with no test (prereg 8).
+- N13: wrote `new/experiments/e4.py` (E4 driver, same order rule as E3: mongo_opt, pg_tuned,
+  mongo_base, pg_default; s1–s3; write shares 0/10/30% ascending; 8 clients; 5 reps of
+  10 s + 60 s; MongoDB on `mongo-rs`). Data safety: `mixed.py` already undoes each
+  repetition's writes and stops if the fingerprint differs; the driver also checks after every
+  level that all repetitions of a configuration and stage started from the same fingerprint,
+  and it stops (does not resume) when a repetition was interrupted, since its writes may not
+  have been undone. Tests `test_e4.py` (4); suite 135 passed, 1 skipped.
+- E4 smoke test (`results/raw/smoke_e4x/`, t0, 2 reps, 2 s + 5 s, test runs only): 12 levels,
+  every repetition restored (`restore_ok` true), data check OK after every level; the only
+  `ok = 0` rows are window-end stops (Mongo-baseline $lookup). Overhead about 7 s per
+  repetition; fingerprint at s3 0.1 s (PostgreSQL) and 0.9 s (MongoDB). Estimate for the real
+  E4: 180 repetitions x about 80 s, about 4 h.
