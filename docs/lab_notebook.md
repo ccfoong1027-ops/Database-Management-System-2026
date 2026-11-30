@@ -568,3 +568,19 @@ questions. Never delete entries; add corrections as new entries.
   - New connections (connect, authenticate, first query): median 46.3 ms on vs 37.7 ms off,
     ratio 1.23 (CI 1.13–1.43), large delta: about 8.5 ms per new connection (SCRAM handshake).
     Matters only for applications that open many short connections without a pool.
+- N11 E2 (scalability, Stages I–III) **method, written before computing** (30 Nov). No new timed
+  runs: E1 timed all four configurations at s1–s3 with the protocol E2 needs (prereg 7); the
+  prereg has no hypothesis for E2, so it is descriptive (no significance test). Optional s4 not
+  attempted (decision on it by 8 Dec, prereg 7).
+  - Data: E1 main runs (`results/raw/e1`), measured successful warm runs, as in `stats_e1.csv`.
+  - Data size: total rows of all PostgreSQL tables per stage (counted 30 Nov): s1 122,478;
+    s2 1,354,075; s3 4,056,277 (s3/s1 = 33.1x). Tables grow unevenly (customers 60x, orders
+    33x, order items 34x, reviews only 10x, products 60x), so the main table of each query is
+    listed next to its result.
+  - Per (configuration, query): median latency at each stage with bootstrap 95% CI; growth
+    ratios s2/s1 and s3/s1 with bootstrap CI (`stats.bootstrap_ratio_ci`, seed 20261127,
+    10,000 resamples); scaling exponent k = ln(s3/s1 latency ratio) / ln(33.1), with CI from the
+    ratio CI; k < 1 grows slower than the data, k ≈ 1 in step, k > 1 faster. Label: CI of k
+    entirely below 1 = sublinear, entirely above 1 = superlinear, otherwise "about linear".
+  - Cells with no successful run (Mongo-baseline q5/q6 at s2/s3, > 600 s, prereg-v2 D3):
+    reported as "> 600 s", with k as a lower bound from 600 s.
