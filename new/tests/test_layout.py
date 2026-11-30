@@ -33,6 +33,13 @@ def test_no_secrets_dumps_or_huge_files_are_tracked():
             assert f.stat().st_size < 50 * 2**20, f"{f} is over 50 MB"
 
 
+def test_licence_and_notice_exist():
+    lic = (REPO / "LICENSE").read_text(encoding="utf-8")
+    assert lic.startswith("MIT License") and "NOTICE.md" in lic
+    notice = (REPO / "NOTICE.md").read_text(encoding="utf-8")
+    assert "Creative Commons Attribution 4.0" in notice and "MIT" in notice
+
+
 def test_readme_commands_point_at_existing_modules():
     text = (REPO / "README.md").read_text(encoding="utf-8")
     for mod in set(re.findall(r"python -m ((?:new|scripts|base)(?:\.\w+)+)", text)):

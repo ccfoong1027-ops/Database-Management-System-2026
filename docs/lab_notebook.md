@@ -709,3 +709,8 @@ questions. Never delete entries; add corrections as new entries.
   - Open: **no LICENSE file** (needs a group choice); the group Drive link in `docs/data.md`
     (section 11) becomes public with the repository; `docs/data.md` still has two stale TODOs
     (change 7 and the replacement values were approved on 29 Nov, prereg-v2 D1/D2).
+- N24 part 2 (30 Nov): Che Hui chose MIT for the group's code. `LICENSE` added (copyright Bryan,
+  Shireen and Che Hui), with a scope note: reused authors' material stays CC BY 4.0 per
+  `NOTICE.md`; README has a Licence section, NOTICE points to it; `test_layout.py` checks both.
+  Suite 157 passed, 1 skipped. Left for others: Drive folder sharing (group), the two stale TODOs
+  in `docs/data.md` (Shireen).

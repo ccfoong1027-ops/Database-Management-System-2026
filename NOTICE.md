@@ -48,4 +48,5 @@ Change 3 follows Table 2 also for Stage III reviews (300,000); the original code
 ## Our own work
 
 Everything else in this repository (benchmark harness, PG-tuned and Mongo-optimised designs,
-migration scripts, experiments, analysis and figures) was written by the group.
+migration scripts, experiments, analysis and figures) was written by the group and is released
+under the MIT licence (`LICENSE`).

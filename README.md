@@ -211,6 +211,10 @@ otherwise).
 | [results/README.md](results/README.md) | Index of every raw-results folder |
 | [new/README.md](new/README.md) | Enhancement code, by folder |
 
+## Licence
+
+The group's code is under the MIT licence ([LICENSE](LICENSE)). Material reused from the base article's authors (their data generator and our modified copies) stays under CC BY 4.0; attribution and changes: [NOTICE.md](NOTICE.md).
+
 ## Team and AI assistance
 
 Bryan, Shireen, Che Hui. Group contribution table: see the report. Code, documents and report
