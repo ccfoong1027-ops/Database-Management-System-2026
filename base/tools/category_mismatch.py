@@ -1,6 +1,6 @@
 """
 BR11: how many products have a different set of category NAMES in PostgreSQL and MongoDB?
-Run from the repo root (venv active):  python category_mismatch.py
+Run from the repo root (venv active):  python base/tools/category_mismatch.py
 Compares by category name (names can repeat in the category table, so ids are not comparable).
 Read-only. Output goes to the screen; copy the table into docs/data.md (section 10).
 """

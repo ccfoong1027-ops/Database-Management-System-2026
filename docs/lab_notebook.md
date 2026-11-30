@@ -679,3 +679,10 @@ questions. Never delete entries; add corrections as new entries.
     build in PowerShell exactly as written into a throw-away database (14 indexes, dropped).
     `pg_tuned_indexes.sql` is plain ASCII, so PowerShell 5.1 piping cannot alter it. Corrected a
     first-draft claim: only E1, E3, E4 and E6 run the preflight tests (E8 `--overhead` checks power).
+- N21 follow-up (30 Nov, Che Hui's decision): Shireen's four root helper scripts moved to
+  `base/tools/` (`git mv`, history kept). Only their run instruction changed (now
+  `python base/tools/<name>.py`, still from the repo root, so their relative paths `docker/.env`
+  and `base/data/...` keep working). README layout and `base/README.md` updated; the docs that name
+  them (`docs/data.md`, `docs/baseline_run_conditions.md`, frozen `docs/prereg.md`) use file names
+  only and stay correct. Check: `python base/tools/find_values.py` gives select_test3 rows
+  364 / 639 / 1,955 as in `docs/data.md`. Suite 156 passed, 1 skipped. **Tell Shireen** (her files).

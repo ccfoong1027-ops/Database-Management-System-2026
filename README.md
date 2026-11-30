@@ -34,6 +34,8 @@ See [NOTICE.md](NOTICE.md) for attribution and the changes we made.
 docker/            compose.yaml (all database services), .env.example, switch.ps1
 base/              base-article reproduction (Shireen): generator, benchmark, connect module (BR04)
   common/connect.py    shared connection helpers, used by both parts
+  tools/               helper scripts (docs/data.md): add_dims.py, category_mismatch.py,
+                       find_values.py, query_check.py; run from the repo root
 new/               enhancement (Che Hui), every folder has its own README
   design/              PG-tuned and Mongo-optimised designs, index SQL/JS, validator, E7/E8 case lists
   migrate/             PostgreSQL -> Mongo-optimised migration
@@ -44,8 +46,6 @@ new/               enhancement (Che Hui), every folder has its own README
 results/           raw/ (never edited), processed/, figures/, plans/  -> results/README.md
 docs/              prereg.md, environment.md, data.md, lab_notebook.md, ...
 scripts/           smoke.py (connection check), verify_restore.py (restored data counts)
-add_dims.py, category_mismatch.py, find_values.py, query_check.py
-                   Shireen's base-reproduction helper scripts (docs/data.md)
 ```
 
 ## 1. Requirements

@@ -1,6 +1,6 @@
 """
 Change 7: per-stage sizes for countries, cities, streets, brands, categories (article Table 2).
-Run from the repo root:  python add_dims.py
+Run from the repo root:  python base/tools/add_dims.py
 Edits base/data/generate_data_v6_seeded.py in place (makes a .bak copy first). Safe to run once.
 """
 import re, shutil, sys
