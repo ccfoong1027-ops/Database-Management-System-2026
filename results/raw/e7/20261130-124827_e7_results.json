@@ -1,0 +1,922 @@
+[
+ {
+  "case": "I01",
+  "rule": "foreign key",
+  "write": "order for a customer that does not exist",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"customerorder\" violates foreign key constraint \"customerorder_customerid_fkey\""
+ },
+ {
+  "case": "I01",
+  "rule": "foreign key",
+  "write": "order for a customer that does not exist",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"customerorder\" violates foreign key constraint \"customerorder_customerid_fkey\""
+ },
+ {
+  "case": "I01",
+  "rule": "foreign key",
+  "write": "order for a customer that does not exist",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I01",
+  "rule": "foreign key",
+  "write": "order for a customer that does not exist",
+  "config": "mongo_opt",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I02",
+  "rule": "foreign key",
+  "write": "order item for a product that does not exist",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"orderitem\" violates foreign key constraint \"orderitem_productid_fkey\""
+ },
+ {
+  "case": "I02",
+  "rule": "foreign key",
+  "write": "order item for a product that does not exist",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"orderitem\" violates foreign key constraint \"orderitem_productid_fkey\""
+ },
+ {
+  "case": "I02",
+  "rule": "foreign key",
+  "write": "order item for a product that does not exist",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I02",
+  "rule": "foreign key",
+  "write": "order item for a product that does not exist",
+  "config": "mongo_opt",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I03",
+  "rule": "foreign key",
+  "write": "review of a product that does not exist",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"review\" violates foreign key constraint \"review_productid_fkey\""
+ },
+ {
+  "case": "I03",
+  "rule": "foreign key",
+  "write": "review of a product that does not exist",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"review\" violates foreign key constraint \"review_productid_fkey\""
+ },
+ {
+  "case": "I03",
+  "rule": "foreign key",
+  "write": "review of a product that does not exist",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I03",
+  "rule": "foreign key",
+  "write": "review of a product that does not exist",
+  "config": "mongo_opt",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I04",
+  "rule": "foreign key",
+  "write": "delete a customer who has orders",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: update or delete on table \"customer\" violates foreign key constraint \"review_customerid_fkey\" on table \"review\""
+ },
+ {
+  "case": "I04",
+  "rule": "foreign key",
+  "write": "delete a customer who has orders",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: update or delete on table \"customer\" violates foreign key constraint \"review_customerid_fkey\" on table \"review\""
+ },
+ {
+  "case": "I04",
+  "rule": "foreign key",
+  "write": "delete a customer who has orders",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": "5 orders now reference a deleted customer"
+ },
+ {
+  "case": "I04",
+  "rule": "foreign key",
+  "write": "delete a customer who has orders",
+  "config": "mongo_opt",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": "5 orders now reference a deleted customer"
+ },
+ {
+  "case": "I05",
+  "rule": "foreign key",
+  "write": "delete a product that appears in orders",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: update or delete on table \"product\" violates foreign key constraint \"review_productid_fkey\" on table \"review\""
+ },
+ {
+  "case": "I05",
+  "rule": "foreign key",
+  "write": "delete a product that appears in orders",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: update or delete on table \"product\" violates foreign key constraint \"review_productid_fkey\" on table \"review\""
+ },
+ {
+  "case": "I05",
+  "rule": "foreign key",
+  "write": "delete a product that appears in orders",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": "13 orders now reference a deleted product"
+ },
+ {
+  "case": "I05",
+  "rule": "foreign key",
+  "write": "delete a product that appears in orders",
+  "config": "mongo_opt",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": "13 orders now reference a deleted product"
+ },
+ {
+  "case": "I06",
+  "rule": "NOT NULL / required",
+  "write": "customer without an email",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "NotNullViolation: null value in column \"email\" of relation \"customer\" violates not-null constraint"
+ },
+ {
+  "case": "I06",
+  "rule": "NOT NULL / required",
+  "write": "customer without an email",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "NotNullViolation: null value in column \"email\" of relation \"customer\" violates not-null constraint"
+ },
+ {
+  "case": "I06",
+  "rule": "NOT NULL / required",
+  "write": "customer without an email",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I06",
+  "rule": "NOT NULL / required",
+  "write": "customer without an email",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000006, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I07",
+  "rule": "NOT NULL / required",
+  "write": "product without a price",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "NotNullViolation: null value in column \"price\" of relation \"product\" violates not-null constraint"
+ },
+ {
+  "case": "I07",
+  "rule": "NOT NULL / required",
+  "write": "product without a price",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "NotNullViolation: null value in column \"price\" of relation \"product\" violates not-null constraint"
+ },
+ {
+  "case": "I07",
+  "rule": "NOT NULL / required",
+  "write": "product without a price",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I07",
+  "rule": "NOT NULL / required",
+  "write": "product without a price",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000007, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I08",
+  "rule": "NOT NULL / required",
+  "write": "order item without a quantity",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "NotNullViolation: null value in column \"quantity\" of relation \"orderitem\" violates not-null constraint"
+ },
+ {
+  "case": "I08",
+  "rule": "NOT NULL / required",
+  "write": "order item without a quantity",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "NotNullViolation: null value in column \"quantity\" of relation \"orderitem\" violates not-null constraint"
+ },
+ {
+  "case": "I08",
+  "rule": "NOT NULL / required",
+  "write": "order item without a quantity",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I08",
+  "rule": "NOT NULL / required",
+  "write": "order item without a quantity",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000008, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I09",
+  "rule": "type",
+  "write": "product price given as text 'abc'",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "InvalidTextRepresentation: invalid input syntax for type numeric: \"abc\""
+ },
+ {
+  "case": "I09",
+  "rule": "type",
+  "write": "product price given as text 'abc'",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "InvalidTextRepresentation: invalid input syntax for type numeric: \"abc\""
+ },
+ {
+  "case": "I09",
+  "rule": "type",
+  "write": "product price given as text 'abc'",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I09",
+  "rule": "type",
+  "write": "product price given as text 'abc'",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000009, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I10",
+  "rule": "type",
+  "write": "order date given as text 'not a date'",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "InvalidDatetimeFormat: invalid input syntax for type timestamp: \"not a date\""
+ },
+ {
+  "case": "I10",
+  "rule": "type",
+  "write": "order date given as text 'not a date'",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "InvalidDatetimeFormat: invalid input syntax for type timestamp: \"not a date\""
+ },
+ {
+  "case": "I10",
+  "rule": "type",
+  "write": "order date given as text 'not a date'",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I10",
+  "rule": "type",
+  "write": "order date given as text 'not a date'",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000010, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I11",
+  "rule": "type",
+  "write": "product stock 2.5 (integer column)",
+  "config": "pg_default",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": "stored stock = 3"
+ },
+ {
+  "case": "I11",
+  "rule": "type",
+  "write": "product stock 2.5 (integer column)",
+  "config": "pg_tuned",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": "stored stock = 3"
+ },
+ {
+  "case": "I11",
+  "rule": "type",
+  "write": "product stock 2.5 (integer column)",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": "stored stock = 2.5"
+ },
+ {
+  "case": "I11",
+  "rule": "type",
+  "write": "product stock 2.5 (integer column)",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000011, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I12",
+  "rule": "CHECK / range",
+  "write": "review rating 6",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "CheckViolation: new row for relation \"review\" violates check constraint \"review_rating_check\""
+ },
+ {
+  "case": "I12",
+  "rule": "CHECK / range",
+  "write": "review rating 6",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "CheckViolation: new row for relation \"review\" violates check constraint \"review_rating_check\""
+ },
+ {
+  "case": "I12",
+  "rule": "CHECK / range",
+  "write": "review rating 6",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I12",
+  "rule": "CHECK / range",
+  "write": "review rating 6",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000012, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I13",
+  "rule": "CHECK / range",
+  "write": "review rating 0",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "CheckViolation: new row for relation \"review\" violates check constraint \"review_rating_check\""
+ },
+ {
+  "case": "I13",
+  "rule": "CHECK / range",
+  "write": "review rating 0",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "CheckViolation: new row for relation \"review\" violates check constraint \"review_rating_check\""
+ },
+ {
+  "case": "I13",
+  "rule": "CHECK / range",
+  "write": "review rating 0",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I13",
+  "rule": "CHECK / range",
+  "write": "review rating 0",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000013, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I14",
+  "rule": "range (no rule)",
+  "write": "product price -5",
+  "config": "pg_default",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I14",
+  "rule": "range (no rule)",
+  "write": "product price -5",
+  "config": "pg_tuned",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I14",
+  "rule": "range (no rule)",
+  "write": "product price -5",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I14",
+  "rule": "range (no rule)",
+  "write": "product price -5",
+  "config": "mongo_opt",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I15",
+  "rule": "range (no rule)",
+  "write": "product stock -1",
+  "config": "pg_default",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I15",
+  "rule": "range (no rule)",
+  "write": "product stock -1",
+  "config": "pg_tuned",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I15",
+  "rule": "range (no rule)",
+  "write": "product stock -1",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I15",
+  "rule": "range (no rule)",
+  "write": "product stock -1",
+  "config": "mongo_opt",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I16",
+  "rule": "range (no rule)",
+  "write": "order item quantity 0",
+  "config": "pg_default",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I16",
+  "rule": "range (no rule)",
+  "write": "order item quantity 0",
+  "config": "pg_tuned",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I16",
+  "rule": "range (no rule)",
+  "write": "order item quantity 0",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I16",
+  "rule": "range (no rule)",
+  "write": "order item quantity 0",
+  "config": "mongo_opt",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I17",
+  "rule": "enumeration",
+  "write": "order with an unknown payment method",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"customerorder\" violates foreign key constraint \"customerorder_paymentmethodid_fkey\""
+ },
+ {
+  "case": "I17",
+  "rule": "enumeration",
+  "write": "order with an unknown payment method",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"customerorder\" violates foreign key constraint \"customerorder_paymentmethodid_fkey\""
+ },
+ {
+  "case": "I17",
+  "rule": "enumeration",
+  "write": "order with an unknown payment method",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I17",
+  "rule": "enumeration",
+  "write": "order with an unknown payment method",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000017, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I18",
+  "rule": "enumeration",
+  "write": "order with an unknown status",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"customerorder\" violates foreign key constraint \"customerorder_statusid_fkey\""
+ },
+ {
+  "case": "I18",
+  "rule": "enumeration",
+  "write": "order with an unknown status",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "ForeignKeyViolation: insert or update on table \"customerorder\" violates foreign key constraint \"customerorder_statusid_fkey\""
+ },
+ {
+  "case": "I18",
+  "rule": "enumeration",
+  "write": "order with an unknown status",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I18",
+  "rule": "enumeration",
+  "write": "order with an unknown status",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000018, 'details': {'operatorName': '$jsonSchema', 'schema"
+ },
+ {
+  "case": "I19",
+  "rule": "uniqueness",
+  "write": "customer with an email that already exists",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "UniqueViolation: duplicate key value violates unique constraint \"customer_email_key\""
+ },
+ {
+  "case": "I19",
+  "rule": "uniqueness",
+  "write": "customer with an email that already exists",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "UniqueViolation: duplicate key value violates unique constraint \"customer_email_key\""
+ },
+ {
+  "case": "I19",
+  "rule": "uniqueness",
+  "write": "customer with an email that already exists",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I19",
+  "rule": "uniqueness",
+  "write": "customer with an email that already exists",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.customers index: ux_email dup key: { email: \"erin98@example.org\" }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error "
+ },
+ {
+  "case": "I20",
+  "rule": "uniqueness",
+  "write": "product with an existing product ID",
+  "config": "pg_default",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "UniqueViolation: duplicate key value violates unique constraint \"product_pkey\""
+ },
+ {
+  "case": "I20",
+  "rule": "uniqueness",
+  "write": "product with an existing product ID",
+  "config": "pg_tuned",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "UniqueViolation: duplicate key value violates unique constraint \"product_pkey\""
+ },
+ {
+  "case": "I20",
+  "rule": "uniqueness",
+  "write": "product with an existing product ID",
+  "config": "mongo_base",
+  "predicted": "accepted",
+  "outcome": "accepted",
+  "as_predicted": true,
+  "detail": ""
+ },
+ {
+  "case": "I20",
+  "rule": "uniqueness",
+  "write": "product with an existing product ID",
+  "config": "mongo_opt",
+  "predicted": "rejected",
+  "outcome": "rejected",
+  "as_predicted": true,
+  "detail": "DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.products index: _id_ dup key: { _id: 6872 }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: ecom_e7_s1_"
+ },
+ {
+  "case": "I21",
+  "rule": "atomicity",
+  "write": "order, then a failing second write, in one transaction",
+  "config": "pg_default",
+  "predicted": "rolled_back",
+  "outcome": "rolled_back",
+  "as_predicted": true,
+  "detail": "second write: UniqueViolation: duplicate key value violates unique constraint \"orderitem_pkey\""
+ },
+ {
+  "case": "I21",
+  "rule": "atomicity",
+  "write": "order, then a failing second write, in one transaction",
+  "config": "pg_tuned",
+  "predicted": "rolled_back",
+  "outcome": "rolled_back",
+  "as_predicted": true,
+  "detail": "second write: UniqueViolation: duplicate key value violates unique constraint \"orderitem_pkey\""
+ },
+ {
+  "case": "I21",
+  "rule": "atomicity",
+  "write": "order, then a failing second write, in one transaction",
+  "config": "mongo_base",
+  "predicted": "rolled_back",
+  "outcome": "rolled_back",
+  "as_predicted": true,
+  "detail": "second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1.products index: _id_ dup key: { _id: ObjectId('6b0b7a8ea8259248d180f584') }, full error: {'index': 0, 'code': 11000, 'errmsg': \"E11000 duplicate key e"
+ },
+ {
+  "case": "I21",
+  "rule": "atomicity",
+  "write": "order, then a failing second write, in one transaction",
+  "config": "mongo_opt",
+  "predicted": "rolled_back",
+  "outcome": "rolled_back",
+  "as_predicted": true,
+  "detail": "second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.products index: _id_ dup key: { _id: 6872 }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: ecom_e7_s1_"
+ },
+ {
+  "case": "I22",
+  "rule": "atomicity",
+  "write": "the same two writes without a transaction",
+  "config": "pg_default",
+  "predicted": "partial",
+  "outcome": "partial",
+  "as_predicted": true,
+  "detail": "second write: UniqueViolation: duplicate key value violates unique constraint \"orderitem_pkey\""
+ },
+ {
+  "case": "I22",
+  "rule": "atomicity",
+  "write": "the same two writes without a transaction",
+  "config": "pg_tuned",
+  "predicted": "partial",
+  "outcome": "partial",
+  "as_predicted": true,
+  "detail": "second write: UniqueViolation: duplicate key value violates unique constraint \"orderitem_pkey\""
+ },
+ {
+  "case": "I22",
+  "rule": "atomicity",
+  "write": "the same two writes without a transaction",
+  "config": "mongo_base",
+  "predicted": "partial",
+  "outcome": "partial",
+  "as_predicted": true,
+  "detail": "second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1.products index: _id_ dup key: { _id: ObjectId('6b0b7a8ea8259248d180f584') }, full error: {'index': 0, 'code': 11000, 'errmsg': \"E11000 duplicate key e"
+ },
+ {
+  "case": "I22",
+  "rule": "atomicity",
+  "write": "the same two writes without a transaction",
+  "config": "mongo_opt",
+  "predicted": "partial",
+  "outcome": "partial",
+  "as_predicted": true,
+  "detail": "second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.products index: _id_ dup key: { _id: 6872 }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: ecom_e7_s1_"
+ },
+ {
+  "case": "I23",
+  "rule": "staleness",
+  "write": "a customer moves to another country; do their orders report it?",
+  "config": "pg_default",
+  "predicted": "consistent",
+  "outcome": "consistent",
+  "as_predicted": true,
+  "detail": "0 of 2 orders show the old country"
+ },
+ {
+  "case": "I23",
+  "rule": "staleness",
+  "write": "a customer moves to another country; do their orders report it?",
+  "config": "pg_tuned",
+  "predicted": "consistent",
+  "outcome": "consistent",
+  "as_predicted": true,
+  "detail": "0 of 2 orders show the old country"
+ },
+ {
+  "case": "I23",
+  "rule": "staleness",
+  "write": "a customer moves to another country; do their orders report it?",
+  "config": "mongo_base",
+  "predicted": "consistent",
+  "outcome": "consistent",
+  "as_predicted": true,
+  "detail": "0 of 2 orders show the old country"
+ },
+ {
+  "case": "I23",
+  "rule": "staleness",
+  "write": "a customer moves to another country; do their orders report it?",
+  "config": "mongo_opt",
+  "predicted": "stale",
+  "outcome": "stale",
+  "as_predicted": true,
+  "detail": "2 of 2 orders show the old country"
+ }
+]

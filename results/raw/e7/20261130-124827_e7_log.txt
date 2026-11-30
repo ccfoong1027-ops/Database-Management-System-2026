@@ -1,0 +1,101 @@
+2026-11-30T12:48:27Z E7 start: 23 cases x 4 configurations, on Stage I copies
+2026-11-30T12:48:33Z service pg-tuned healthy
+2026-11-30T12:48:34Z PostgreSQL copy e7_s1_default from ecom_s1
+2026-11-30T12:48:34Z PostgreSQL copy e7_s1_tuned from ecom_s1_tuned
+2026-11-30T12:48:40Z service mongo-rs healthy
+2026-11-30T12:48:41Z MongoDB copy ecom_e7_s1 from ecom_s1
+2026-11-30T12:48:42Z MongoDB copy ecom_e7_s1_opt from ecom_s1_opt
+2026-11-30T12:48:42Z Mongo-optimised copy: validator on customers, products, orders, reviews (all existing documents pass), unique index on customers.email
+2026-11-30T12:48:42Z I01 pg_default predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "customerorder" violates foreign key constraint "customerorder_
+2026-11-30T12:48:42Z I01 pg_tuned   predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "customerorder" violates foreign key constraint "customerorder_
+2026-11-30T12:48:42Z I01 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I01 mongo_opt  predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I02 pg_default predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "orderitem" violates foreign key constraint "orderitem_producti
+2026-11-30T12:48:42Z I02 pg_tuned   predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "orderitem" violates foreign key constraint "orderitem_producti
+2026-11-30T12:48:42Z I02 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I02 mongo_opt  predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I03 pg_default predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "review" violates foreign key constraint "review_productid_fkey
+2026-11-30T12:48:42Z I03 pg_tuned   predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "review" violates foreign key constraint "review_productid_fkey
+2026-11-30T12:48:42Z I03 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I03 mongo_opt  predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I04 pg_default predicted rejected    got rejected    OK  ForeignKeyViolation: update or delete on table "customer" violates foreign key constraint "review_customerid_f
+2026-11-30T12:48:42Z I04 pg_tuned   predicted rejected    got rejected    OK  ForeignKeyViolation: update or delete on table "customer" violates foreign key constraint "review_customerid_f
+2026-11-30T12:48:42Z I04 mongo_base predicted accepted    got accepted    OK  5 orders now reference a deleted customer
+2026-11-30T12:48:42Z I04 mongo_opt  predicted accepted    got accepted    OK  5 orders now reference a deleted customer
+2026-11-30T12:48:42Z I05 pg_default predicted rejected    got rejected    OK  ForeignKeyViolation: update or delete on table "product" violates foreign key constraint "review_productid_fke
+2026-11-30T12:48:42Z I05 pg_tuned   predicted rejected    got rejected    OK  ForeignKeyViolation: update or delete on table "product" violates foreign key constraint "review_productid_fke
+2026-11-30T12:48:42Z I05 mongo_base predicted accepted    got accepted    OK  13 orders now reference a deleted product
+2026-11-30T12:48:42Z I05 mongo_opt  predicted accepted    got accepted    OK  13 orders now reference a deleted product
+2026-11-30T12:48:42Z I06 pg_default predicted rejected    got rejected    OK  NotNullViolation: null value in column "email" of relation "customer" violates not-null constraint
+2026-11-30T12:48:42Z I06 pg_tuned   predicted rejected    got rejected    OK  NotNullViolation: null value in column "email" of relation "customer" violates not-null constraint
+2026-11-30T12:48:42Z I06 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I06 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I07 pg_default predicted rejected    got rejected    OK  NotNullViolation: null value in column "price" of relation "product" violates not-null constraint
+2026-11-30T12:48:42Z I07 pg_tuned   predicted rejected    got rejected    OK  NotNullViolation: null value in column "price" of relation "product" violates not-null constraint
+2026-11-30T12:48:42Z I07 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I07 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I08 pg_default predicted rejected    got rejected    OK  NotNullViolation: null value in column "quantity" of relation "orderitem" violates not-null constraint
+2026-11-30T12:48:42Z I08 pg_tuned   predicted rejected    got rejected    OK  NotNullViolation: null value in column "quantity" of relation "orderitem" violates not-null constraint
+2026-11-30T12:48:42Z I08 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I08 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I09 pg_default predicted rejected    got rejected    OK  InvalidTextRepresentation: invalid input syntax for type numeric: "abc"
+2026-11-30T12:48:42Z I09 pg_tuned   predicted rejected    got rejected    OK  InvalidTextRepresentation: invalid input syntax for type numeric: "abc"
+2026-11-30T12:48:42Z I09 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I09 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I10 pg_default predicted rejected    got rejected    OK  InvalidDatetimeFormat: invalid input syntax for type timestamp: "not a date"
+2026-11-30T12:48:42Z I10 pg_tuned   predicted rejected    got rejected    OK  InvalidDatetimeFormat: invalid input syntax for type timestamp: "not a date"
+2026-11-30T12:48:42Z I10 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I10 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I11 pg_default predicted accepted    got accepted    OK  stored stock = 3
+2026-11-30T12:48:42Z I11 pg_tuned   predicted accepted    got accepted    OK  stored stock = 3
+2026-11-30T12:48:42Z I11 mongo_base predicted accepted    got accepted    OK  stored stock = 2.5
+2026-11-30T12:48:42Z I11 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I12 pg_default predicted rejected    got rejected    OK  CheckViolation: new row for relation "review" violates check constraint "review_rating_check"
+2026-11-30T12:48:42Z I12 pg_tuned   predicted rejected    got rejected    OK  CheckViolation: new row for relation "review" violates check constraint "review_rating_check"
+2026-11-30T12:48:42Z I12 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I12 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I13 pg_default predicted rejected    got rejected    OK  CheckViolation: new row for relation "review" violates check constraint "review_rating_check"
+2026-11-30T12:48:42Z I13 pg_tuned   predicted rejected    got rejected    OK  CheckViolation: new row for relation "review" violates check constraint "review_rating_check"
+2026-11-30T12:48:42Z I13 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I13 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I14 pg_default predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I14 pg_tuned   predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I14 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I14 mongo_opt  predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I15 pg_default predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I15 pg_tuned   predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I15 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I15 mongo_opt  predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I16 pg_default predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I16 pg_tuned   predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I16 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I16 mongo_opt  predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I17 pg_default predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "customerorder" violates foreign key constraint "customerorder_
+2026-11-30T12:48:42Z I17 pg_tuned   predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "customerorder" violates foreign key constraint "customerorder_
+2026-11-30T12:48:42Z I17 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I17 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I18 pg_default predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "customerorder" violates foreign key constraint "customerorder_
+2026-11-30T12:48:42Z I18 pg_tuned   predicted rejected    got rejected    OK  ForeignKeyViolation: insert or update on table "customerorder" violates foreign key constraint "customerorder_
+2026-11-30T12:48:42Z I18 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I18 mongo_opt  predicted rejected    got rejected    OK  WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed valid
+2026-11-30T12:48:42Z I19 pg_default predicted rejected    got rejected    OK  UniqueViolation: duplicate key value violates unique constraint "customer_email_key"
+2026-11-30T12:48:42Z I19 pg_tuned   predicted rejected    got rejected    OK  UniqueViolation: duplicate key value violates unique constraint "customer_email_key"
+2026-11-30T12:48:42Z I19 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I19 mongo_opt  predicted rejected    got rejected    OK  DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.customers index: ux_email dup key: { 
+2026-11-30T12:48:42Z I20 pg_default predicted rejected    got rejected    OK  UniqueViolation: duplicate key value violates unique constraint "product_pkey"
+2026-11-30T12:48:42Z I20 pg_tuned   predicted rejected    got rejected    OK  UniqueViolation: duplicate key value violates unique constraint "product_pkey"
+2026-11-30T12:48:42Z I20 mongo_base predicted accepted    got accepted    OK  
+2026-11-30T12:48:42Z I20 mongo_opt  predicted rejected    got rejected    OK  DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.products index: _id_ dup key: { _id: 
+2026-11-30T12:48:42Z I21 pg_default predicted rolled_back got rolled_back OK  second write: UniqueViolation: duplicate key value violates unique constraint "orderitem_pkey"
+2026-11-30T12:48:42Z I21 pg_tuned   predicted rolled_back got rolled_back OK  second write: UniqueViolation: duplicate key value violates unique constraint "orderitem_pkey"
+2026-11-30T12:48:42Z I21 mongo_base predicted rolled_back got rolled_back OK  second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1.products index: _id_ dup ke
+2026-11-30T12:48:42Z I21 mongo_opt  predicted rolled_back got rolled_back OK  second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.products index: _id_ du
+2026-11-30T12:48:42Z I22 pg_default predicted partial     got partial     OK  second write: UniqueViolation: duplicate key value violates unique constraint "orderitem_pkey"
+2026-11-30T12:48:42Z I22 pg_tuned   predicted partial     got partial     OK  second write: UniqueViolation: duplicate key value violates unique constraint "orderitem_pkey"
+2026-11-30T12:48:42Z I22 mongo_base predicted partial     got partial     OK  second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1.products index: _id_ dup ke
+2026-11-30T12:48:42Z I22 mongo_opt  predicted partial     got partial     OK  second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.products index: _id_ du
+2026-11-30T12:48:42Z I23 pg_default predicted consistent  got consistent  OK  0 of 2 orders show the old country
+2026-11-30T12:48:42Z I23 pg_tuned   predicted consistent  got consistent  OK  0 of 2 orders show the old country
+2026-11-30T12:48:42Z I23 mongo_base predicted consistent  got consistent  OK  0 of 2 orders show the old country
+2026-11-30T12:48:42Z I23 mongo_opt  predicted stale       got stale       OK  2 of 2 orders show the old country
+2026-11-30T12:48:42Z E7 finished: 92 of 92 outcomes as predicted (results\processed\integrity_e7.csv)

@@ -13,7 +13,8 @@ Every test runs on **throw-away copies of the Stage I databases**, never on the 
   index on ``customers.email``), on ``mongo-rs`` (transactions need the replica set).
 The copies are dropped and made again at the start of every run.
 
-Outcomes: ``rejected`` (the database refused the write), ``accepted`` (stored; read back),
+Outcomes: ``rejected`` (the database refused the write), ``accepted`` (committed without
+error; I04, I05 and I11 also read back what was stored),
 ``rolled_back`` / ``partial`` (atomicity cases: is the first write still there after the second
 failed?), ``consistent`` / ``stale`` (after a customer moves country: do order queries report the
 new country?).

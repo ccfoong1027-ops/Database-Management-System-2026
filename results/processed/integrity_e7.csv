@@ -1,0 +1,93 @@
+case,rule,write,config,predicted,outcome,as_predicted,detail
+I01,foreign key,order for a customer that does not exist,pg_default,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""customerorder"" violates foreign key constraint ""customerorder_customerid_fkey"""
+I01,foreign key,order for a customer that does not exist,pg_tuned,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""customerorder"" violates foreign key constraint ""customerorder_customerid_fkey"""
+I01,foreign key,order for a customer that does not exist,mongo_base,accepted,accepted,True,
+I01,foreign key,order for a customer that does not exist,mongo_opt,accepted,accepted,True,
+I02,foreign key,order item for a product that does not exist,pg_default,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""orderitem"" violates foreign key constraint ""orderitem_productid_fkey"""
+I02,foreign key,order item for a product that does not exist,pg_tuned,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""orderitem"" violates foreign key constraint ""orderitem_productid_fkey"""
+I02,foreign key,order item for a product that does not exist,mongo_base,accepted,accepted,True,
+I02,foreign key,order item for a product that does not exist,mongo_opt,accepted,accepted,True,
+I03,foreign key,review of a product that does not exist,pg_default,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""review"" violates foreign key constraint ""review_productid_fkey"""
+I03,foreign key,review of a product that does not exist,pg_tuned,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""review"" violates foreign key constraint ""review_productid_fkey"""
+I03,foreign key,review of a product that does not exist,mongo_base,accepted,accepted,True,
+I03,foreign key,review of a product that does not exist,mongo_opt,accepted,accepted,True,
+I04,foreign key,delete a customer who has orders,pg_default,rejected,rejected,True,"ForeignKeyViolation: update or delete on table ""customer"" violates foreign key constraint ""review_customerid_fkey"" on table ""review"""
+I04,foreign key,delete a customer who has orders,pg_tuned,rejected,rejected,True,"ForeignKeyViolation: update or delete on table ""customer"" violates foreign key constraint ""review_customerid_fkey"" on table ""review"""
+I04,foreign key,delete a customer who has orders,mongo_base,accepted,accepted,True,5 orders now reference a deleted customer
+I04,foreign key,delete a customer who has orders,mongo_opt,accepted,accepted,True,5 orders now reference a deleted customer
+I05,foreign key,delete a product that appears in orders,pg_default,rejected,rejected,True,"ForeignKeyViolation: update or delete on table ""product"" violates foreign key constraint ""review_productid_fkey"" on table ""review"""
+I05,foreign key,delete a product that appears in orders,pg_tuned,rejected,rejected,True,"ForeignKeyViolation: update or delete on table ""product"" violates foreign key constraint ""review_productid_fkey"" on table ""review"""
+I05,foreign key,delete a product that appears in orders,mongo_base,accepted,accepted,True,13 orders now reference a deleted product
+I05,foreign key,delete a product that appears in orders,mongo_opt,accepted,accepted,True,13 orders now reference a deleted product
+I06,NOT NULL / required,customer without an email,pg_default,rejected,rejected,True,"NotNullViolation: null value in column ""email"" of relation ""customer"" violates not-null constraint"
+I06,NOT NULL / required,customer without an email,pg_tuned,rejected,rejected,True,"NotNullViolation: null value in column ""email"" of relation ""customer"" violates not-null constraint"
+I06,NOT NULL / required,customer without an email,mongo_base,accepted,accepted,True,
+I06,NOT NULL / required,customer without an email,mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000006, 'details': {'operatorName': '$jsonSchema', 'schema"
+I07,NOT NULL / required,product without a price,pg_default,rejected,rejected,True,"NotNullViolation: null value in column ""price"" of relation ""product"" violates not-null constraint"
+I07,NOT NULL / required,product without a price,pg_tuned,rejected,rejected,True,"NotNullViolation: null value in column ""price"" of relation ""product"" violates not-null constraint"
+I07,NOT NULL / required,product without a price,mongo_base,accepted,accepted,True,
+I07,NOT NULL / required,product without a price,mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000007, 'details': {'operatorName': '$jsonSchema', 'schema"
+I08,NOT NULL / required,order item without a quantity,pg_default,rejected,rejected,True,"NotNullViolation: null value in column ""quantity"" of relation ""orderitem"" violates not-null constraint"
+I08,NOT NULL / required,order item without a quantity,pg_tuned,rejected,rejected,True,"NotNullViolation: null value in column ""quantity"" of relation ""orderitem"" violates not-null constraint"
+I08,NOT NULL / required,order item without a quantity,mongo_base,accepted,accepted,True,
+I08,NOT NULL / required,order item without a quantity,mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000008, 'details': {'operatorName': '$jsonSchema', 'schema"
+I09,type,product price given as text 'abc',pg_default,rejected,rejected,True,"InvalidTextRepresentation: invalid input syntax for type numeric: ""abc"""
+I09,type,product price given as text 'abc',pg_tuned,rejected,rejected,True,"InvalidTextRepresentation: invalid input syntax for type numeric: ""abc"""
+I09,type,product price given as text 'abc',mongo_base,accepted,accepted,True,
+I09,type,product price given as text 'abc',mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000009, 'details': {'operatorName': '$jsonSchema', 'schema"
+I10,type,order date given as text 'not a date',pg_default,rejected,rejected,True,"InvalidDatetimeFormat: invalid input syntax for type timestamp: ""not a date"""
+I10,type,order date given as text 'not a date',pg_tuned,rejected,rejected,True,"InvalidDatetimeFormat: invalid input syntax for type timestamp: ""not a date"""
+I10,type,order date given as text 'not a date',mongo_base,accepted,accepted,True,
+I10,type,order date given as text 'not a date',mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000010, 'details': {'operatorName': '$jsonSchema', 'schema"
+I11,type,product stock 2.5 (integer column),pg_default,accepted,accepted,True,stored stock = 3
+I11,type,product stock 2.5 (integer column),pg_tuned,accepted,accepted,True,stored stock = 3
+I11,type,product stock 2.5 (integer column),mongo_base,accepted,accepted,True,stored stock = 2.5
+I11,type,product stock 2.5 (integer column),mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000011, 'details': {'operatorName': '$jsonSchema', 'schema"
+I12,CHECK / range,review rating 6,pg_default,rejected,rejected,True,"CheckViolation: new row for relation ""review"" violates check constraint ""review_rating_check"""
+I12,CHECK / range,review rating 6,pg_tuned,rejected,rejected,True,"CheckViolation: new row for relation ""review"" violates check constraint ""review_rating_check"""
+I12,CHECK / range,review rating 6,mongo_base,accepted,accepted,True,
+I12,CHECK / range,review rating 6,mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000012, 'details': {'operatorName': '$jsonSchema', 'schema"
+I13,CHECK / range,review rating 0,pg_default,rejected,rejected,True,"CheckViolation: new row for relation ""review"" violates check constraint ""review_rating_check"""
+I13,CHECK / range,review rating 0,pg_tuned,rejected,rejected,True,"CheckViolation: new row for relation ""review"" violates check constraint ""review_rating_check"""
+I13,CHECK / range,review rating 0,mongo_base,accepted,accepted,True,
+I13,CHECK / range,review rating 0,mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000013, 'details': {'operatorName': '$jsonSchema', 'schema"
+I14,range (no rule),product price -5,pg_default,accepted,accepted,True,
+I14,range (no rule),product price -5,pg_tuned,accepted,accepted,True,
+I14,range (no rule),product price -5,mongo_base,accepted,accepted,True,
+I14,range (no rule),product price -5,mongo_opt,accepted,accepted,True,
+I15,range (no rule),product stock -1,pg_default,accepted,accepted,True,
+I15,range (no rule),product stock -1,pg_tuned,accepted,accepted,True,
+I15,range (no rule),product stock -1,mongo_base,accepted,accepted,True,
+I15,range (no rule),product stock -1,mongo_opt,accepted,accepted,True,
+I16,range (no rule),order item quantity 0,pg_default,accepted,accepted,True,
+I16,range (no rule),order item quantity 0,pg_tuned,accepted,accepted,True,
+I16,range (no rule),order item quantity 0,mongo_base,accepted,accepted,True,
+I16,range (no rule),order item quantity 0,mongo_opt,accepted,accepted,True,
+I17,enumeration,order with an unknown payment method,pg_default,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""customerorder"" violates foreign key constraint ""customerorder_paymentmethodid_fkey"""
+I17,enumeration,order with an unknown payment method,pg_tuned,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""customerorder"" violates foreign key constraint ""customerorder_paymentmethodid_fkey"""
+I17,enumeration,order with an unknown payment method,mongo_base,accepted,accepted,True,
+I17,enumeration,order with an unknown payment method,mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000017, 'details': {'operatorName': '$jsonSchema', 'schema"
+I18,enumeration,order with an unknown status,pg_default,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""customerorder"" violates foreign key constraint ""customerorder_statusid_fkey"""
+I18,enumeration,order with an unknown status,pg_tuned,rejected,rejected,True,"ForeignKeyViolation: insert or update on table ""customerorder"" violates foreign key constraint ""customerorder_statusid_fkey"""
+I18,enumeration,order with an unknown status,mongo_base,accepted,accepted,True,
+I18,enumeration,order with an unknown status,mongo_opt,rejected,rejected,True,"WriteError: Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 900000018, 'details': {'operatorName': '$jsonSchema', 'schema"
+I19,uniqueness,customer with an email that already exists,pg_default,rejected,rejected,True,"UniqueViolation: duplicate key value violates unique constraint ""customer_email_key"""
+I19,uniqueness,customer with an email that already exists,pg_tuned,rejected,rejected,True,"UniqueViolation: duplicate key value violates unique constraint ""customer_email_key"""
+I19,uniqueness,customer with an email that already exists,mongo_base,accepted,accepted,True,
+I19,uniqueness,customer with an email that already exists,mongo_opt,rejected,rejected,True,"DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.customers index: ux_email dup key: { email: ""erin98@example.org"" }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error "
+I20,uniqueness,product with an existing product ID,pg_default,rejected,rejected,True,"UniqueViolation: duplicate key value violates unique constraint ""product_pkey"""
+I20,uniqueness,product with an existing product ID,pg_tuned,rejected,rejected,True,"UniqueViolation: duplicate key value violates unique constraint ""product_pkey"""
+I20,uniqueness,product with an existing product ID,mongo_base,accepted,accepted,True,
+I20,uniqueness,product with an existing product ID,mongo_opt,rejected,rejected,True,"DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.products index: _id_ dup key: { _id: 6872 }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: ecom_e7_s1_"
+I21,atomicity,"order, then a failing second write, in one transaction",pg_default,rolled_back,rolled_back,True,"second write: UniqueViolation: duplicate key value violates unique constraint ""orderitem_pkey"""
+I21,atomicity,"order, then a failing second write, in one transaction",pg_tuned,rolled_back,rolled_back,True,"second write: UniqueViolation: duplicate key value violates unique constraint ""orderitem_pkey"""
+I21,atomicity,"order, then a failing second write, in one transaction",mongo_base,rolled_back,rolled_back,True,"second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1.products index: _id_ dup key: { _id: ObjectId('6b0b7a8ea8259248d180f584') }, full error: {'index': 0, 'code': 11000, 'errmsg': ""E11000 duplicate key e"
+I21,atomicity,"order, then a failing second write, in one transaction",mongo_opt,rolled_back,rolled_back,True,"second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.products index: _id_ dup key: { _id: 6872 }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: ecom_e7_s1_"
+I22,atomicity,the same two writes without a transaction,pg_default,partial,partial,True,"second write: UniqueViolation: duplicate key value violates unique constraint ""orderitem_pkey"""
+I22,atomicity,the same two writes without a transaction,pg_tuned,partial,partial,True,"second write: UniqueViolation: duplicate key value violates unique constraint ""orderitem_pkey"""
+I22,atomicity,the same two writes without a transaction,mongo_base,partial,partial,True,"second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1.products index: _id_ dup key: { _id: ObjectId('6b0b7a8ea8259248d180f584') }, full error: {'index': 0, 'code': 11000, 'errmsg': ""E11000 duplicate key e"
+I22,atomicity,the same two writes without a transaction,mongo_opt,partial,partial,True,"second write: DuplicateKeyError: E11000 duplicate key error collection: ecom_e7_s1_opt.products index: _id_ dup key: { _id: 6872 }, full error: {'index': 0, 'code': 11000, 'errmsg': 'E11000 duplicate key error collection: ecom_e7_s1_"
+I23,staleness,a customer moves to another country; do their orders report it?,pg_default,consistent,consistent,True,0 of 2 orders show the old country
+I23,staleness,a customer moves to another country; do their orders report it?,pg_tuned,consistent,consistent,True,0 of 2 orders show the old country
+I23,staleness,a customer moves to another country; do their orders report it?,mongo_base,consistent,consistent,True,0 of 2 orders show the old country
+I23,staleness,a customer moves to another country; do their orders report it?,mongo_opt,stale,stale,True,2 of 2 orders show the old country

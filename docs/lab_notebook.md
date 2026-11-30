@@ -508,3 +508,34 @@ questions. Never delete entries; add corrections as new entries.
     Report the ratio CI, delta and Holm p together.
 - Reference check: E6's full Mongo-opt and PG-tuned medians are the E6 day's; E1's numbers are
   not used in these comparisons (D4).
+- N16 E7 (integrity, H5): case list I01–I23 with predictions per configuration, Mongo-optimised
+  `$jsonSchema` validator (`new/design/mongo_opt_validator.json`, mirrors the PostgreSQL column
+  types, NOT NULL columns and the one CHECK, rating 1–5) and `new/experiments/e7.py` committed
+  **before** the run (`bc7a682`; table `new/design/e7_cases.md`). Mongo-optimised had no unique
+  index on `customers.email` (PostgreSQL has UNIQUE); the E7 copy adds one as part of its
+  integrity set-up. All tests on throw-away Stage I copies (`e7_s1_default`, `e7_s1_tuned`,
+  `ecom_e7_s1`, `ecom_e7_s1_opt`; dropped and remade on every run); every existing Stage I
+  document passes the validator.
+- E7 run (30 Nov 12:48 UTC, under 1 min): **92 of 92 outcomes as predicted**
+  (`results/processed/integrity_e7.csv`, raw `results/raw/e7/`):
+  - Foreign keys (I01–I05): PostgreSQL rejects all five; both MongoDB models accept them.
+    Deleting a customer left 5 orders, deleting a product 13 orders, pointing at nothing.
+    (PostgreSQL's error for I04/I05 names the review foreign key: the customer and product
+    also have reviews; either key blocks the delete.)
+  - NOT NULL, types, CHECK, enumerations (I06–I13, I17–I18): PostgreSQL and Mongo-optimised
+    with the validator reject all; Mongo-baseline accepts all (text price, text date, rating 6
+    and 0, unknown payment method and status stored as given).
+  - I11 stock 2.5: PostgreSQL silently rounds to 3 (assignment cast), Mongo-baseline stores
+    2.5, only the validator rejects it.
+  - I14–I16 (negative price, negative stock, quantity 0): accepted everywhere: the article's
+    schema has no such rule, and the validator mirrors it.
+  - Uniqueness (I19–I20): rejected by PostgreSQL and Mongo-optimised; Mongo-baseline accepts a
+    duplicate email and a duplicate productID (plain field, not `_id`).
+  - Atomicity (I21–I22): with a transaction all four roll back the first write; without one the
+    first write stays in all four.
+  - Staleness (I23): after a customer moves country, PostgreSQL and Mongo-baseline (lookup at
+    query time) report the new country for 2 of 2 orders; Mongo-optimised's orders keep the old
+    country (2 of 2 stale) until the application also updates the orders.
+  - Checked afterwards: every accepted MongoDB write is stored and the rolled-back order is absent.
+  - Limitation for the report: the validator exists only in the E7 copy; E1–E6 ran without it,
+    so its write cost is not measured.
