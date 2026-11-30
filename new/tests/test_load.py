@@ -113,7 +113,8 @@ def test_undo():
     u.dec(7, 1)
     u.orders.append(99)
     assert u.stock == {5: 5, 7: 1}
-    assert u.to_dict() == {"orders": [99], "stock": {5: 5, 7: 1}}
+    u.attempted.append(98)
+    assert u.to_dict() == {"orders": [99], "attempted": [98], "stock": {5: 5, 7: 1}}
 
 
 # --- query_specs ----------------------------------------------------------------------------

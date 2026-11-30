@@ -20,6 +20,7 @@ import time
 
 from new.harness import concurrent, writes
 from new.harness.load import connect_client
+from new.harness.pools import load_pools
 from new.harness.runner import CONTAINER, close, db_name, is_pg
 
 CLIENTS = 8
@@ -52,35 +53,42 @@ def main(argv=None):
         ensure_replset()
     dbname = a.db or db_name(a.config, a.stage)
     conn = connect_client(a.config, dbname, mongo)
+    products = [int(p) for p in load_pools(a.pool_stage or a.stage)["writes"]["products"]]
     try:
         if is_pg(a.config):
             dur = writes.pg_durability(conn)
             if dur != {"fsync": "on", "synchronous_commit": "on"}:
                 raise SystemExit(f"durability settings differ from the prereg: {dur}")
             fp = lambda: writes.pg_fingerprint(conn)                       # noqa: E731
-            restore = lambda u: writes.pg_restore(conn, u)                 # noqa: E731
+            snap = lambda: writes.pg_snapshot(conn, products)              # noqa: E731
+            restore = lambda u, sn: writes.pg_restore(conn, u, sn)         # noqa: E731
             durability = {"postgres": dur}
         else:
             fp = lambda: writes.mongo_fingerprint(conn)                    # noqa: E731
-            restore = lambda u: writes.mongo_restore(conn, a.config, u)    # noqa: E731
+            snap = lambda: writes.mongo_snapshot(conn, a.config, products)  # noqa: E731
+            restore = lambda u, sn: writes.mongo_restore(conn, a.config, u, sn)  # noqa: E731
             durability = {"mongodb_write_concern": {"w": 1, "j": True},
                           "transactions": "replica set rs0, with_transaction"}
         state = {}
 
         def before():
             state["fp"] = fp()
+            state["snap"] = snap()
             return {"fingerprint_before": state["fp"], "durability": durability}
 
         def after(infos):
-            undo = {"orders": [], "stock": {}}
+            undo = {"orders": [], "attempted": [], "stock": {}}
             for i in infos:
                 u = i.get("undo") or {"orders": [], "stock": {}}
                 undo["orders"] += u["orders"]
+                undo["attempted"] += u.get("attempted", [])
                 for pid, n in u["stock"].items():
                     undo["stock"][pid] = undo["stock"].get(pid, 0) + n
-            restore(undo)
+            restore(undo, state["snap"])
             now = fp()
             return {"inserted_orders": len(undo["orders"]),
+                    "unconfirmed_order_attempts": len(set(map(str, undo["attempted"]))
+                                                      - set(map(str, undo["orders"]))),
                     "stock_decremented": sum(undo["stock"].values()),
                     "fingerprint_after_restore": now, "restore_ok": now == state["fp"]}
 

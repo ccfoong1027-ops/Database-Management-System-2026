@@ -1,0 +1,24 @@
+2026-11-30T07:00:01Z E4 start: 36 levels x 5 reps, exp=e4, keep-awake=True
+2026-11-30T07:00:47Z preflight pytest: 135 passed, 1 skipped in 43.51s
+2026-11-30T07:00:50Z preflight equivalence s1: 50 passed, 1 xfailed in 0.48s
+2026-11-30T07:00:52Z preflight equivalence s2: 50 passed, 1 xfailed in 0.31s
+2026-11-30T07:00:53Z preflight equivalence s3: 50 passed, 1 xfailed in 0.22s
+2026-11-30T07:00:53Z preflight power plugged=True, disk free 130.9 GB
+2026-11-30T07:00:56Z service mongo-rs healthy
+2026-11-30T07:00:56Z [1/36] mongo_opt s1 write 0%: start (reps 1-5)
+2026-11-30T07:07:22Z     mongo_opt s1 clients= 8 write= 0% rep 1:    685.2 ops/s, 41115 ok, 0 failed, p95 ~37.1 ms
+2026-11-30T07:07:22Z     mongo_opt s1 clients= 8 write= 0% rep 2:    709.5 ops/s, 42570 ok, 0 failed, p95 ~36.0 ms
+2026-11-30T07:07:22Z     mongo_opt s1 clients= 8 write= 0% rep 3:    670.2 ops/s, 40212 ok, 0 failed, p95 ~37.9 ms
+2026-11-30T07:07:22Z     mongo_opt s1 clients= 8 write= 0% rep 4:    628.5 ops/s, 37709 ok, 0 failed, p95 ~40.6 ms
+2026-11-30T07:07:22Z     mongo_opt s1 clients= 8 write= 0% rep 5:    501.5 ops/s, 30089 ok, 0 failed, p95 ~51.9 ms
+2026-11-30T07:07:22Z [1/36] mongo_opt s1 write 0%: done in 6.4 min; data check OK
+2026-11-30T07:07:22Z [2/36] mongo_opt s1 write 10%: start (reps 1-5)
+2026-11-30T07:13:50Z     mongo_opt s1 clients= 8 write=10% rep 1:    530.6 ops/s, 31836 ok, 0 failed, p95 ~48.7 ms
+2026-11-30T07:13:50Z     mongo_opt s1 clients= 8 write=10% rep 2:    574.9 ops/s, 34495 ok, 0 failed, p95 ~44.1 ms
+2026-11-30T07:13:50Z     mongo_opt s1 clients= 8 write=10% rep 3:    568.6 ops/s, 34114 ok, 0 failed, p95 ~43.6 ms
+2026-11-30T07:13:50Z     mongo_opt s1 clients= 8 write=10% rep 4:    501.9 ops/s, 30116 ok, 0 failed, p95 ~49.3 ms
+2026-11-30T07:13:50Z     mongo_opt s1 clients= 8 write=10% rep 5:    534.3 ops/s, 32060 ok, 0 failed, p95 ~46.6 ms
+2026-11-30T07:13:50Z [2/36] mongo_opt s1 write 10%: done in 6.5 min; data check OK
+2026-11-30T07:13:50Z [3/36] mongo_opt s1 write 30%: start (reps 1-5)
+2026-11-30T07:15:11Z     mongo_opt s1 clients= 8 write=30% rep 1:    516.5 ops/s, 30990 ok, 0 failed, p95 ~45.5 ms
+2026-11-30T07:15:11Z     mixed FAILED (exit 1): data not restored after the repetition; stopping. See 20261130-071354_mongo_opt_s1_c8_w30_r1.meta.json

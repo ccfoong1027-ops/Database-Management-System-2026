@@ -21,9 +21,19 @@ order, so two orders cannot deadlock.
 
 Every writer remembers what it changed (``undo``), and ``restore`` puts the database back after
 a repetition, so later experiments see the same data. ``fingerprint`` checks that it worked.
+
+Restore does not rely on ``undo`` alone (30 Nov, E4): a write still running at the window end is
+stopped by a client-side timeout, and if that happens while MongoDB is committing, the server
+commits but the client never learns it, so the change is missing from ``undo``. Therefore
+``snapshot`` records, before each repetition, the stock of the pool products (the only products
+any write touches) and the highest order id, and ``restore`` sets those stocks back and deletes
+every order that may have been inserted: PostgreSQL orders above the old highest id;
+MongoDB orders whose ``_id`` a writer drew *before* trying the insert (``undo.attempted``), and for
+Mongo-optimised every ``_id`` at or above ``MONGO_OPT_ID_BASE``.
 """
 from datetime import datetime, timezone
 
+from bson import ObjectId
 from pymongo import WriteConcern
 from pymongo.read_concern import ReadConcern
 
@@ -62,14 +72,15 @@ def draw_order(rng, customers, products):
 
 class Undo:
     def __init__(self):
-        self.orders = []          # inserted order keys
-        self.stock = {}           # productID -> total decremented
+        self.orders = []          # inserted order keys (commit confirmed)
+        self.attempted = []       # MongoDB: order _ids drawn before each insert attempt
+        self.stock = {}           # productID -> total decremented (confirmed)
 
     def dec(self, pid, n):
         self.stock[pid] = self.stock.get(pid, 0) + n
 
     def to_dict(self):
-        return {"orders": self.orders, "stock": self.stock}
+        return {"orders": self.orders, "attempted": self.attempted, "stock": self.stock}
 
 
 # ----------------------------------------------------------------------------- PostgreSQL
@@ -135,15 +146,23 @@ class PgWriter:
         return n
 
 
-def pg_restore(conn, undo):
-    orders = list(undo["orders"])
+def pg_snapshot(conn, products):
+    with conn.cursor() as cur:
+        cur.execute("SELECT productid, stock FROM product WHERE productid = ANY(%s)",
+                    (list(products),))
+        stock = {int(p): int(s) for p, s in cur.fetchall()}
+        cur.execute("SELECT COALESCE(max(orderid), 0) FROM customerorder")
+        return {"stock": stock, "max_order_id": int(cur.fetchone()[0])}
+
+
+def pg_restore(conn, undo, snap):
+    """Delete every order above the snapshot's highest id and set the pool stocks back."""
+    top = snap["max_order_id"]
     with conn.transaction(), conn.cursor() as cur:
-        if orders:
-            cur.execute("DELETE FROM orderitem WHERE orderid = ANY(%s)", (orders,))
-            cur.execute("DELETE FROM customerorder WHERE orderid = ANY(%s)", (orders,))
-        for pid, n in sorted(undo["stock"].items()):
-            cur.execute("UPDATE product SET stock = stock + %s WHERE productid = %s",
-                        (n, int(pid)))
+        cur.execute("DELETE FROM orderitem WHERE orderid > %s", (top,))
+        cur.execute("DELETE FROM customerorder WHERE orderid > %s", (top,))
+        for pid, n in sorted(snap["stock"].items()):
+            cur.execute("UPDATE product SET stock = %s WHERE productid = %s", (n, pid))
 
 
 def pg_fingerprint(conn):
@@ -226,6 +245,8 @@ class MongoWriter:
     def order(self, rng):
         cust, items, payment, total, gross = draw_order(rng, self.customers, self.products)
         doc = self._doc(cust, items, payment, total, gross)
+        doc.setdefault("_id", ObjectId())          # drawn before the attempt (see restore)
+        self.undo.attempted.append(doc["_id"])
         result = {}
 
         def txn(session):
@@ -260,14 +281,25 @@ class MongoWriter:
         return u.modified_count
 
 
-def mongo_restore(db, config, undo):
+def mongo_snapshot(db, config, products):
+    key = "_id" if config == "mongo_opt" else "productID"
+    stock = {int(d[key]): int(d["stock"]) for d in
+             db.products.find({key: {"$in": list(products)}}, {key: 1, "stock": 1})}
+    return {"stock": stock}
+
+
+def mongo_restore(db, config, undo, snap):
+    """Delete every order a writer may have inserted and set the pool stocks back."""
     orders = db.get_collection("orders", write_concern=JOURNALED)
     products = db.get_collection("products", write_concern=JOURNALED)
-    if undo["orders"]:
-        orders.delete_many({"_id": {"$in": list(undo["orders"])}})
+    ids = list({*undo["orders"], *undo.get("attempted", [])})
+    for k in range(0, len(ids), 10000):
+        orders.delete_many({"_id": {"$in": ids[k:k + 10000]}})
+    if config == "mongo_opt":
+        orders.delete_many({"_id": {"$gte": MONGO_OPT_ID_BASE}})
     key = "_id" if config == "mongo_opt" else "productID"
-    for pid, n in sorted(undo["stock"].items()):
-        products.update_one({key: int(pid)}, {"$inc": {"stock": n}})
+    for pid, n in sorted(snap["stock"].items()):
+        products.update_one({key: pid}, {"$set": {"stock": n}})
 
 
 def mongo_fingerprint(db):

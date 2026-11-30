@@ -403,3 +403,29 @@ questions. Never delete entries; add corrections as new entries.
   `ok = 0` rows are window-end stops (Mongo-baseline $lookup). Overhead about 7 s per
   repetition; fingerprint at s3 0.1 s (PostgreSQL) and 0.9 s (MongoDB). Estimate for the real
   E4: 180 repetitions x about 80 s, about 4 h.
+- E4 start 1 (06:57 UTC, 14:57 Malaysia): preflight passed (135 passed; equivalence s1–s3;
+  mains power), then stopped at the first container switch because Docker Desktop had been
+  closed; `mongo-rs` had exited with code 255 (unclean stop). No timed run was made (log
+  `results/raw/e4/20261130-065721_e4_log.txt` kept). Docker restarted; Mongo-baseline and
+  Mongo-optimised re-fingerprinted live on `mongo-rs` at s1–s3 (`equivalence.py --label
+  recheck_sN`, `--two-step` for Mongo-baseline at s2/s3): all 36 fingerprints identical to
+  `equivalence_s1..s3.csv` (files `equivalence_recheck_s1..s3.csv`). E4 restarted.
+- E4 start 2 (07:01 UTC): levels 1–2 (mongo_opt s1, 0% and 10% writes) completed with data
+  check OK; level 3 (30%) rep 1 measured normally but its restore left one order (5 items,
+  18 units of stock) in `ecom_s1_opt` (`restore_ok` false), and `mixed.py` stopped as
+  designed. Cause: an order transaction still committing at the window end was stopped by the
+  client-side timeout (prereg-v2 D3); the server committed it but the client got a timeout,
+  so the order was not in the undo list. Fixed the data by hand (deleted order
+  1000030000666, added its 18 units back per product): fingerprint again 9000 / 48963 /
+  247888, as before rep 1.
+- Restore fix (`writes.py`, `mixed.py`; writes and measurement unchanged): before each
+  repetition a snapshot of the 20 pool products' stock (the only products written) and, for
+  PostgreSQL, the highest order id; afterwards the stocks are set back from the snapshot and
+  every possibly inserted order is deleted (PostgreSQL: ids above the snapshot; MongoDB: the
+  `_id`s each writer drew before the insert attempt, and for Mongo-optimised every `_id` from
+  `MONGO_OPT_ID_BASE` up). New meta field `unconfirmed_order_attempts`. Checked on t0 for all
+  four configurations with committed writes deliberately removed from the undo list: restored
+  exactly every time; smoke `results/raw/smoke_e4y/` (30% writes) data check OK, with 2 and 3
+  unconfirmed attempts cleaned up. Restore at s3 under 1 s. Suite 135 passed, 1 skipped.
+- The interrupted repetition's files are kept as `*.restore_failed` (not analysed); the level
+  is rerun from rep 1. Levels 1–2 are kept (their restore was verified by the fingerprint).
