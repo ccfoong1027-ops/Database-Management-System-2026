@@ -1,0 +1,123 @@
+﻿diff --git a/base/data/zenodo_latest/generate_data_v6.py b/base/data/generate_data_v6_seeded.py
+index f28d6a4..5fd2023 100644
+--- a/base/data/zenodo_latest/generate_data_v6.py
++++ b/base/data/generate_data_v6_seeded.py
+@@ -1,27 +1,49 @@
++import os
+ import psycopg2
+ from faker import Faker
+ import random
+ from decimal import Decimal
+ from pymongo import MongoClient
+-from datetime import datetime
+-
+-fake = Faker()
++from datetime import datetime,timedelta
++from dotenv import load_dotenv
++
++load_dotenv("docker/.env")
++SEED = int(os.environ.get("SEED", "20261127"))
++STAGE = os.environ["STAGE"] 
++END_DATE = datetime(2025, 12, 20)  
++
++SIZES = {
++    "s1": dict(products=5000, customers=5000, orders=9000, reviews=30000), "s2": dict(products=100000, customers=100000, orders=100000, reviews=100000),
++     "s3": dict(products=300000, customers=300000, orders=300000, reviews=300000),
++}[STAGE]
++
++# CHANGE 7 (ours): dimension-table sizes per stage, from Table 2 of the article
++DIMS = {
++    "s1": dict(countries=10, cities=100, streets=250, brands=130, categories=25),
++    "s2": dict(countries=100, cities=500, streets=1000, brands=1000, categories=250),
++    "s3": dict(countries=250, cities=1000, streets=2000, brands=2000, categories=250),
++}[STAGE]
++
++
++random.seed(SEED)
++Faker.seed (SEED)
++fake=Faker()
+ fake.unique.clear()
++DB_NAME="ecom_"+STAGE
++print("Stage",STAGE,"seed",SEED,"database",DB_NAME,SIZES)
+ 
+ 
+ 
+ conn = psycopg2.connect(
+-    dbname='ecommercedb',
+-    user='postgres',
+-    password='admin',
++    dbname=DB_NAME,
++    user=os.environ["PG_USER"],
++    password=os.environ["PG_PASSWORD"],
+     host='localhost',
+     port='5432'
+ )
+ cur = conn.cursor()
+-
+-
+ client = MongoClient("mongodb://localhost:27017/")
+-db = client["ecommercedb"]
++db = client[DB_NAME]
+ 
+ 
+ tables = [
+@@ -41,17 +63,18 @@ db.customers.drop()
+ db.products.drop()
+ db.categories.drop()
+ db.brands.drop()
++db.review.drop()
+ 
+ 
+-N_COUNTRIES = 250
+-N_CITIES = 1000
+-N_STREETS = 2000
+-N_BRANDS = 2000
+-N_CATEGORIES = 250
+-N_PRODUCTS = 300000
+-N_CUSTOMERS = 300000
+-N_ORDERS = 300000
+-N_REVIEWS = 200000
++N_COUNTRIES = DIMS["countries"]
++N_CITIES = DIMS["cities"]
++N_STREETS = DIMS["streets"]
++N_BRANDS = DIMS["brands"]
++N_CATEGORIES = DIMS["categories"]
++N_PRODUCTS = SIZES["products"]
++N_CUSTOMERS = SIZES["customers"]
++N_ORDERS =  SIZES["orders"]
++N_REVIEWS = SIZES["reviews"]
+ 
+ countries_pg = []
+ cities_pg = []
+@@ -270,11 +293,12 @@ def main():
+ if __name__ == "__main__":
+     main()
+ 
++customer_mongo_by_email = {c["email"]: c for c in customers_mongo}
+ print("Generating orders...")
+ 
+ for order_idx in range(N_ORDERS):
+     customer_pg = random.choice(customers_pg)
+-    customer_mongo = next(c for c in customers_mongo if c["email"] == customer_pg["email"])
++    customer_mongo = customer_mongo_by_email[customer_pg["email"]]
+ 
+     n_items = random.randint(1, 10)
+     order_products_pg = random.sample(products_pg, n_items)
+@@ -284,7 +308,7 @@ for order_idx in range(N_ORDERS):
+     total_pg = 0
+ 
+     start = datetime(2024, 1, 1)
+-    end = datetime.now()
++    end = END_DATE
+ 
+     order_date = fake.date_time_between(start_date=start, end_date=end)
+     status_name = random.choice(['Pending', 'Shipped', 'Delivered', 'Cancelled'])
+@@ -387,7 +411,7 @@ for _ in range(N_REVIEWS):
+     # Sukuriame review duomenis
+     rating = random.randint(1, 5)
+     comment = fake.sentence(nb_words=random.randint(5, 15))
+-    review_date = fake.date_time_between(start_date='-1y', end_date='now')
++    review_date = fake.date_time_between(start_date=END_DATE - timedelta(days=365),end_date=END_DATE)
+     
+     # PostgreSQL: ─»terpiame su customerID ir productID
+     review_data_pg.append(
