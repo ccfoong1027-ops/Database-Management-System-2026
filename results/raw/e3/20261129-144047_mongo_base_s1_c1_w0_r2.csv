@@ -1,0 +1,11 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error,client,write_pct,attempts
+ce44382fd33b,e3,mongo_base,s1,q1,rampup,1,2,1,read,2026-11-29T14:40:48.927044+00:00,10.5645,20,1,,1,0,
+ce44382fd33b,e3,mongo_base,s1,q5,rampup,2,2,1,read,2026-11-29T14:40:48.936720+00:00,12317.8297,4523,1,,1,0,
+ce44382fd33b,e3,mongo_base,s1,q1,measured,3,2,1,read,2026-11-29T14:41:01.249561+00:00,2.3795,26,1,,1,0,
+ce44382fd33b,e3,mongo_base,s1,q3,measured,4,2,1,read,2026-11-29T14:41:01.249561+00:00,4.9623,479,1,,1,0,
+ce44382fd33b,e3,mongo_base,s1,q2,measured,5,2,1,read,2026-11-29T14:41:01.262177+00:00,2.6806,66,1,,1,0,
+ce44382fd33b,e3,mongo_base,s1,q3,measured,6,2,1,read,2026-11-29T14:41:01.265836+00:00,5.5764,500,1,,1,0,
+ce44382fd33b,e3,mongo_base,s1,q5,measured,7,2,1,read,2026-11-29T14:41:01.270246+00:00,31473.3366,4991,1,,1,0,
+ce44382fd33b,e3,mongo_base,s1,q4,measured,8,2,1,read,2026-11-29T14:41:32.743358+00:00,35.3643,4601,1,,1,0,
+ce44382fd33b,e3,mongo_base,s1,q6,measured,9,2,1,read,2026-11-29T14:41:32.775204+00:00,3189.565,286,1,,1,0,
+ce44382fd33b,e3,mongo_base,s1,q5,tail,10,2,1,read,2026-11-29T14:41:35.965541+00:00,22963.4134,,0,"TIMEOUT (window end): ExecutionTimeout(""PlanExecutor error during aggregation :: caused by :: operation exceeded time limit, full error: {'ok': 0.0, 'errmsg': 'PlanExecutor error during aggregation :: caused by :: operation exceeded time limit', 'code': 50, 'codeName': 'M",1,0,

@@ -16,6 +16,8 @@ Protocol (``docs/prereg.md`` sections 5 and 7):
   So every configuration receives the same sequence of operations.
 - Phase boundaries use the wall clock (``time.time``) shared by all processes; latency uses
   ``time.perf_counter_ns`` within the process, as in ``runner.py``.
+- prereg-v2 D3: every operation has a database-side time limit of 600 s, and an operation
+  still running when the measured window ends is stopped there (``TIMEOUT (window end)``).
 - The parent samples host CPU % once a second (``psutil``), because the clients run on the same
   laptop as the database container (recorded limitation).
 """
@@ -30,10 +32,11 @@ import uuid
 from datetime import datetime, timezone
 
 import psutil
+import pymongo
 
 from new.harness.queries import LITERALS, QUERY_IDS, build_queries
-from new.harness.runner import (COLS, REPO, SEED, close, container_running, environment,
-                                is_pg, wait_ready)
+from new.harness.runner import (COLS, REPO, SEED, TIMEOUT_S, close, container_running,
+                                environment, is_pg, is_timeout, wait_ready)
 
 LOAD_COLS = COLS + ["client", "write_pct", "attempts"]
 PHASES = ("rampup", "measured", "tail")
@@ -54,7 +57,8 @@ def run_read(config, h, spec):
 
 
 def mongo_uri(replset):
-    uri = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
+    from new.harness.runner import default_mongo_uri
+    uri = default_mongo_uri().rstrip("/")
     if replset:
         uri += ("&" if "?" in uri else "/?") + "directConnection=true"
     return uri
@@ -122,14 +126,23 @@ def client_main(spec, client_no, ready, go, t_start, out_q):
                "start_ts": datetime.fromtimestamp(ts, timezone.utc).isoformat(),
                "rows": "", "ok": 1, "error": "", "client": client_no,
                "write_pct": write_pct, "attempts": ""}
+        # prereg-v2 D3: an operation still running at the end of the window is stopped there.
+        limit_s = max(0.05, min(TIMEOUT_S, end - time.time()))
+        if is_pg(config):
+            h.execute(f"SET statement_timeout = {int(limit_s * 1000)}")
         p0 = time.perf_counter_ns()
         try:
-            if kind == "read":
-                row["rows"] = run_read(config, h, q_spec)
+            if is_pg(config):
+                row["rows"] = (run_read(config, h, q_spec) if kind == "read"
+                               else getattr(writer, what)(rng))
             else:
-                row["rows"] = getattr(writer, what)(rng)
+                with pymongo.timeout(limit_s):
+                    row["rows"] = (run_read(config, h, q_spec) if kind == "read"
+                                   else getattr(writer, what)(rng))
         except Exception as e:                  # keep the failure, reconnect, carry on
             row["ok"], row["error"] = 0, repr(e)[:300]   # PG transactions roll back on error
+            if is_timeout(e):
+                row["error"] = "TIMEOUT (window end): " + row["error"][:250]
             if not _alive(config, h):
                 try:
                     close(h)
@@ -175,6 +188,9 @@ def run_cell(spec, out_path):
     out_q = ctx.Queue()
     procs = [ctx.Process(target=client_main, args=(spec, c, ready, go, t_start, out_q),
                          daemon=True) for c in range(1, n + 1)]
+    from new.harness.monitor import Monitor, summary
+    res_path = out_path.with_suffix(".resources.csv")
+    mon = Monitor(spec["container"], res_path).start()
     for p in procs:
         p.start()
     ready.wait(timeout=300)
@@ -188,6 +204,11 @@ def run_cell(spec, out_path):
     results = [out_q.get() for _ in procs]      # drain before join (large payloads)
     for p in procs:
         p.join()
+    res = mon.stop()
+    w0 = t_start.value + spec["ramp_s"]
+    window = [r for r in mon.rows if w0 <= r["ts_epoch"] <= w0 + spec["window_s"]]
+    res.update({f"window_{k}": v for k, v in summary(window).items()},
+               window_samples=len(window), file=res_path.name)
     results.sort(key=lambda r: r[0])
     rows = [r for _, rs, _ in results for r in rs]
     infos = [i for _, _, i in results]
@@ -196,6 +217,7 @@ def run_cell(spec, out_path):
         w.writeheader()
         w.writerows(rows)
     meta = {"t_start_utc": datetime.fromtimestamp(t_start.value, timezone.utc).isoformat(),
+            "resources": res,
             "host_cpu_pct_1s": cpu, "client_errors": [i for i in infos if i["error"]],
             "ops_per_client": {i["client"]: i.get("ops") for i in infos}}
     return rows, infos, meta

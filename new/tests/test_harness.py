@@ -1,4 +1,4 @@
-"""Tests of the harness itself (N09). No database needed.
+"""Tests of the harness itself. No database needed.
 
     python -m pytest new/tests -q
 """
@@ -11,7 +11,7 @@ import pandas as pd
 import pytest
 
 from new.analysis.summarise import pctl, session_medians, summarise
-from new.harness.queries import LITERALS, QUERIES, QUERY_IDS
+from new.harness.queries import LITERALS, QUERIES, QUERY_IDS, VARIANTS
 from new.harness.load import LOAD_COLS
 from new.harness.runner import COLS,CONTAINER, DB_SUFFIX, db_name
 
@@ -20,12 +20,20 @@ CONFIGS = ["pg_default", "pg_tuned", "mongo_base", "mongo_opt"]
 
 
 def test_every_configuration_has_all_six_queries():
-    assert sorted(QUERIES) == sorted(CONFIGS)
+    assert sorted(QUERIES) == sorted(CONFIGS + list(VARIANTS))
     for config in CONFIGS:
         assert sorted(QUERIES[config]) == QUERY_IDS, config
 
 
-def test_sql_uses_the_table3_literals():
+def test_literals_are_table3_except_the_d1_replacements():
+    from new.harness.queries import TABLE3_LITERALS
+    changed = {k for k in TABLE3_LITERALS if TABLE3_LITERALS[k] != LITERALS[k]}
+    assert changed == {"city", "categories", "country"}            # prereg-v2 D1
+    assert LITERALS["city"] == "New Angel" and LITERALS["country"] == "Cameroon"
+    assert LITERALS["categories"] == ["Cultural", "Population", "Role"]
+
+
+def test_sql_uses_the_experiment_literals():
     for config in ("pg_default", "pg_tuned"):
         sql = QUERIES[config]
         assert f"'{LITERALS['city']}'" in sql["q1"]
@@ -33,7 +41,7 @@ def test_sql_uses_the_table3_literals():
         assert all(f"'{c}'" in sql["q3"] for c in LITERALS["categories"])
         assert "> 300" in sql["q4"]
         assert "r.rating < 3" in sql["q5"]
-        assert "'Estonia'" in sql["q6"] and "'PayPal'" in sql["q6"]
+        assert f"'{LITERALS['country']}'" in sql["q6"] and "'PayPal'" in sql["q6"]
 
 
 def test_select_test6_sql_is_the_corrected_join():
@@ -57,7 +65,7 @@ def test_database_and_container_names():
     assert db_name("pg_tuned", "s3") == "ecom_s3_tuned"
     assert db_name("mongo_base", "s3") == "ecom_s3"
     assert db_name("mongo_opt", "s3") == "ecom_s3_opt"
-    assert set(DB_SUFFIX) == set(CONTAINER) == set(CONFIGS)
+    assert set(DB_SUFFIX) == set(CONTAINER) == set(CONFIGS) | set(VARIANTS)
 
 
 def test_percentile_is_numpy_linear():
@@ -99,8 +107,15 @@ def _latest(pattern):
     return files
 
 
+# Raw folders written by the base-reproduction benchmark (base/benchmark.py),
+# merged 30 Nov: their own CSV and metadata schema.
+OTHER_HARNESS = ("baseline", "data_generation")
+
+
 def test_runner_csv_schema():
     for path in _latest("*/*.csv"):
+        if path.name.endswith(".resources.csv") or path.parent.name in ("index_order", "pg_diag")                 or path.name == "connections.csv" or path.parent.name in OTHER_HARNESS:
+            continue          # monitor output / design tuning / E8 connection times: own schemas
         with open(path, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             if reader.fieldnames == LOAD_COLS:      # written by load.py (E3/E4)
@@ -121,6 +136,33 @@ def test_run_metadata_has_provenance_and_no_secrets():
         text = path.read_text(encoding="utf-8")
         assert "password" not in text.lower(), path.name
         meta = json.loads(text)
+        if path.parent.name in OTHER_HARNESS:      # own schema; secrets check above still applies
+            continue
         for key in ("git_commit", "seed", "literals", "container", "server_version"):
             assert key in meta, (path.name, key)
         assert meta["seed"] == 20261127
+
+
+def test_timeout_is_600_s_and_recognised():
+    """prereg-v2 D3: 600 s limit; both drivers' time-limit errors are classed as TIMEOUT."""
+    import psycopg.errors
+    import pymongo.errors
+    from new.harness.runner import TIMEOUT_S, is_timeout
+    assert TIMEOUT_S == 600
+    assert is_timeout(psycopg.errors.QueryCanceled("canceling statement due to statement timeout"))
+    assert is_timeout(pymongo.errors.ExecutionTimeout("operation exceeded time limit"))
+    assert not is_timeout(ValueError("syntax error"))
+
+
+def test_e6_variants_change_only_their_queries():
+    for v, d in VARIANTS.items():
+        base = QUERIES[d["base"]]
+        assert sorted(QUERIES[v]) == QUERY_IDS and d["queries"]
+        changed = [q for q in QUERY_IDS if QUERIES[v][q] is not base[q]]
+        if v.endswith(("_noidx", "_noset")):
+            assert changed == [] and d["queries"] == QUERY_IDS, v    # same queries, other setup
+        else:
+            assert changed == d["queries"], v
+    assert db_name("pg_tuned_noidx", "s2") == "ecom_s2_tuned_noidx"
+    assert CONTAINER["pg_tuned_noset"] == "pg-default"
+    assert db_name("mongo_opt_nocover", "s1") == "ecom_s1_opt"

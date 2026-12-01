@@ -34,8 +34,12 @@ original is kept unchanged. Changes:
 4. Database names per stage and credentials read from `docker/.env` instead of hard-coded.
 5. Customer lookup by dictionary instead of a linear search (same output, faster).
 6. The MongoDB `review` collection is dropped before regeneration, like the other collections.
+7. Per-stage numbers of countries, cities, streets, brands and categories from Table 2 of the
+   article (the original uses the Stage III numbers for every stage); Stage III is unchanged.
+   Approved on 29 Nov 2026 (`docs/prereg.md` section 10, D2).
 
-No other changes were made.
+Change 3 follows Table 2 also for Stage III reviews (300,000); the original code generates
+200,000 (see `docs/data.md`). No other changes were made.
 
 `new/tests/make_test_data.py` is a second modified copy, used **only to make small test data**
 (`ecom_t0`) for testing our tools: the same changes 1, 2, 4 and 6, plus much smaller fixed counts
@@ -44,4 +48,5 @@ No other changes were made.
 ## Our own work
 
 Everything else in this repository (benchmark harness, PG-tuned and Mongo-optimised designs,
-migration scripts, experiments, analysis and figures) was written by the group.
+migration scripts, experiments, analysis and figures) was written by the group and is released
+under the MIT licence (`LICENSE`).

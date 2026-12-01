@@ -1,10 +1,8 @@
-# PG-tuned design (N04)
+# PG-tuned design
 
 PG-tuned = the same data as PG-default, plus (1) indexes matched to each query, (2) a stored
 gross order total, (3) tuned memory and planner settings, (4) fresh statistics (VACUUM ANALYZE).
-The queries keep the article's meaning (`docs/prereg.md` 2.2). Status: **designed 28 Nov 2026; SQL tested on an empty copy of the schema (runs cleanly, twice)
-and on the test data `ecom_t0` (plans in `results/plans/pg_tuned/t0/`); to be verified with
-EXPLAIN plans on the Stage I–III data (3 Dec)**.
+The queries keep the article's meaning (`docs/prereg.md` 2.2). On the Stage I–III data the planner uses the intended indexes (plans in `results/plans/pg_tuned/`).
 
 ## 1. Settings (`docker/compose.yaml`, service `pg-tuned`, container limit 6 GB, 4 CPUs)
 
@@ -50,7 +48,7 @@ WHERE o.orderdate BETWEEN '2024-01-01' AND '2024-12-31'
   AND o.grosstotal > 300;
 ```
 
-  Same rows and the same totals as the article's query (checked in N07). Note the article's
+  Same rows and the same totals as the article's query (checked by the equivalence test). Note the article's
   `BETWEEN '2024-01-01' AND '2024-12-31'` on a timestamp excludes 31 Dec after 00:00:00; we
   keep that exactly as published in all configurations.
 
@@ -88,14 +86,14 @@ the extra indexes is part of what E4 measures.
 | PG-tuned − settings | Run the PG-tuned database under the `pg-default` service settings |
 | PG-tuned − stored total | Use the article's select_test4 (GROUP BY over order items) |
 
-## 6. Steps once the data exists (3 Dec)
+## 6. Build steps per stage
 
 1. For each stage: `CREATE DATABASE ecom_sN_tuned TEMPLATE ecom_sN;` (stop other connections).
 2. Run `pg_tuned_indexes.sql` on each `ecom_sN_tuned`.
 3. Save plans before (PG-default) and after (PG-tuned) with `EXPLAIN (ANALYZE, BUFFERS,
    FORMAT JSON)` to `results/plans/<config>/<stage>/<query>.json`.
 4. Check each plan uses the intended index; if not, change one thing at a time and log it in
-   `docs/lab_notebook.md`. Never force plans with `enable_seqscan = off` in timed runs.
+   `docs/experiment_log.md`. Never force plans with `enable_seqscan = off` in timed runs.
 5. Record index sizes (`pg_relation_size` per index, `pg_indexes_size` per table) to
    `results/processed/pg_index_sizes_<stage>.csv`.
-6. Confirm row counts match PG-default for every query (N07).
+6. Confirm row counts match PG-default for every query.

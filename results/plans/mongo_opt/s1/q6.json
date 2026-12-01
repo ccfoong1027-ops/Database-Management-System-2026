@@ -1,0 +1,192 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecom_s1_opt.orders",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "$and": [
+        {
+          "customer.country": {
+            "$eq": "Cameroon"
+          }
+        },
+        {
+          "paymentMethod": {
+            "$eq": "PayPal"
+          }
+        }
+      ]
+    },
+    "queryHash": "C42B817C",
+    "planCacheKey": "A68292D8",
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 1,
+        "orderDate": 1,
+        "customer": 1,
+        "paymentMethod": 1,
+        "totalAmount": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "paymentMethod": 1,
+            "customer.country": 1,
+            "orderDate": -1
+          },
+          "indexName": "ix_q6_pay_country_date",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "paymentMethod": [],
+            "customer.country": [],
+            "orderDate": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "paymentMethod": [
+              "[\"PayPal\", \"PayPal\"]"
+            ],
+            "customer.country": [
+              "[\"Cameroon\", \"Cameroon\"]"
+            ],
+            "orderDate": [
+              "[MaxKey, MinKey]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 257,
+    "executionTimeMillis": 1,
+    "totalKeysExamined": 257,
+    "totalDocsExamined": 257,
+    "executionStages": {
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 257,
+      "executionTimeMillisEstimate": 0,
+      "works": 258,
+      "advanced": 257,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "orderDate": 1,
+        "customer": 1,
+        "paymentMethod": 1,
+        "totalAmount": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 257,
+        "executionTimeMillisEstimate": 0,
+        "works": 258,
+        "advanced": 257,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 257,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 257,
+          "executionTimeMillisEstimate": 0,
+          "works": 258,
+          "advanced": 257,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "paymentMethod": 1,
+            "customer.country": 1,
+            "orderDate": -1
+          },
+          "indexName": "ix_q6_pay_country_date",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "paymentMethod": [],
+            "customer.country": [],
+            "orderDate": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "paymentMethod": [
+              "[\"PayPal\", \"PayPal\"]"
+            ],
+            "customer.country": [
+              "[\"Cameroon\", \"Cameroon\"]"
+            ],
+            "orderDate": [
+              "[MaxKey, MinKey]"
+            ]
+          },
+          "keysExamined": 257,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    },
+    "allPlansExecution": []
+  },
+  "command": {
+    "find": "orders",
+    "filter": {
+      "paymentMethod": "PayPal",
+      "customer.country": "Cameroon"
+    },
+    "sort": {
+      "orderDate": -1
+    },
+    "projection": {
+      "_id": 1,
+      "orderDate": 1,
+      "customer": 1,
+      "paymentMethod": 1,
+      "totalAmount": 1
+    },
+    "$db": "ecom_s1_opt"
+  },
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "ok": 1.0
+}

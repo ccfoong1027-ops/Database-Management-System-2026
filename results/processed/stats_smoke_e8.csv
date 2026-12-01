@@ -1,0 +1,7 @@
+family,family_name,a,b,stage,query,n_a,n_b,median_a,median_a_lo,median_a_hi,median_b,median_b_lo,median_b_hi,ratio,ratio_lo,ratio_hi,u,p,p_holm,significant,cliffs_delta,magnitude,sessions_a,sessions_b,session_median_a,session_median_b,session_ratio,gap_closed,note
+4,auth_on_vs_off,mongo_opt_auth,mongo_opt,t0,q1,3,3,0.8993,0.7536,0.9406,1.9516,1.5451,2.2984,0.460801,0.32788,0.608763,0,0.1,0.6,False,-1,large,0.8993,1.9516,0.8993,1.9516,0.460801,,
+4,auth_on_vs_off,mongo_opt_auth,mongo_opt,t0,q2,3,3,1.6116,1.3998,1.6581,2.8441,1.858,4.0268,0.566647,0.347621,0.892411,0,0.1,0.6,False,-1,large,1.6116,2.8441,1.6116,2.8441,0.566647,,
+4,auth_on_vs_off,mongo_opt_auth,mongo_opt,t0,q3,3,3,1.5272,1.4968,1.7805,1.8074,1.785,2.02,0.844971,0.74099,0.997479,0,0.1,0.6,False,-1,large,1.5272,1.8074,1.5272,1.8074,0.844971,,
+4,auth_on_vs_off,mongo_opt_auth,mongo_opt,t0,q4,3,3,5.5476,4.7771,5.9785,4.7062,4.6337,4.9477,1.17879,0.965519,1.29022,8,0.2,0.6,False,0.777778,large,5.5476,4.7062,5.5476,4.7062,1.17879,,
+4,auth_on_vs_off,mongo_opt_auth,mongo_opt,t0,q5,3,3,2.1586,2.1543,3.0759,3.6823,3.4418,4.2468,0.58621,0.507276,0.893689,0,0.1,0.6,False,-1,large,2.1586,3.6823,2.1586,3.6823,0.58621,,
+4,auth_on_vs_off,mongo_opt_auth,mongo_opt,t0,q6,3,3,0.8885,0.7817,1.0331,2.9182,2.3194,3.2045,0.304469,0.243938,0.445417,0,0.1,0.6,False,-1,large,0.8885,2.9182,0.8885,2.9182,0.304469,,

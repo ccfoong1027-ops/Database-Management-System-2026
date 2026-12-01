@@ -1,0 +1,6 @@
+2026-11-29T07:06:36Z E1 start: 4 cells, runs=3, warmup=1, exp=smoke_e1
+2026-11-29T07:06:36Z [1/4] session 1 pg_tuned t0: already done, skipped
+2026-11-29T07:06:36Z [2/4] session 1 mongo_base t0: already done, skipped
+2026-11-29T07:06:36Z [3/4] session 1 pg_default t0: already done, skipped
+2026-11-29T07:06:36Z [4/4] session 1 mongo_opt t0: already done, skipped
+2026-11-29T07:06:36Z E1 finished

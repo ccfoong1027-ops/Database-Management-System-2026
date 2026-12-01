@@ -1,0 +1,191 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecom_s2_opt.products",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "$and": [
+        {
+          "price": {
+            "$lte": 300
+          }
+        },
+        {
+          "price": {
+            "$gte": 100
+          }
+        },
+        {
+          "brand.brandName": {
+            "$regex": "^A"
+          }
+        }
+      ]
+    },
+    "queryHash": "CA834523",
+    "planCacheKey": "8AD13523",
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 1,
+        "productName": 1,
+        "price": 1,
+        "brand.brandName": 1
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "brand.brandName": 1,
+          "price": 1,
+          "productName": 1,
+          "_id": 1
+        },
+        "indexName": "ix_q2_brand_price_covered",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "brand.brandName": [],
+          "price": [],
+          "productName": [],
+          "_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "brand.brandName": [
+            "[\"A\", \"B\")",
+            "[/^A/, /^A/]"
+          ],
+          "price": [
+            "[100, 300]"
+          ],
+          "productName": [
+            "[MinKey, MaxKey]"
+          ],
+          "_id": [
+            "[MinKey, MaxKey]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 583,
+    "executionTimeMillis": 1,
+    "totalKeysExamined": 646,
+    "totalDocsExamined": 0,
+    "executionStages": {
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 583,
+      "executionTimeMillisEstimate": 0,
+      "works": 647,
+      "advanced": 583,
+      "needTime": 63,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "productName": 1,
+        "price": 1,
+        "brand.brandName": 1
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 583,
+        "executionTimeMillisEstimate": 0,
+        "works": 647,
+        "advanced": 583,
+        "needTime": 63,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "keyPattern": {
+          "brand.brandName": 1,
+          "price": 1,
+          "productName": 1,
+          "_id": 1
+        },
+        "indexName": "ix_q2_brand_price_covered",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "brand.brandName": [],
+          "price": [],
+          "productName": [],
+          "_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "brand.brandName": [
+            "[\"A\", \"B\")",
+            "[/^A/, /^A/]"
+          ],
+          "price": [
+            "[100, 300]"
+          ],
+          "productName": [
+            "[MinKey, MaxKey]"
+          ],
+          "_id": [
+            "[MinKey, MaxKey]"
+          ]
+        },
+        "keysExamined": 646,
+        "seeks": 64,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    },
+    "allPlansExecution": []
+  },
+  "command": {
+    "find": "products",
+    "filter": {
+      "brand.brandName": {
+        "$regex": "^A"
+      },
+      "price": {
+        "$gte": 100,
+        "$lte": 300
+      }
+    },
+    "projection": {
+      "_id": 1,
+      "productName": 1,
+      "price": 1,
+      "brand.brandName": 1
+    },
+    "$db": "ecom_s2_opt"
+  },
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "ok": 1.0
+}

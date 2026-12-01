@@ -1,0 +1,89 @@
+{
+  "task": "N06 migration PostgreSQL -> Mongo-optimised",
+  "stage": "s1",
+  "source": "postgresql/ecom_s1",
+  "target": "mongodb/ecom_s1_opt",
+  "started_utc": "2026-11-29T06:26:53+00:00",
+  "total_seconds": 2.39,
+  "steps": {
+    "customers": {
+      "documents": 5000,
+      "seconds": 0.22
+    },
+    "products": {
+      "documents": 5000,
+      "seconds": 0.43
+    },
+    "orders": {
+      "documents": 9000,
+      "seconds": 1.15
+    },
+    "reviews": {
+      "documents": 30000,
+      "seconds": 0.59
+    }
+  },
+  "indexes_created": true,
+  "checks": [
+    {
+      "name": "customers",
+      "postgres": 5000,
+      "mongo": 5000,
+      "ok": true
+    },
+    {
+      "name": "products",
+      "postgres": 5000,
+      "mongo": 5000,
+      "ok": true
+    },
+    {
+      "name": "orders",
+      "postgres": 9000,
+      "mongo": 9000,
+      "ok": true
+    },
+    {
+      "name": "reviews",
+      "postgres": 30000,
+      "mongo": 30000,
+      "ok": true
+    },
+    {
+      "name": "order items",
+      "postgres": 48963,
+      "mongo": 48963,
+      "ok": true
+    },
+    {
+      "name": "product-category links",
+      "postgres": 9992,
+      "mongo": 9992,
+      "ok": true
+    },
+    {
+      "name": "sum of gross totals",
+      "postgres": 74280022.9,
+      "mongo": 74280022.9,
+      "ok": true
+    },
+    {
+      "name": "products with a rating < 3",
+      "postgres": 4523,
+      "mongo": 4523,
+      "ok": true
+    },
+    {
+      "name": "orders without home country",
+      "postgres": 0,
+      "mongo": 0,
+      "ok": true
+    }
+  ],
+  "all_checks_ok": true,
+  "git_commit": "724b1875c86b6d0909f29eb997d2032ccbbdc155",
+  "python": "3.12.10",
+  "psycopg": "3.3.9",
+  "pymongo": "4.20.2",
+  "mongodb": "7.0.14"
+}

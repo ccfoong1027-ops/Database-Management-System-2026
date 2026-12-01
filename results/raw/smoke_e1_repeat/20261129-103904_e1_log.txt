@@ -1,0 +1,29 @@
+2026-11-29T10:39:04Z E1 start: 4 cells, runs=3, warmup=1, exp=smoke_e1_repeat, keep-awake=True
+2026-11-29T10:39:08Z service pg-tuned healthy
+2026-11-29T10:39:08Z [1/4] session 1 pg_tuned t0: start
+2026-11-29T10:39:20Z     q1 (select_test1): rows [7], median 2.29 ms over 3 ok runs
+2026-11-29T10:39:20Z     q2 (select_test2): rows [10], median 2.29 ms over 3 ok runs
+2026-11-29T10:39:20Z     q4 (select_test4): rows [298], median 2.89 ms over 3 ok runs
+2026-11-29T10:39:20Z     q6 (select_test6): rows [4], median 4.70 ms over 3 ok runs
+2026-11-29T10:39:20Z     wrote results\raw\smoke_e1_repeat\20261129-103910_pg_tuned_t0_s1.csv
+2026-11-29T10:39:20Z [1/4] session 1 pg_tuned t0: done in 0.2 min
+2026-11-29T10:39:28Z service mongo healthy
+2026-11-29T10:39:28Z [2/4] session 1 mongo_base t0: start
+2026-11-29T10:39:36Z     q1 (select_test1): rows [7], median 4.33 ms over 3 ok runs
+2026-11-29T10:39:36Z     q2 (select_test2): rows [10], median 2.54 ms over 3 ok runs
+2026-11-29T10:39:36Z     wrote results\raw\smoke_e1_repeat\20261129-103930_mongo_base_t0_s1.csv
+2026-11-29T10:39:36Z [2/4] session 1 mongo_base t0: done in 0.1 min
+2026-11-29T10:39:42Z service pg-default healthy
+2026-11-29T10:39:42Z [3/4] session 1 pg_default t0: start
+2026-11-29T10:39:52Z     q2 (select_test2): rows [10], median 2.68 ms over 3 ok runs
+2026-11-29T10:39:52Z     q3 (select_test3): rows [4], median 3.38 ms over 3 ok runs
+2026-11-29T10:39:52Z     q4 (select_test4): rows [298], median 3.87 ms over 3 ok runs
+2026-11-29T10:39:52Z     q5 (select_test5): rows [352], median 3.31 ms over 3 ok runs
+2026-11-29T10:39:52Z     wrote results\raw\smoke_e1_repeat\20261129-103944_pg_default_t0_s1.csv
+2026-11-29T10:39:52Z [3/4] session 1 pg_default t0: done in 0.2 min
+2026-11-29T10:39:58Z service mongo healthy
+2026-11-29T10:39:58Z [4/4] session 1 mongo_opt t0: start
+2026-11-29T10:40:05Z     q1 (select_test1): rows [7], median 2.32 ms over 3 ok runs
+2026-11-29T10:40:05Z     wrote results\raw\smoke_e1_repeat\20261129-104000_mongo_opt_t0_s1.csv
+2026-11-29T10:40:05Z [4/4] session 1 mongo_opt t0: done in 0.1 min
+2026-11-29T10:40:05Z E1 repeats finished

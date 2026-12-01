@@ -1,0 +1,608 @@
+{
+ "seed": 20261127,
+ "rule": "per session: configs shuffled with Random(seed + session); each config runs the stages in order",
+ "runs": 30,
+ "warmup": 5,
+ "schedule": [
+  [
+   1,
+   "pg_tuned_noidx",
+   "s1"
+  ],
+  [
+   1,
+   "pg_tuned_noidx",
+   "s2"
+  ],
+  [
+   1,
+   "pg_tuned_noidx",
+   "s3"
+  ],
+  [
+   1,
+   "mongo_opt_nocomputed",
+   "s1"
+  ],
+  [
+   1,
+   "mongo_opt_nocomputed",
+   "s2"
+  ],
+  [
+   1,
+   "mongo_opt_nocomputed",
+   "s3"
+  ],
+  [
+   1,
+   "mongo_opt_nocover",
+   "s1"
+  ],
+  [
+   1,
+   "mongo_opt_nocover",
+   "s2"
+  ],
+  [
+   1,
+   "mongo_opt_nocover",
+   "s3"
+  ],
+  [
+   1,
+   "pg_tuned_nostored",
+   "s1"
+  ],
+  [
+   1,
+   "pg_tuned_nostored",
+   "s2"
+  ],
+  [
+   1,
+   "pg_tuned_nostored",
+   "s3"
+  ],
+  [
+   1,
+   "pg_tuned_noset",
+   "s1"
+  ],
+  [
+   1,
+   "pg_tuned_noset",
+   "s2"
+  ],
+  [
+   1,
+   "pg_tuned_noset",
+   "s3"
+  ],
+  [
+   1,
+   "mongo_opt_noidx",
+   "s1"
+  ],
+  [
+   1,
+   "mongo_opt_noidx",
+   "s2"
+  ],
+  [
+   1,
+   "mongo_opt_noidx",
+   "s3"
+  ],
+  [
+   1,
+   "pg_tuned",
+   "s1"
+  ],
+  [
+   1,
+   "pg_tuned",
+   "s2"
+  ],
+  [
+   1,
+   "pg_tuned",
+   "s3"
+  ],
+  [
+   1,
+   "mongo_opt_nosummary",
+   "s1"
+  ],
+  [
+   1,
+   "mongo_opt_nosummary",
+   "s2"
+  ],
+  [
+   1,
+   "mongo_opt_nosummary",
+   "s3"
+  ],
+  [
+   1,
+   "mongo_opt",
+   "s1"
+  ],
+  [
+   1,
+   "mongo_opt",
+   "s2"
+  ],
+  [
+   1,
+   "mongo_opt",
+   "s3"
+  ],
+  [
+   1,
+   "mongo_opt_noextref",
+   "s1"
+  ],
+  [
+   1,
+   "mongo_opt_noextref",
+   "s2"
+  ],
+  [
+   1,
+   "mongo_opt_noextref",
+   "s3"
+  ],
+  [
+   2,
+   "mongo_opt_nosummary",
+   "s1"
+  ],
+  [
+   2,
+   "mongo_opt_nosummary",
+   "s2"
+  ],
+  [
+   2,
+   "mongo_opt_nosummary",
+   "s3"
+  ],
+  [
+   2,
+   "mongo_opt_noidx",
+   "s1"
+  ],
+  [
+   2,
+   "mongo_opt_noidx",
+   "s2"
+  ],
+  [
+   2,
+   "mongo_opt_noidx",
+   "s3"
+  ],
+  [
+   2,
+   "mongo_opt_noextref",
+   "s1"
+  ],
+  [
+   2,
+   "mongo_opt_noextref",
+   "s2"
+  ],
+  [
+   2,
+   "mongo_opt_noextref",
+   "s3"
+  ],
+  [
+   2,
+   "pg_tuned_noidx",
+   "s1"
+  ],
+  [
+   2,
+   "pg_tuned_noidx",
+   "s2"
+  ],
+  [
+   2,
+   "pg_tuned_noidx",
+   "s3"
+  ],
+  [
+   2,
+   "pg_tuned_noset",
+   "s1"
+  ],
+  [
+   2,
+   "pg_tuned_noset",
+   "s2"
+  ],
+  [
+   2,
+   "pg_tuned_noset",
+   "s3"
+  ],
+  [
+   2,
+   "mongo_opt_nocover",
+   "s1"
+  ],
+  [
+   2,
+   "mongo_opt_nocover",
+   "s2"
+  ],
+  [
+   2,
+   "mongo_opt_nocover",
+   "s3"
+  ],
+  [
+   2,
+   "mongo_opt",
+   "s1"
+  ],
+  [
+   2,
+   "mongo_opt",
+   "s2"
+  ],
+  [
+   2,
+   "mongo_opt",
+   "s3"
+  ],
+  [
+   2,
+   "pg_tuned_nostored",
+   "s1"
+  ],
+  [
+   2,
+   "pg_tuned_nostored",
+   "s2"
+  ],
+  [
+   2,
+   "pg_tuned_nostored",
+   "s3"
+  ],
+  [
+   2,
+   "mongo_opt_nocomputed",
+   "s1"
+  ],
+  [
+   2,
+   "mongo_opt_nocomputed",
+   "s2"
+  ],
+  [
+   2,
+   "mongo_opt_nocomputed",
+   "s3"
+  ],
+  [
+   2,
+   "pg_tuned",
+   "s1"
+  ],
+  [
+   2,
+   "pg_tuned",
+   "s2"
+  ],
+  [
+   2,
+   "pg_tuned",
+   "s3"
+  ],
+  [
+   3,
+   "mongo_opt_noextref",
+   "s1"
+  ],
+  [
+   3,
+   "mongo_opt_noextref",
+   "s2"
+  ],
+  [
+   3,
+   "mongo_opt_noextref",
+   "s3"
+  ],
+  [
+   3,
+   "pg_tuned_nostored",
+   "s1"
+  ],
+  [
+   3,
+   "pg_tuned_nostored",
+   "s2"
+  ],
+  [
+   3,
+   "pg_tuned_nostored",
+   "s3"
+  ],
+  [
+   3,
+   "pg_tuned_noset",
+   "s1"
+  ],
+  [
+   3,
+   "pg_tuned_noset",
+   "s2"
+  ],
+  [
+   3,
+   "pg_tuned_noset",
+   "s3"
+  ],
+  [
+   3,
+   "mongo_opt",
+   "s1"
+  ],
+  [
+   3,
+   "mongo_opt",
+   "s2"
+  ],
+  [
+   3,
+   "mongo_opt",
+   "s3"
+  ],
+  [
+   3,
+   "mongo_opt_nosummary",
+   "s1"
+  ],
+  [
+   3,
+   "mongo_opt_nosummary",
+   "s2"
+  ],
+  [
+   3,
+   "mongo_opt_nosummary",
+   "s3"
+  ],
+  [
+   3,
+   "mongo_opt_nocomputed",
+   "s1"
+  ],
+  [
+   3,
+   "mongo_opt_nocomputed",
+   "s2"
+  ],
+  [
+   3,
+   "mongo_opt_nocomputed",
+   "s3"
+  ],
+  [
+   3,
+   "mongo_opt_nocover",
+   "s1"
+  ],
+  [
+   3,
+   "mongo_opt_nocover",
+   "s2"
+  ],
+  [
+   3,
+   "mongo_opt_nocover",
+   "s3"
+  ],
+  [
+   3,
+   "mongo_opt_noidx",
+   "s1"
+  ],
+  [
+   3,
+   "mongo_opt_noidx",
+   "s2"
+  ],
+  [
+   3,
+   "mongo_opt_noidx",
+   "s3"
+  ],
+  [
+   3,
+   "pg_tuned",
+   "s1"
+  ],
+  [
+   3,
+   "pg_tuned",
+   "s2"
+  ],
+  [
+   3,
+   "pg_tuned",
+   "s3"
+  ],
+  [
+   3,
+   "pg_tuned_noidx",
+   "s1"
+  ],
+  [
+   3,
+   "pg_tuned_noidx",
+   "s2"
+  ],
+  [
+   3,
+   "pg_tuned_noidx",
+   "s3"
+  ]
+ ],
+ "queries": {
+  "pg_tuned": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "mongo_opt": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "pg_tuned_noidx": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "pg_tuned_noset": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "pg_tuned_nostored": [
+   "q4"
+  ],
+  "mongo_opt_noidx": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6"
+  ],
+  "mongo_opt_nocomputed": [
+   "q4"
+  ],
+  "mongo_opt_noextref": [
+   "q6"
+  ],
+  "mongo_opt_nosummary": [
+   "q5"
+  ],
+  "mongo_opt_nocover": [
+   "q1",
+   "q2",
+   "q5"
+  ]
+ },
+ "variants": {
+  "pg_tuned_noidx": {
+   "base": "pg_tuned",
+   "container": "pg-tuned",
+   "suffix": "_tuned_noidx",
+   "queries": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6"
+   ],
+   "removes": "the indexes of pg_tuned.md section 2"
+  },
+  "pg_tuned_noset": {
+   "base": "pg_tuned",
+   "container": "pg-default",
+   "suffix": "_tuned",
+   "queries": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6"
+   ],
+   "removes": "the tuned settings (pg-default service)"
+  },
+  "pg_tuned_nostored": {
+   "base": "pg_tuned",
+   "container": "pg-tuned",
+   "suffix": "_tuned",
+   "queries": [
+    "q4"
+   ],
+   "removes": "the stored gross total"
+  },
+  "mongo_opt_noidx": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6"
+   ],
+   "removes": "the compound indexes (hidden)"
+  },
+  "mongo_opt_nocomputed": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q4"
+   ],
+   "removes": "the computed gross total"
+  },
+  "mongo_opt_noextref": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q6"
+   ],
+   "removes": "the extended reference"
+  },
+  "mongo_opt_nosummary": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q5"
+   ],
+   "removes": "the review summary"
+  },
+  "mongo_opt_nocover": {
+   "base": "mongo_opt",
+   "container": "mongo",
+   "suffix": "_opt",
+   "queries": [
+    "q1",
+    "q2",
+    "q5"
+   ],
+   "removes": "the covered projections"
+  }
+ }
+}

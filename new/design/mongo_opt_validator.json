@@ -1,0 +1,89 @@
+{
+  "customers": {
+    "bsonType": "object",
+    "required": ["_id", "firstName", "email"],
+    "properties": {
+      "_id": {"bsonType": ["int", "long"]},
+      "firstName": {"bsonType": "string"},
+      "secondName": {"bsonType": ["string", "null"]},
+      "email": {"bsonType": "string"},
+      "phone": {"bsonType": ["string", "null"]},
+      "address": {
+        "bsonType": ["object", "null"],
+        "required": ["houseNo", "street", "city", "country"],
+        "properties": {
+          "houseNo": {"bsonType": "string"},
+          "apartNo": {"bsonType": ["string", "null"]},
+          "postalCode": {"bsonType": ["string", "null"]},
+          "street": {"bsonType": "string"},
+          "city": {"bsonType": "string"},
+          "country": {"bsonType": "string"}
+        }
+      }
+    }
+  },
+  "products": {
+    "bsonType": "object",
+    "required": ["_id", "productName", "price", "stock"],
+    "properties": {
+      "_id": {"bsonType": ["int", "long"]},
+      "productName": {"bsonType": "string"},
+      "description": {"bsonType": ["string", "null"]},
+      "price": {"bsonType": ["double", "int", "long", "decimal"]},
+      "stock": {"bsonType": ["int", "long"]},
+      "brand": {
+        "bsonType": ["object", "null"],
+        "required": ["brandName"],
+        "properties": {"brandName": {"bsonType": "string"}}
+      },
+      "categories": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": ["categoryName"],
+          "properties": {"categoryName": {"bsonType": "string"}}
+        }
+      }
+    }
+  },
+  "orders": {
+    "bsonType": "object",
+    "required": ["_id", "orderDate"],
+    "properties": {
+      "_id": {"bsonType": ["int", "long"]},
+      "orderDate": {"bsonType": "date"},
+      "status": {"enum": ["Pending", "Shipped", "Delivered", "Cancelled", null]},
+      "paymentMethod": {"enum": ["Credit Card", "PayPal", "Bank Transfer", "Cash on Delivery", null]},
+      "customer": {
+        "bsonType": ["object", "null"],
+        "properties": {"customerID": {"bsonType": ["int", "long", "null"]}}
+      },
+      "totalAmount": {"bsonType": ["double", "int", "long", "decimal", "null"]},
+      "items": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": ["quantity", "unitPrice"],
+          "properties": {
+            "productID": {"bsonType": ["int", "long", "null"]},
+            "quantity": {"bsonType": ["int", "long"]},
+            "unitPrice": {"bsonType": ["double", "int", "long", "decimal"]},
+            "discount": {"bsonType": ["double", "int", "long", "decimal", "null"]}
+          }
+        }
+      }
+    }
+  },
+  "reviews": {
+    "bsonType": "object",
+    "required": ["_id"],
+    "properties": {
+      "_id": {"bsonType": ["int", "long"]},
+      "customerID": {"bsonType": ["int", "long", "null"]},
+      "productID": {"bsonType": ["int", "long", "null"]},
+      "rating": {"bsonType": ["int", "long", "null"], "minimum": 1, "maximum": 5},
+      "comment": {"bsonType": ["string", "null"]},
+      "reviewDate": {"bsonType": ["date", "null"]}
+    }
+  }
+}

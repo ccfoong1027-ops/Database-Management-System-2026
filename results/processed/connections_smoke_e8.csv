@@ -1,0 +1,2 @@
+n_on,n_off,median_on_ms,median_off_ms,ratio,ratio_lo,ratio_hi,p,cliffs_delta,magnitude
+30,30,51.1202,41.7468,1.22453,1.06903,1.50306,0.00100353,0.495556,large

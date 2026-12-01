@@ -1,9 +1,17 @@
-# analysis/ — summaries and statistics (N08, N18, N19)
+# analysis/ — summaries and statistics
 
 | File | What it does |
 |---|---|
 | `summarise.py` | Per (config, stage, query): n, failed, mean, SD, min, p50/p95/p99, max, CV, row counts; plus session medians. `python -m new.analysis.summarise e1` |
 | `stats.py` | The statistics frozen in `docs/prereg.md` section 8. `python -m new.analysis.stats e1` -> `results/processed/stats_e1.csv` |
+| `repeats.py` | E1 high-CV repeats sensitivity -> `stats_e1_with_repeats.csv` |
+| `scaling.py` | E2 growth ratios and scaling exponents -> `scaling_e2.csv` |
+| `throughput.py`, `resources.py`, `write_latency.py` | E3/E4 throughput and latency, CPU/RAM, H3 write p95 (summary + per repetition) |
+| `auth_overhead.py` | E8 authentication on vs off -> `stats_e8.csv`, `connections_e8.csv` |
+| `resources_summary.py` | E5 CPU and memory summary and storage cost per optimisation -> `resources_summary_e5.csv`, `storage_cost_e5.csv` |
+| `figures.py` | Figures and tables -> `results/figures/` |
+| `hypotheses.py` | Verdict per hypothesis H1–H5 (prereg 3 rules) -> `hypotheses.csv`, `hypotheses.md` |
+| `run_all.py` | Regenerates all of the above from `results/raw/` (`python -m new.analysis.run_all`); reproduces the committed files byte for byte |
 
 ## `stats.py` in short
 
@@ -22,6 +30,7 @@ For each family pair present in the data and each (stage, query):
 | `cliffs_delta`, `magnitude` | P(a > b) − P(a < b); positive = a slower. negligible < 0.147 ≤ small < 0.33 ≤ medium < 0.474 ≤ large |
 | `sessions_a/b`, `session_median_a/b`, `session_ratio` | Session medians (runs are not fully independent), the median of them, and their ratio |
 | `gap_closed` | Family 2 only (H2): `yes` if the ratio CI includes 1.0 or lies below it, `no` if entirely above |
+| `note` | prereg-v2 D3: a cell where one side has no successful measured run is listed but not tested ("not completed within 600 s" if it timed out); it does not count in Holm |
 
 Implementation choices where the prereg is silent (not deviations): percentile bootstrap; each
 CI starts its own generator with the seed and the samples are sorted first, so results do not

@@ -1,0 +1,7 @@
+stage,config,query,rows,key_hash,value_sum,order_ok,error,checked_utc,method
+s1,mongo_base,q1,55,bef2bd295df7eaf62e4d76d6fbc79d9c47295dcb7403d86051d18fc68f3793ca,,,,2026-11-29T06:40:37+00:00,query
+s1,mongo_base,q2,31,906224a8db41c592a84e3e30cb69b1bbc88d6bd1cb93e99300ab250ab2c9fb0a,,,,2026-11-29T06:40:37+00:00,query
+s1,mongo_base,q3,327,,,,,2026-11-29T06:40:37+00:00,query
+s1,mongo_base,q4,4543,,37621271.36,,,2026-11-29T06:40:37+00:00,query
+s1,mongo_base,q5,4523,42d6db4a63179f7cbfae67d7b6f15e25e7d1acbf55b7019ea2ecd9302a45aefd,,,,2026-11-29T06:40:37+00:00,two-step
+s1,mongo_base,q6,257,,1917673.64,1,,2026-11-29T06:40:37+00:00,two-step

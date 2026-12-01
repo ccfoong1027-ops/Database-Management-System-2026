@@ -1,0 +1,274 @@
+{
+  "git_commit": "73523799e9a67184110f94791b7d334a2c4fd5ce",
+  "git_dirty": true,
+  "args": {
+    "exp": "e4",
+    "config": "pg_default",
+    "stage": "s1",
+    "clients": "8",
+    "reps": 5,
+    "first_rep": 1,
+    "ramp": 10.0,
+    "window": 60.0,
+    "db": null,
+    "pool_stage": null,
+    "write_pct": "0",
+    "write_pcts": [
+      0
+    ]
+  },
+  "seed": 20261127,
+  "literals": {
+    "city": "New Angel",
+    "brand_prefix": "A",
+    "price_min": 100,
+    "price_max": 300,
+    "brand_from": "E",
+    "brand_to": "M",
+    "categories": [
+      "Cultural",
+      "Population",
+      "Role"
+    ],
+    "stock_min": 10,
+    "date_from": "2024-01-01",
+    "date_to": "2024-12-31",
+    "total_min": 300,
+    "rating_below": 3,
+    "country": "Cameroon",
+    "payment": "PayPal"
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gb": 15.6,
+    "power_plugged": true
+  },
+  "python": "3.12.10",
+  "psycopg": "3.3.9",
+  "pymongo": "4.20.2",
+  "container": {
+    "name": "pg-default",
+    "image": "postgres:17.5",
+    "image_digest": "sha256:aadf2c0696f5ef357aa7a68da995137f0cf17bad0bf6e1f17de06ae5c769b302",
+    "nano_cpus": "4000000000",
+    "memory_bytes": "6442450944"
+  },
+  "server_version": "PostgreSQL 17.5 (Debian 17.5-1.pgdg130+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "settings": {
+    "effective_cache_size": {
+      "setting": "524288",
+      "unit": "8kB",
+      "source": "command line"
+    },
+    "effective_io_concurrency": {
+      "setting": "1",
+      "unit": null,
+      "source": "default"
+    },
+    "fsync": {
+      "setting": "on",
+      "unit": null,
+      "source": "default"
+    },
+    "jit": {
+      "setting": "on",
+      "unit": null,
+      "source": "default"
+    },
+    "maintenance_work_mem": {
+      "setting": "65536",
+      "unit": "kB",
+      "source": "default"
+    },
+    "max_parallel_workers_per_gather": {
+      "setting": "2",
+      "unit": null,
+      "source": "default"
+    },
+    "random_page_cost": {
+      "setting": "4",
+      "unit": null,
+      "source": "default"
+    },
+    "shared_buffers": {
+      "setting": "16384",
+      "unit": "8kB",
+      "source": "command line"
+    },
+    "synchronous_commit": {
+      "setting": "on",
+      "unit": null,
+      "source": "default"
+    },
+    "track_io_timing": {
+      "setting": "on",
+      "unit": null,
+      "source": "command line"
+    },
+    "work_mem": {
+      "setting": "4096",
+      "unit": "kB",
+      "source": "command line"
+    }
+  },
+  "indexes": [
+    "address_pkey",
+    "brand_pkey",
+    "category_pkey",
+    "city_pkey",
+    "country_countryname_key",
+    "country_pkey",
+    "customer_email_key",
+    "customer_pkey",
+    "customerorder_pkey",
+    "orderitem_pkey",
+    "orderstatus_pkey",
+    "paymentmethod_pkey",
+    "product_pkey",
+    "productcategory_pkey",
+    "review_pkey",
+    "street_pkey"
+  ],
+  "database": "ecom_s1",
+  "pools_built_from": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "protocol": {
+    "ramp_s": 10.0,
+    "window_s": 60.0,
+    "reps": 5,
+    "closed_loop": true,
+    "think_time_s": 0,
+    "client_seed": "20261127 + client number"
+  },
+  "run_id": "c72fd4f23780",
+  "clients": 8,
+  "write_pct": 0,
+  "rep": 2,
+  "started_utc": "2026-11-30T10:11:34+00:00",
+  "fingerprint_before": {
+    "orders": 9000,
+    "orderitems": 48963,
+    "stock_sum": 247888
+  },
+  "durability": {
+    "postgres": {
+      "fsync": "on",
+      "synchronous_commit": "on"
+    }
+  },
+  "t_start_utc": "2026-11-30T10:11:36.775750+00:00",
+  "resources": {
+    "cpu_pct_mean": 383.87,
+    "cpu_pct_max": 416.0,
+    "mem_mb_mean": 69.4,
+    "mem_mb_max": 75.76,
+    "samples": 73,
+    "monitor_error": null,
+    "gaps": 0,
+    "window_cpu_pct_mean": 401.82,
+    "window_cpu_pct_max": 416.0,
+    "window_mem_mb_mean": 70.59,
+    "window_mem_mb_max": 75.76,
+    "window_samples": 60,
+    "file": "20261130-101134_pg_default_s1_c8_w0_r2.resources.csv"
+  },
+  "host_cpu_pct_1s": [
+    47.7,
+    59.9,
+    62.5,
+    61.8,
+    66.4,
+    62.1,
+    68.3,
+    66.6,
+    63.2,
+    58.9,
+    58.7,
+    66.3,
+    64.8,
+    62.4,
+    59.5,
+    59.2,
+    59.3,
+    67.9,
+    63.6,
+    59.3,
+    61.6,
+    61.4,
+    66.5,
+    60.5,
+    59.4,
+    62.4,
+    60.2,
+    62.6,
+    64.2,
+    64.5,
+    67.5,
+    65.1,
+    62.0,
+    60.8,
+    65.2,
+    65.6,
+    59.3,
+    63.9,
+    63.3,
+    60.7,
+    64.3,
+    66.1,
+    61.0,
+    59.2,
+    62.9,
+    59.8,
+    62.9,
+    55.5,
+    65.3,
+    77.8,
+    84.8,
+    74.1,
+    61.7,
+    54.2,
+    60.0,
+    61.1,
+    57.2,
+    54.3,
+    56.4,
+    60.1,
+    59.3,
+    57.0,
+    55.6,
+    61.5,
+    58.2,
+    58.7,
+    58.1,
+    55.6,
+    58.4,
+    60.1,
+    34.9
+  ],
+  "client_errors": [],
+  "ops_per_client": {
+    "1": 1706,
+    "2": 1544,
+    "3": 1594,
+    "4": 1660,
+    "5": 1604,
+    "6": 1636,
+    "7": 1690,
+    "8": 1605
+  },
+  "inserted_orders": 0,
+  "unconfirmed_order_attempts": 0,
+  "stock_decremented": 0,
+  "fingerprint_after_restore": {
+    "orders": 9000,
+    "orderitems": 48963,
+    "stock_sum": 247888
+  },
+  "restore_ok": true,
+  "finished_utc": "2026-11-30T10:12:49+00:00"
+}

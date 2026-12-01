@@ -1,0 +1,227 @@
+{
+  "git_commit": "73523799e9a67184110f94791b7d334a2c4fd5ce",
+  "git_dirty": true,
+  "args": {
+    "exp": "e4",
+    "config": "mongo_opt",
+    "stage": "s2",
+    "clients": "8",
+    "reps": 5,
+    "first_rep": 1,
+    "ramp": 10.0,
+    "window": 60.0,
+    "db": null,
+    "pool_stage": null,
+    "write_pct": "0",
+    "write_pcts": [
+      0
+    ]
+  },
+  "seed": 20261127,
+  "literals": {
+    "city": "New Angel",
+    "brand_prefix": "A",
+    "price_min": 100,
+    "price_max": 300,
+    "brand_from": "E",
+    "brand_to": "M",
+    "categories": [
+      "Cultural",
+      "Population",
+      "Role"
+    ],
+    "stock_min": 10,
+    "date_from": "2024-01-01",
+    "date_to": "2024-12-31",
+    "total_min": 300,
+    "rating_below": 3,
+    "country": "Cameroon",
+    "payment": "PayPal"
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gb": 15.6,
+    "power_plugged": true
+  },
+  "python": "3.12.10",
+  "psycopg": "3.3.9",
+  "pymongo": "4.20.2",
+  "container": {
+    "name": "mongo-rs",
+    "image": "mongo:7.0.14",
+    "image_digest": "sha256:0032d2ca20db5fa34926f196c8a43b74e34ed239a7f2453ff1505b6f12ba8ea6",
+    "nano_cpus": "4000000000",
+    "memory_bytes": "6442450944"
+  },
+  "server_version": "7.0.14",
+  "cmd_line": [
+    "mongod",
+    "--bind_ip_all",
+    "--replSet",
+    "rs0"
+  ],
+  "wiredtiger_cache_bytes": 2684354560,
+  "indexes": {
+    "customers": [
+      "_id_",
+      "ix_q1_city_covered"
+    ],
+    "orders": [
+      "_id_",
+      "ix_q4_date_gross",
+      "ix_q6_pay_country_date"
+    ],
+    "products": [
+      "_id_",
+      "ix_q2_brand_price_covered",
+      "ix_q3_cat_brand_stock",
+      "ix_q5_minrating_covered"
+    ],
+    "reviews": [
+      "_id_"
+    ]
+  },
+  "database": "ecom_s2_opt",
+  "pools_built_from": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "protocol": {
+    "ramp_s": 10.0,
+    "window_s": 60.0,
+    "reps": 5,
+    "closed_loop": true,
+    "think_time_s": 0,
+    "client_seed": "20261127 + client number"
+  },
+  "run_id": "e1e61b6d06ac",
+  "clients": 8,
+  "write_pct": 0,
+  "rep": 3,
+  "started_utc": "2026-11-30T07:35:53+00:00",
+  "fingerprint_before": {
+    "orders": 100000,
+    "orderitems": 551199,
+    "stock_sum": 5001634
+  },
+  "durability": {
+    "mongodb_write_concern": {
+      "w": 1,
+      "j": true
+    },
+    "transactions": "replica set rs0, with_transaction"
+  },
+  "t_start_utc": "2026-11-30T07:35:57.396630+00:00",
+  "resources": {
+    "cpu_pct_mean": 360.92,
+    "cpu_pct_max": 404.15,
+    "mem_mb_mean": 1386.06,
+    "mem_mb_max": 1464.47,
+    "samples": 74,
+    "monitor_error": null,
+    "gaps": 0,
+    "window_cpu_pct_mean": 381.19,
+    "window_cpu_pct_max": 401.48,
+    "window_mem_mb_mean": 1386.24,
+    "window_mem_mb_max": 1464.47,
+    "window_samples": 60,
+    "file": "20261130-073553_mongo_opt_s2_c8_w0_r3.resources.csv"
+  },
+  "host_cpu_pct_1s": [
+    47.2,
+    70.6,
+    75.7,
+    79.6,
+    78.4,
+    66.3,
+    87.4,
+    79.8,
+    71.6,
+    83.8,
+    77.3,
+    79.5,
+    69.1,
+    76.8,
+    70.1,
+    73.8,
+    71.2,
+    69.6,
+    79.6,
+    78.3,
+    66.4,
+    77.0,
+    73.4,
+    79.0,
+    70.3,
+    80.1,
+    74.4,
+    73.7,
+    71.0,
+    76.1,
+    81.0,
+    72.2,
+    77.5,
+    79.7,
+    81.1,
+    71.7,
+    77.9,
+    83.5,
+    84.8,
+    68.7,
+    69.4,
+    77.0,
+    73.6,
+    67.0,
+    71.0,
+    77.1,
+    83.1,
+    87.1,
+    80.2,
+    76.7,
+    75.0,
+    70.7,
+    74.1,
+    81.8,
+    76.5,
+    67.7,
+    74.4,
+    76.0,
+    77.3,
+    74.5,
+    78.4,
+    78.9,
+    88.8,
+    85.4,
+    79.8,
+    73.7,
+    66.9,
+    65.9,
+    78.8,
+    78.1,
+    50.1
+  ],
+  "client_errors": [],
+  "ops_per_client": {
+    "1": 544,
+    "2": 530,
+    "3": 560,
+    "4": 541,
+    "5": 500,
+    "6": 542,
+    "7": 561,
+    "8": 505
+  },
+  "inserted_orders": 0,
+  "unconfirmed_order_attempts": 0,
+  "stock_decremented": 0,
+  "fingerprint_after_restore": {
+    "orders": 100000,
+    "orderitems": 551199,
+    "stock_sum": 5001634
+  },
+  "restore_ok": true,
+  "finished_utc": "2026-11-30T07:37:10+00:00"
+}

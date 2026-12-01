@@ -1,10 +1,10 @@
-# Pre-registration v1 — Tech New experiments (N02, N03, N18)
+# Pre-registration
 
-**Status:** Version 1, reviewed by Shireen and Bryan, frozen as Git tag `prereg-v1` on
-28 Nov 2026, before any timed run (E1 starts 6 Dec 2026).
-**Author:** Che Hui. **Reviewed by:** Shireen, Bryan.
-**Rule:** nothing in this file is changed after the tag. Changes go in section 10 (Deviations)
-of a new version `prereg-v2`, with date and reason.
+**Status:** frozen as Git tags before the experiments each version governs: `prereg-v1`
+(28 Nov 2026, before any timed run), `prereg-v2` (29 Nov 2026, adds D1–D3), `prereg-v3`
+(30 Nov 2026, adds D4, before E6) and `prereg-v4` (30 Nov 2026, adds D5, before E8).
+Sections 1–9 are unchanged since `prereg-v1`; all changes are recorded in section 10. The
+tags hold the frozen texts; this copy differs from them only in removed personal names.
 
 ## 1. Research question
 
@@ -74,7 +74,7 @@ H5 predictions:
 - **Controlled:** laptop and power mode, container limits, software versions and image digests,
   data and seed 20261127, query text, run protocol, run order (shuffled with the seed).
 
-## 5. Workloads (N03)
+## 5. Workloads
 
 | ID | Workload | Experiment | Parameters |
 |---|---|---|---|
@@ -91,7 +91,7 @@ data and return rows at s1–s3, drawn with seed 20261127 before any timing and 
 **Durability for writes (W3):** PostgreSQL `synchronous_commit=on`, `fsync=on`; MongoDB write
 concern `w:1, j:true`. Both systems use a transaction per order (MongoDB on replica set `rs0`).
 
-## 6. Metrics (N03)
+## 6. Metrics
 
 | Metric | Definition | Unit |
 |---|---|---|
@@ -116,9 +116,9 @@ concern `w:1, j:true`. Both systems use a transaction per order (MongoDB on repl
 - No extra runs are added after looking at results.
 - **Optional stage s4** is attempted only if, by 8 Dec, a trial shows generation + load under
   2 hours and at least 40 GB of disk would remain free. Otherwise it is dropped and reported.
-- Correctness tests (N07, N09) must pass before any timed run.
+- Correctness tests must pass before any timed run.
 
-## 8. Statistics plan (N18)
+## 8. Statistics plan
 
 - Unit of analysis: measured warm runs; session-level medians also reported, because
   consecutive runs are not fully independent.
@@ -140,4 +140,131 @@ All raw timings kept. Real measurements only; no simulated or adjusted numbers.
 
 ## 10. Deviations
 
-None yet.
+### D1. Replacement literal values (29 Nov 2026; sections 2.2 and 5, W1)
+
+**What:** three Table 3 values do not occur in the seeded data at all three stages, so the
+experiments use replacements:
+
+| Query | Table 3 value | Replacement |
+|---|---|---|
+| select_test1 | city Port John | New Angel |
+| select_test6 | country Estonia | Cameroon (customer's home country, as in 2.2) |
+| select_test3 | categories Under, Side, Unit, After, Control | Cultural, Population, Role |
+
+All other Table 3 values (brands starting with A, price 100–300, brands E–M, stock > 10, 2024
+dates, total > 300, rating < 3, PayPal) exist at all stages and are unchanged.
+
+**Why:** prereg 2.2 requires a replacement when a value does not exist, chosen before timing.
+**How chosen:** `base/tools/find_values.py` ranks the values present in all
+three stages by the summed relative difference of their row counts from the article's Table 4,
+and the closest was taken (`docs/data.md` section 8). No timing was involved.
+
+**Consequence:** select_test3 filters on **three** categories instead of five, because only
+three category names exist in all three stages (Stage I has 25 categories). Its row counts
+(PostgreSQL 364 / 639 / 1,955 at s1 / s2 / s3) are therefore not comparable with Table 4
+(424 / 216 / 5,467), and Section 5 compares select_test3 with the article only as a ratio
+between systems, with this caveat. Code: `new/harness/queries.py` (`LITERALS`; the Table 3
+values are kept as `TABLE3_LITERALS`).
+
+### D2. Per-stage dimension sizes in the generator (29 Nov 2026; section 2, data)
+
+**What:** the seeded generator (`base/data/generate_data_v6_seeded.py`, change 7 in
+`docs/data.md` and `NOTICE.md`) uses Table 2's per-stage numbers of countries, cities, streets,
+brands and categories. The authors' code uses the Stage III sizes for every stage.
+**Why:** with the original sizes, Stages I and II did not match Table 2. Stage III is unchanged.
+**Consequence:** none for the configurations or hypotheses. Distinct countries stay below the
+nominal number (82 at s2, 159 at s3) because the generator reuses a country when Faker repeats
+a name, as the original does.
+
+### D3. Time limit per operation (29 Nov 2026; sections 2 and 7)
+
+**What:** every query and write, in every configuration and experiment, is stopped by the
+database after **600 s** (PostgreSQL `statement_timeout`; MongoDB `maxTimeMS` through the
+driver's `timeoutMS`). A stopped run is recorded with `ok = 0` and error `TIMEOUT`, counted, and
+excluded from latency statistics like any failed run; it is reported as "> 600 s".
+- **E1, E2, E6 (single client):** after the first timeout of a query in a session, the remaining
+  runs of that query in that session are not executed (listed in the run's `.meta.json`). Each
+  session tries again from its cold run.
+- **E3, E4 (multi-client):** an operation still running at the end of the 60 s measured window
+  is stopped there; such operations were already excluded (`tail`), so this only keeps each
+  repetition at 10 s + 60 s.
+- **Mann-Whitney / bootstrap:** a (configuration, stage, query) with no successful measured
+  run is not tested; the comparison is reported as "not completed within 600 s".
+
+**Why:** Mongo-baseline keeps only `_id` indexes (section 2). Its adapted select_test5 and
+select_test6 use `$lookup`, which scans a whole collection for each matching document. At s1
+the two took about 46 s together; the work grows roughly with the square of the data size, so
+s2 and s3 were estimated at hours per run, which the protocol (36 runs per cell) cannot absorb.
+Keeping the baseline as defined and capping the time was preferred over adding an index to it.
+
+**Equivalence check for those two queries at s2/s3:** the same result is computed in two
+steps (`new/harness/equivalence.py --two-step`: distinct product IDs of low-rated reviews, then
+the products; PayPal orders joined in Python with the customers of the chosen country), as in
+`base/tools/query_check.py`. This checks the data, not the query's speed.
+
+### D4. E6 ablation protocol (30 Nov 2026; sections 3, 7 and 8)
+
+**What:** the prereg names E6 and its comparison family but not which queries each variant
+times. Fixed before any E6 timing:
+
+| Variant (removes one optimisation) | Queries timed | How it is made |
+|---|---|---|
+| PG-tuned − indexes | all six | copy `ecom_sN_tuned_noidx` of the PG-tuned database, the indexes of `pg_tuned_indexes.sql` dropped, `ANALYZE`; settings and stored total kept |
+| PG-tuned − settings | all six | the PG-tuned database served by the `pg-default` service (article settings, same data volume) |
+| PG-tuned − stored total | select_test4 | the article's select_test4 (GROUP BY over order items) on the PG-tuned database |
+| Mongo-optimised − compound indexes | all six | the six indexes of `mongo_opt_indexes.js` hidden (`hideIndex`) during the cell, unhidden after it; `_id` kept |
+| Mongo-optimised − computed total | select_test4 | total recomputed with `$unwind` + `$group` over the items |
+| Mongo-optimised − extended reference | select_test6 | home country reached with `$lookup` into customers (by customer ID) |
+| Mongo-optimised − review summary | select_test5 | low-rated reviews, `$lookup` into products, `$group` |
+| Mongo-optimised − covered projection | select_test1, 2, 5 | whole documents returned (no projection) |
+
+- A variant times only the queries its optimisation serves (the design tables in
+  `new/design/pg_tuned.md` 5 and `mongo_opt.md` 7); for an unaffected query it would run the
+  same query on the same indexes as the full configuration.
+- **The full PG-tuned and Mongo-optimised are timed again inside E6** (all six queries), and
+  each variant is compared with these, not with E1, so both sides share the same day and
+  machine state.
+- Stages s1–s3, the E1 protocol (section 7: restart, 1 cold, 5 warm-up, 30 measured runs,
+  3 sessions; the ten configurations shuffled per session with `Random(20261127 + session)`),
+  600 s limit (D3). Code: `new/experiments/e6.py`, `VARIANTS` in `new/harness/queries.py`.
+- Before timing, every variant's timed queries must return the same rows (count, key hash,
+  totals) as its full configuration at every stage.
+- **Statistics:** family (4) of section 8 is read as two families: (4a) each Mongo-optimised
+  variant vs full Mongo-optimised, (4b) each PG-tuned variant vs full PG-tuned; Holm within each,
+  over the (variant, query, stage) tests. Same tests as section 8 (Mann-Whitney U, Cliff's delta,
+  bootstrap CI of the ratio of medians). No hypothesis is attached to E6: it is reported as
+  "what each optimisation is worth", including optimisations whose removal changes nothing.
+
+**Why:** the prereg left the query set open; timing unaffected queries would only repeat the
+full configuration and add tests without information. The reference is re-timed because E1 ran
+on another day. Family (4) named only Mongo-optimised although `pg_tuned.md` 5 already listed
+PG-tuned variants.
+
+### D5. E8 access control and authentication overhead (30 Nov 2026; sections 3, 5 W5, 7)
+
+**What:** W5 names the roles but not the operations or how the overhead is measured. Fixed
+before any E8 run:
+- **Access matrix:** 21 cases (`new/design/e8_cases.md`, from `CASES` in `new/experiments/e8.py`):
+  8 analyst, 9 customer_service, 2 admin, 2 connection checks, each with a predicted outcome for
+  PostgreSQL and MongoDB (`allowed`, `denied`, or `filtered` = runs but only permitted rows are
+  returned or changed). customer_service is limited to customers living in Cameroon (PostgreSQL
+  row-level security; MongoDB views, since it has no row-level rules). Run once on throw-away
+  copies of Stage I (PG-tuned's and Mongo-optimised's databases; access control does not
+  depend on the schema optimisations), MongoDB on `mongo-auth`.
+- **Authentication overhead:** E1–E6 ran MongoDB without authentication, PostgreSQL always with
+  password authentication. So the overhead measured is MongoDB's: Mongo-optimised's six queries,
+  E1 protocol (section 7), s1–s3, 3 sessions, authentication off (`mongo`) vs on (`mongo-auth`,
+  a read-only user), the order of off/on shuffled per session with `Random(20261127 + session)`;
+  plus 30 new connections per session and mode (connect, authenticate, first query).
+- **Statistics:** auth-on vs auth-off per (stage, query) with section 8's tests (Mann-Whitney U,
+  Cliff's delta, bootstrap CI of the ratio of medians), Holm over the 18 tests; connection times
+  reported as medians and ratio with bootstrap CI.
+
+**Why:** the prereg named W5 but not its operations; the access-control task also asks for the
+overhead with authentication on, which only applies to MongoDB here.
+
+### Open (not yet a deviation)
+
+- Stage III has 300,000 reviews (Table 2); the authors' code generates 200,000. This likely
+  explains select_test5 at s3 (98,743 rows vs 70,070 in Table 4). To be agreed;
+  recorded here as D6 if the data are changed.

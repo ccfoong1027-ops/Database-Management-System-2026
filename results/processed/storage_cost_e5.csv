@@ -1,0 +1,19 @@
+stage,system,optimisation,mb
+s1,PostgreSQL,14 query-matched indexes,2.3
+s1,PostgreSQL,"stored gross total (customerorder growth, upper bound)",0.7
+s1,PostgreSQL,total PG-tuned minus PG-default,3.0
+s1,MongoDB,6 compound indexes,1.1
+s1,MongoDB,"document changes (computed total, extended reference, summary, IDs)",-0.6
+s1,MongoDB,total Mongo-optimised minus Mongo-baseline,0.5
+s2,PostgreSQL,14 query-matched indexes,27.5
+s2,PostgreSQL,"stored gross total (customerorder growth, upper bound)",7.3
+s2,PostgreSQL,total PG-tuned minus PG-default,35.6
+s2,MongoDB,6 compound indexes,18.2
+s2,MongoDB,"document changes (computed total, extended reference, summary, IDs)",0.8
+s2,MongoDB,total Mongo-optimised minus Mongo-baseline,18.8
+s3,PostgreSQL,14 query-matched indexes,82.0
+s3,PostgreSQL,"stored gross total (customerorder growth, upper bound)",22.5
+s3,PostgreSQL,total PG-tuned minus PG-default,109.6
+s3,MongoDB,6 compound indexes,52.9
+s3,MongoDB,"document changes (computed total, extended reference, summary, IDs)",2.7
+s3,MongoDB,total Mongo-optimised minus Mongo-baseline,55.0

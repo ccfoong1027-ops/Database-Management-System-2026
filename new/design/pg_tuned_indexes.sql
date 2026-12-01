@@ -1,4 +1,4 @@
--- PG-tuned: indexes and stored gross order total (N04).
+-- PG-tuned: indexes and stored gross order total.
 -- Run on a COPY of each stage, never on the PG-default databases:
 --   CREATE DATABASE ecom_s3_tuned TEMPLATE ecom_s3;   (no other connections to ecom_s3)
 --   psql -U bench -d ecom_s3_tuned -v ON_ERROR_STOP=1 -f new/design/pg_tuned_indexes.sql

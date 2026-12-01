@@ -264,64 +264,531 @@ pools:
         payment: Bank Transfer
     writes:
       customers:
-      - customerID: 6
-        email: jenniferfox@example.net
-      - customerID: 53
-        email: hudsonmark@example.net
-      - customerID: 78
-        email: tinamartinez@example.net
-      - customerID: 79
-        email: ydavies@example.net
+      - customerID: 100
+        email: jill29@example.com
       - customerID: 110
         email: otaylor@example.com
-      - customerID: 116
-        email: jamesriley@example.com
-      - customerID: 121
-        email: aliciathompson@example.net
-      - customerID: 124
-        email: chadmendez@example.org
-      - customerID: 143
-        email: acoleman@example.org
-      - customerID: 169
-        email: amandahamilton@example.org
-      - customerID: 178
-        email: dpeters@example.org
-      - customerID: 195
-        email: stacy30@example.com
-      - customerID: 230
-        email: patrick91@example.org
-      - customerID: 291
-        email: robertharding@example.net
-      - customerID: 299
-        email: alexander23@example.org
-      - customerID: 322
-        email: hayestheresa@example.net
-      - customerID: 336
-        email: scline@example.net
-      - customerID: 357
-        email: vtrevino@example.com
-      - customerID: 376
-        email: daniel23@example.org
-      - customerID: 392
-        email: pcompton@example.com
+      - customerID: 118
+        email: johnstonterrance@example.org
+      - customerID: 141
+        email: amy36@example.com
+      - customerID: 158
+        email: vgallegos@example.net
+      - customerID: 166
+        email: hopkinscolin@example.net
+      - customerID: 175
+        email: lorraine31@example.org
+      - customerID: 197
+        email: littlecathy@example.net
+      - customerID: 204
+        email: lawrenceschultz@example.org
+      - customerID: 205
+        email: johnsonearl@example.net
+      - customerID: 225
+        email: irush@example.net
+      - customerID: 264
+        email: owenbeverly@example.com
+      - customerID: 265
+        email: rmoody@example.org
+      - customerID: 266
+        email: davidsonpaula@example.com
+      - customerID: 273
+        email: tina48@example.net
+      - customerID: 295
+        email: laura88@example.com
+      - customerID: 341
+        email: meyercynthia@example.net
+      - customerID: 366
+        email: cwiggins@example.org
+      - customerID: 382
+        email: christinamartin@example.com
+      - customerID: 385
+        email: wattskaren@example.net
       products:
-      - 12
-      - 14
-      - 45
-      - 80
-      - 83
-      - 87
-      - 88
-      - 126
-      - 136
-      - 146
-      - 177
-      - 197
-      - 216
-      - 247
-      - 249
-      - 260
-      - 330
-      - 339
-      - 385
-      - 490
+      - 5
+      - 20
+      - 79
+      - 82
+      - 93
+      - 101
+      - 104
+      - 128
+      - 135
+      - 158
+      - 174
+      - 176
+      - 194
+      - 204
+      - 205
+      - 295
+      - 301
+      - 337
+      - 355
+      - 424
+  s1:
+    built_from: &id001
+    - s1
+    - s2
+    - s3
+    seed: 20261127
+    size: 20
+    candidates: &id002
+      q1: 97
+      q2: 21
+      q3: 398
+      q4: 24
+      q5: 5
+      q6: 40
+    reads: &id003
+      q1:
+      - city: West Robert
+      - city: Kellyfort
+      - city: New Geoffrey
+      - city: New Angel
+      - city: New Henryview
+      - city: Lake Calebbury
+      - city: North Keith
+      - city: Davidborough
+      - city: North Evanside
+      - city: Corymouth
+      - city: West Barbaramouth
+      - city: Bonniechester
+      - city: Kennethburgh
+      - city: Lake Theodore
+      - city: South Robertport
+      - city: New Henryborough
+      - city: North Christopherfort
+      - city: West Nicole
+      - city: Hollytown
+      - city: North Edward
+      q2:
+      - brand_prefix: R
+      - brand_prefix: W
+      - brand_prefix: J
+      - brand_prefix: C
+      - brand_prefix: V
+      - brand_prefix: O
+      - brand_prefix: E
+      - brand_prefix: K
+      - brand_prefix: M
+      - brand_prefix: B
+      - brand_prefix: Z
+      - brand_prefix: S
+      - brand_prefix: P
+      - brand_prefix: F
+      - brand_prefix: H
+      - brand_prefix: T
+      - brand_prefix: G
+      - brand_prefix: L
+      - brand_prefix: D
+      - brand_prefix: A
+      q3:
+      - categories:
+        - Her
+        - Marriage
+        - Mind
+        - Population
+        - Short
+      - categories:
+        - Cultural
+        - Least
+        - Not
+        - Realize
+        - Relationship
+      - categories:
+        - Her
+        - Relationship
+        - Right
+        - Role
+        - Short
+      - categories:
+        - Least
+        - Mind
+        - Not
+        - Role
+        - Week
+      - categories:
+        - Ever
+        - Least
+        - Marriage
+        - Remain
+        - Role
+      - categories:
+        - Already
+        - Cultural
+        - Not
+        - Realize
+        - Short
+      - categories:
+        - Ever
+        - Realize
+        - Role
+        - Short
+        - Station
+      - categories:
+        - Determine
+        - Meet
+        - Realize
+        - Remain
+        - Right
+      - categories:
+        - Cultural
+        - Ever
+        - Heart
+        - Mind
+        - Relationship
+      - categories:
+        - Already
+        - Determine
+        - Least
+        - Report
+        - Station
+      - categories:
+        - Mission
+        - Not
+        - Role
+        - Station
+        - Week
+      - categories:
+        - Least
+        - Marriage
+        - Meet
+        - Realize
+        - Relationship
+      - categories:
+        - Cultural
+        - Determine
+        - Relationship
+        - Remain
+        - Role
+      - categories:
+        - Cultural
+        - Determine
+        - Ever
+        - Realize
+        - Report
+      - categories:
+        - Cultural
+        - Determine
+        - Her
+        - Identify
+        - Role
+      - categories:
+        - Heart
+        - Least
+        - Marriage
+        - Mission
+        - Station
+      - categories:
+        - Cultural
+        - Ever
+        - Her
+        - Marriage
+        - Mind
+      - categories:
+        - Ever
+        - Mission
+        - Population
+        - Realize
+        - Right
+      - categories:
+        - Cultural
+        - Determine
+        - Expect
+        - Meet
+        - Week
+      - categories:
+        - Determine
+        - Least
+        - Marriage
+        - Meet
+        - Mind
+      q4:
+      - date_from: '2025-01-01'
+        date_to: '2025-12-31'
+      - date_from: '2024-01-01'
+        date_to: '2024-12-31'
+      - date_from: '2024-09-01'
+        date_to: '2025-08-31'
+      - date_from: '2024-02-01'
+        date_to: '2025-01-31'
+      - date_from: '2025-09-01'
+        date_to: '2026-08-31'
+      - date_from: '2024-08-01'
+        date_to: '2025-07-31'
+      - date_from: '2025-07-01'
+        date_to: '2026-06-30'
+      - date_from: '2024-03-01'
+        date_to: '2025-02-28'
+      - date_from: '2024-12-01'
+        date_to: '2025-11-30'
+      - date_from: '2025-03-01'
+        date_to: '2026-02-28'
+      - date_from: '2025-12-01'
+        date_to: '2026-11-30'
+      - date_from: '2024-04-01'
+        date_to: '2025-03-31'
+      - date_from: '2025-02-01'
+        date_to: '2026-01-31'
+      - date_from: '2025-11-01'
+        date_to: '2026-10-31'
+      - date_from: '2025-10-01'
+        date_to: '2026-09-30'
+      - date_from: '2025-06-01'
+        date_to: '2026-05-31'
+      - date_from: '2025-04-01'
+        date_to: '2026-03-31'
+      - date_from: '2024-06-01'
+        date_to: '2025-05-31'
+      - date_from: '2024-10-01'
+        date_to: '2025-09-30'
+      - date_from: '2024-07-01'
+        date_to: '2025-06-30'
+      q5:
+      - rating_below: 2
+      - rating_below: 6
+      - rating_below: 5
+      - rating_below: 4
+      - rating_below: 3
+      q6:
+      - country: Svalbard & Jan Mayen Islands
+        payment: Bank Transfer
+      - country: Cameroon
+        payment: Credit Card
+      - country: Taiwan
+        payment: Bank Transfer
+      - country: Eritrea
+        payment: Bank Transfer
+      - country: Svalbard & Jan Mayen Islands
+        payment: PayPal
+      - country: Finland
+        payment: Bank Transfer
+      - country: Mauritius
+        payment: PayPal
+      - country: Chad
+        payment: Bank Transfer
+      - country: Chad
+        payment: Cash on Delivery
+      - country: Mauritius
+        payment: Cash on Delivery
+      - country: Finland
+        payment: Credit Card
+      - country: Argentina
+        payment: Cash on Delivery
+      - country: Mauritius
+        payment: Bank Transfer
+      - country: Gabon
+        payment: Credit Card
+      - country: Gabon
+        payment: Bank Transfer
+      - country: Gabon
+        payment: PayPal
+      - country: Taiwan
+        payment: PayPal
+      - country: Finland
+        payment: Cash on Delivery
+      - country: Eritrea
+        payment: Credit Card
+      - country: Svalbard & Jan Mayen Islands
+        payment: Credit Card
+    writes:
+      customers:
+      - customerID: 5170
+        email: rebeccalee@example.net
+      - customerID: 5491
+        email: jeffrey30@example.net
+      - customerID: 5679
+        email: zachary38@example.net
+      - customerID: 5965
+        email: eileen53@example.net
+      - customerID: 6050
+        email: racheltyler@example.net
+      - customerID: 6115
+        email: cthomas@example.net
+      - customerID: 6255
+        email: millermatthew@example.org
+      - customerID: 6480
+        email: cindygarcia@example.com
+      - customerID: 6798
+        email: khenderson@example.com
+      - customerID: 6860
+        email: figueroamatthew@example.net
+      - customerID: 7150
+        email: kingbeverly@example.org
+      - customerID: 7813
+        email: pricesarah@example.com
+      - customerID: 8292
+        email: chad60@example.com
+      - customerID: 8313
+        email: perezstephanie@example.org
+      - customerID: 8646
+        email: anthonyflores@example.com
+      - customerID: 8743
+        email: stevencollier@example.net
+      - customerID: 8945
+        email: mchan@example.org
+      - customerID: 9482
+        email: kfloyd@example.org
+      - customerID: 9500
+        email: kjordan@example.org
+      - customerID: 9693
+        email: noah07@example.org
+      products:
+      - 5059
+      - 5098
+      - 5327
+      - 5454
+      - 5553
+      - 5707
+      - 5974
+      - 6057
+      - 6098
+      - 6458
+      - 7429
+      - 7445
+      - 7557
+      - 8430
+      - 8455
+      - 9015
+      - 9456
+      - 9621
+      - 9788
+      - 9901
+  s2:
+    built_from: *id001
+    seed: 20261127
+    size: 20
+    candidates: *id002
+    reads: *id003
+    writes:
+      customers:
+      - customerID: 110760
+        email: cindysmith@example.org
+      - customerID: 116232
+        email: cgallagher@example.org
+      - customerID: 131273
+        email: gardnerteresa@example.com
+      - customerID: 138055
+        email: douglasharold@example.net
+      - customerID: 138106
+        email: lphelps@example.net
+      - customerID: 138345
+        email: johnsonleroy@example.net
+      - customerID: 147063
+        email: hkrause@example.com
+      - customerID: 151208
+        email: moniquehernandez@example.net
+      - customerID: 157398
+        email: richard83@example.org
+      - customerID: 160296
+        email: jacksoncarl@example.net
+      - customerID: 161681
+        email: nicole42@example.org
+      - customerID: 164433
+        email: anthonywerner@example.org
+      - customerID: 167493
+        email: hcannon@example.org
+      - customerID: 168893
+        email: abigail14@example.org
+      - customerID: 174835
+        email: henry40@example.com
+      - customerID: 177450
+        email: kingandrea@example.com
+      - customerID: 179522
+        email: jmunoz@example.org
+      - customerID: 184291
+        email: jeffreybowers@example.com
+      - customerID: 185549
+        email: jamie68@example.org
+      - customerID: 199581
+        email: joann96@example.net
+      products:
+      - 106218
+      - 109103
+      - 109304
+      - 116693
+      - 116932
+      - 128006
+      - 137290
+      - 144450
+      - 156119
+      - 158407
+      - 159347
+      - 172880
+      - 188746
+      - 189535
+      - 190290
+      - 192183
+      - 193565
+      - 195721
+      - 195741
+      - 199248
+  s3:
+    built_from: *id001
+    seed: 20261127
+    size: 20
+    candidates: *id002
+    reads: *id003
+    writes:
+      customers:
+      - customerID: 5816
+        email: kthomas@example.net
+      - customerID: 36271
+        email: kathryn28@example.org
+      - customerID: 75595
+        email: stevencastillo@example.com
+      - customerID: 93599
+        email: griffinnicole@example.org
+      - customerID: 99789
+        email: josephperkins@example.com
+      - customerID: 103945
+        email: dyertracy@example.com
+      - customerID: 110071
+        email: sanchezjoseph@example.net
+      - customerID: 133293
+        email: seanporter@example.org
+      - customerID: 155050
+        email: michelle28@example.org
+      - customerID: 155267
+        email: mariahparker@example.net
+      - customerID: 156970
+        email: mooreclaudia@example.net
+      - customerID: 157020
+        email: emilyphillips@example.net
+      - customerID: 179898
+        email: christinesmith@example.com
+      - customerID: 224577
+        email: whitney61@example.com
+      - customerID: 237765
+        email: kendra31@example.com
+      - customerID: 244829
+        email: rodriguezmary@example.org
+      - customerID: 249212
+        email: paula05@example.com
+      - customerID: 265701
+        email: leefrances@example.org
+      - customerID: 275057
+        email: cassie18@example.net
+      - customerID: 291624
+        email: danieljoseph@example.com
+      products:
+      - 11857
+      - 21222
+      - 38702
+      - 38909
+      - 45227
+      - 45313
+      - 52116
+      - 59445
+      - 78036
+      - 81028
+      - 89805
+      - 100805
+      - 123500
+      - 124475
+      - 128435
+      - 160523
+      - 170979
+      - 261319
+      - 274729
+      - 280011

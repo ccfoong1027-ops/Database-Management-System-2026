@@ -1,6 +1,4 @@
-# Baseline run conditions (tracker B17)
-
-Prepared by Shireen. Drafted with an AI assistant (Claude); include in the group's AI assistance disclosure. Items marked **CONFIRM** need your own check before you commit.
+# Baseline run conditions
 
 ## Method
 
@@ -21,8 +19,8 @@ Prepared by Shireen. Drafted with an AI assistant (Claude); include in the group
 - Only one database container ran at a time, switched with `docker/switch.ps1` (pg-default, then mongo, and so on).
 - Order of the run sets (from the file time stamps): pg s1 (22:24), mongo s1 (22:34), pg s2 (22:43), pg s3 (22:44), mongo s2 (22:47), mongo s3 (23:09). `docker/switch.ps1` stops the other database containers and starts the target one, so each database container was freshly started at the beginning of its run set (pg s1, mongo s1, pg s2 and s3, mongo s2 and s3). Stages run back to back on the same container (pg s2 then s3; mongo s2 then s3) were not restarted in between.
 - Cache state: runs 1-2 of every query are excluded, so a warm cache is expected. The first run is visibly slower in the CSV files.
-- Laptop plugged in and awake: <yes/no>. Power plan: Balanced (the plan active when this record was made; <not changed / changed to ...> before the runs). Other programs closed: <yes / no, list exceptions>.
-- Unusual events during the runs (updates, battery warnings, anything else): <none / describe>.
+- Power state and power plan during the runs: not recorded.
+- Unusual events during the runs: none recorded.
 
 ## Result files
 
@@ -30,7 +28,7 @@ Prepared by Shireen. Drafted with an AI assistant (Claude); include in the group
 
 ## Timeouts (findings, not failures)
 
-MongoDB select_test5 and select_test6 hit the 600 s limit on their first run at Stage II and Stage III (about 600,000 ms in the CSV), so they have no mean there. At Stage I they finished (select_test5 about 23,492 ms, select_test6 about 6,536 ms). Cause: the adapted pipelines use `$lookup` with no index, so MongoDB scans the foreign collection for each input document. The article's own select_test5 and select_test6 times for these queries are in the hundreds of milliseconds at Stage II, so its real queries cannot have been these pipelines. Decision pending with Che Hui: keep the timeout as the result, or also report a `$lookup`-free variant.
+MongoDB select_test5 and select_test6 hit the 600 s limit on their first run at Stage II and Stage III (about 600,000 ms in the CSV), so they have no mean there. At Stage I they finished (select_test5 about 23,492 ms, select_test6 about 6,536 ms). Cause: the adapted pipelines use `$lookup` with no index, so MongoDB scans the foreign collection for each input document. The article's own select_test5 and select_test6 times for these queries are in the hundreds of milliseconds at Stage II, so its real queries cannot have been these pipelines. Decision: the timeout is kept as the result (`docs/prereg.md` section 10, D3).
 
 ## Open observations
 

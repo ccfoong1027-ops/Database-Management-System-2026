@@ -1,4 +1,4 @@
-"""Single-client latency runner (N08), used by E1, E2 and E6.
+"""Single-client latency runner, used by E1, E2 and E6.
 
 For one configuration and one stage it runs each query: optionally a cold run (container
 restarted, optional OS page-cache drop), then warm-up runs, then measured runs. Latency is
@@ -25,25 +25,31 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import psutil
+import psycopg.errors
+import pymongo.errors
 import psycopg
 import pymongo
-from dotenv import load_dotenv
 from pymongo import MongoClient
 
-from new.harness.queries import ARTICLE_NAMES, LITERALS, QUERIES, QUERY_IDS
+from base.common.connect import mongo_uri as base_mongo_uri
+from base.common.connect import pg_dsn  # noqa: F401  (re-exported for the harness)
+from new.harness.queries import ARTICLE_NAMES, LITERALS, QUERIES, QUERY_IDS, VARIANTS
 
 REPO = Path(__file__).resolve().parents[2]
 SEED = 20261127
+TIMEOUT_S = 600          # prereg-v2 D3: every operation is stopped by the database after 600 s
 DB_SUFFIX = {"pg_default": "", "pg_tuned": "_tuned", "mongo_base": "", "mongo_opt": "_opt"}
 CONTAINER = {"pg_default": "pg-default", "pg_tuned": "pg-tuned",
              "mongo_base": "mongo", "mongo_opt": "mongo"}
 COLS = ["run_id", "exp", "config", "stage", "query", "phase", "iter", "session", "clients",
         "op_type", "start_ts", "latency_ms", "rows", "ok", "error"]
+CONFIGS = list(DB_SUFFIX)                       # the four configurations
+DB_SUFFIX.update({v: d["suffix"] for v, d in VARIANTS.items()})        # E6 variants
+CONTAINER.update({v: d["container"] for v, d in VARIANTS.items()})
 PG_SETTINGS = ["shared_buffers", "effective_cache_size", "work_mem", "maintenance_work_mem",
                "random_page_cost", "effective_io_concurrency", "max_parallel_workers_per_gather",
                "jit", "track_io_timing", "synchronous_commit", "fsync"]
 
-load_dotenv(REPO / "docker" / ".env")
 
 
 def is_pg(config):
@@ -54,20 +60,32 @@ def db_name(config, stage):
     return f"ecom_{stage}{DB_SUFFIX[config]}"
 
 
-def pg_dsn(dbname):
-    return (f"host={os.environ.get('PG_HOST', 'localhost')} "
-            f"port={os.environ.get('PG_PORT', '5432')} dbname={dbname} "
-            f"user={os.environ['PG_USER']} password={os.environ['PG_PASSWORD']}")
+def default_mongo_uri():
+    """MONGO_URI if set (E8 passes a test user's URI), else the shared default (base/common/connect.py)."""
+    return os.environ.get("MONGO_URI") or base_mongo_uri()
 
 
-def connect(config, dbname):
+def connect(config, dbname, timeout_s=TIMEOUT_S):
     """psycopg: autocommit, and no automatic server-side prepared statements, so every run
-    plans the query the same way (recorded choice). MongoDB: a database handle."""
+    plans the query the same way (recorded choice). MongoDB: a database handle.
+    Both stop any operation after ``timeout_s`` (prereg-v2 D3): PostgreSQL
+    ``statement_timeout``; MongoDB client ``timeoutMS`` (the driver sends ``maxTimeMS``)."""
     if is_pg(config):
-        return psycopg.connect(pg_dsn(dbname), autocommit=True, prepare_threshold=None)
-    client = MongoClient(os.environ.get("MONGO_URI", "mongodb://localhost:27017"),
-                         serverSelectionTimeoutMS=3000)
+        conn = psycopg.connect(pg_dsn(dbname), autocommit=True, prepare_threshold=None)
+        conn.execute(f"SET statement_timeout = {int(timeout_s * 1000)}")
+        return conn
+    client = MongoClient(default_mongo_uri(),
+                         serverSelectionTimeoutMS=3000, timeoutMS=int(timeout_s * 1000))
     return client[dbname]
+
+
+def is_timeout(exc):
+    """True if the database stopped the operation because of the time limit."""
+    if isinstance(exc, psycopg.errors.QueryCanceled):
+        return True
+    if isinstance(exc, (pymongo.errors.ExecutionTimeout, pymongo.errors.NetworkTimeout)):
+        return True
+    return "exceeded time limit" in str(exc).lower() or "timed out" in str(exc).lower()
 
 
 def close(h):
@@ -131,9 +149,9 @@ def drop_os_cache():
         return False
 
 
-def make_cold(config, dbname, drop_cache):
+def make_cold(config, dbname, drop_cache, container=None):
     """Restart the container so the database cache is empty; optionally drop the OS cache."""
-    sh("docker", "restart", CONTAINER[config])
+    sh("docker", "restart", container or CONTAINER[config])
     dropped = drop_os_cache() if drop_cache else False
     return wait_ready(config, dbname), dropped
 
@@ -185,13 +203,14 @@ def environment(config, h, args, container=None):
         meta["cmd_line"] = safe(lambda: admin.command("getCmdLineOpts")["argv"])
         meta["wiredtiger_cache_bytes"] = safe(lambda: admin.command("serverStatus")[
             "wiredTiger"]["cache"]["maximum bytes configured"])
-        meta["indexes"] = {c: [i["name"] for i in h[c].list_indexes()]
+        meta["indexes"] = {c: [i["name"] + (" (hidden)" if i.get("hidden") else "")
+                               for i in h[c].list_indexes()]
                            for c in sorted(h.list_collection_names())}
     return meta
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Single-client latency runner (N08)")
+    ap = argparse.ArgumentParser(description="Single-client latency runner")
     ap.add_argument("--exp", required=True, help="experiment id, e.g. e1, e2, e6, smoke")
     ap.add_argument("--config", required=True, choices=list(DB_SUFFIX))
     ap.add_argument("--stage", required=True, help="s1, s2, s3, s4 or a test stage such as t0")
@@ -206,11 +225,15 @@ def main():
                     help="article protocol: 15 runs, first 2 marked warm-up, no cold run")
     ap.add_argument("--queries", default=",".join(QUERY_IDS))
     ap.add_argument("--db", help="override the database name")
+    ap.add_argument("--container", help="override the container (E8: mongo-auth; credentials "
+                    "then come from the MONGO_URI environment variable)")
+    ap.add_argument("--monitor", action="store_true",
+                    help="E5: sample container CPU and memory every second (monitor.py)")
     a = ap.parse_args()
     if a.article_method:
         a.runs, a.warmup, a.cold = 13, 2, False
 
-    container = CONTAINER[a.config]
+    container = a.container or CONTAINER[a.config]
     if not container_running(container):
         raise SystemExit(f"Container '{container}' is not running. Start it first: "
                          f".\\docker\\switch.ps1 {container}")
@@ -224,13 +247,18 @@ def main():
     csv_path, meta_path = out_dir / f"{stem}.csv", out_dir / f"{stem}.meta.json"
 
     h = wait_ready(a.config, dbname)
-    meta = environment(a.config, h, a)
+    meta = environment(a.config, h, a, container)
     meta.update({"run_id": run_id, "database": dbname, "started_utc":
                  started.isoformat(timespec="seconds"), "cold_runs": [],
-                 "os_cache_dropped": []})
+                 "os_cache_dropped": [], "timeout_s": TIMEOUT_S,
+                 "skipped_after_timeout": []})
     print(f"run {run_id}: {a.config} {dbname} session {a.session}, queries {queries}, "
           f"cold={a.cold} warmup={a.warmup} runs={a.runs}")
 
+    mon = None
+    if a.monitor:
+        from new.harness.monitor import Monitor
+        mon = Monitor(container, csv_path.with_suffix(".resources.csv")).start()
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
@@ -249,6 +277,8 @@ def main():
             except Exception as e:  # keep the failure, never drop it silently
                 row["latency_ms"] = round((time.perf_counter_ns() - t0) / 1e6, 4)
                 row["ok"], row["error"] = 0, repr(e)[:300]
+                if is_timeout(e):
+                    row["error"] = f"TIMEOUT (> {TIMEOUT_S} s): " + row["error"][:250]
                 try:
                     close(h)
                 except Exception:
@@ -257,19 +287,35 @@ def main():
             w.writerow(row)
             return row
 
+        def timed_out(r, q, phase, i):
+            """prereg-v2 D3: after the first timeout, skip the rest of this query's runs."""
+            if r["error"].startswith("TIMEOUT"):
+                meta["skipped_after_timeout"].append({"query": q, "phase": phase, "iter": i})
+                print(f"  {q}: TIMEOUT in {phase} run {i}; remaining runs of {q} skipped")
+                return True
+            return False
+
         for q in queries:
             if a.cold:
                 close(h)
-                h, dropped = make_cold(a.config, dbname, a.drop_os_cache)
+                h, dropped = make_cold(a.config, dbname, a.drop_os_cache, container)
                 meta["cold_runs"].append(q)
                 meta["os_cache_dropped"].append(dropped)
-                run_once(q, "cold", 0)
+                if timed_out(run_once(q, "cold", 0), q, "cold", 0):
+                    continue
+            stop = False
             for i in range(1, a.warmup + 1):
-                run_once(q, "warmup", i)
+                if timed_out(run_once(q, "warmup", i), q, "warmup", i):
+                    stop = True
+                    break
+            if stop:
+                continue
             rows_seen = set()
             lat = []
             for i in range(1, a.runs + 1):
                 r = run_once(q, "measured", i)
+                if timed_out(r, q, "measured", i):
+                    break
                 if r["ok"]:
                     rows_seen.add(r["rows"])
                     lat.append(r["latency_ms"])
@@ -280,6 +326,9 @@ def main():
                   f"{med:.2f} ms over {len(lat)} ok runs{flag}")
 
     close(h)
+    if mon:
+        meta["resources"] = mon.stop()
+        meta["resources"]["file"] = csv_path.with_suffix(".resources.csv").name
     meta["finished_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     meta_path.write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
     print(f"wrote {csv_path.relative_to(REPO)}")

@@ -1,0 +1,11 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q1,cold,0,1,1,read,2026-11-29T10:39:33.157254+00:00,6.6681,7,1,
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q1,warmup,1,1,1,read,2026-11-29T10:39:33.164370+00:00,4.2079,7,1,
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q1,measured,1,1,1,read,2026-11-29T10:39:33.168389+00:00,3.3987,7,1,
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q1,measured,2,1,1,read,2026-11-29T10:39:33.172405+00:00,4.3305,7,1,
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q1,measured,3,1,1,read,2026-11-29T10:39:33.176415+00:00,5.4039,7,1,
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q2,cold,0,1,1,read,2026-11-29T10:39:35.016344+00:00,11.0748,10,1,
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q2,warmup,1,1,1,read,2026-11-29T10:39:35.028059+00:00,2.9913,10,1,
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q2,measured,1,1,1,read,2026-11-29T10:39:35.031175+00:00,2.4849,10,1,
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q2,measured,2,1,1,read,2026-11-29T10:39:35.033108+00:00,2.6251,10,1,
+32cfd609b0d9,smoke_e1_repeat,mongo_base,t0,q2,measured,3,1,1,read,2026-11-29T10:39:35.036058+00:00,2.5357,10,1,

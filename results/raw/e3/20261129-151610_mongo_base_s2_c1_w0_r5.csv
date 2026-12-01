@@ -1,0 +1,3 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error,client,write_pct,attempts
+35fda8d135ab,e3,mongo_base,s2,q1,rampup,1,5,1,read,2026-11-29T15:16:11.634157+00:00,54.9514,84,1,,1,0,
+35fda8d135ab,e3,mongo_base,s2,q5,rampup,2,5,1,read,2026-11-29T15:16:11.688634+00:00,69950.0507,,0,"TIMEOUT (window end): ExecutionTimeout(""PlanExecutor error during aggregation :: caused by :: operation exceeded time limit, full error: {'ok': 0.0, 'errmsg': 'PlanExecutor error during aggregation :: caused by :: operation exceeded time limit', 'code': 50, 'codeName': 'M",1,0,

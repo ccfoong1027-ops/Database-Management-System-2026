@@ -1,0 +1,176 @@
+2026-11-30T13:01:48Z E8 start: access=False overhead=True keep-awake=True
+2026-11-30T13:01:51Z service mongo-auth healthy
+2026-11-30T13:01:56Z service mongo healthy
+2026-11-30T13:01:57Z     connections auth off: median 42.0 ms over 30
+2026-11-30T13:01:57Z [1/18] session 1 auth off s1: start
+2026-11-30T13:02:11Z     q1 (select_test1): rows [55], median 1.35 ms over 30 ok runs
+2026-11-30T13:02:11Z     q2 (select_test2): rows [31], median 0.99 ms over 30 ok runs
+2026-11-30T13:02:11Z     q3 (select_test3): rows [345], median 3.71 ms over 30 ok runs
+2026-11-30T13:02:11Z     q4 (select_test4): rows [4543], median 15.58 ms over 30 ok runs
+2026-11-30T13:02:11Z     q5 (select_test5): rows [4523], median 5.02 ms over 30 ok runs
+2026-11-30T13:02:11Z     q6 (select_test6): rows [257], median 4.47 ms over 30 ok runs
+2026-11-30T13:02:11Z     wrote results\raw\e8_noauth\20261130-130158_mongo_opt_s1_s1.csv
+2026-11-30T13:02:11Z [1/18] session 1 auth off s1: done in 0.2 min
+2026-11-30T13:02:11Z [2/18] session 1 auth off s2: start
+2026-11-30T13:02:32Z     q1 (select_test1): rows [411], median 2.28 ms over 30 ok runs
+2026-11-30T13:02:32Z     q2 (select_test2): rows [583], median 2.58 ms over 30 ok runs
+2026-11-30T13:02:32Z     q3 (select_test3): rows [639], median 5.55 ms over 30 ok runs
+2026-11-30T13:02:32Z     q4 (select_test4): rows [50002], median 176.47 ms over 30 ok runs
+2026-11-30T13:02:32Z     q5 (select_test5): rows [32866], median 25.36 ms over 30 ok runs
+2026-11-30T13:02:32Z     q6 (select_test6): rows [413], median 2.59 ms over 30 ok runs
+2026-11-30T13:02:32Z     wrote results\raw\e8_noauth\20261130-130212_mongo_opt_s2_s1.csv
+2026-11-30T13:02:32Z [2/18] session 1 auth off s2: done in 0.4 min
+2026-11-30T13:02:32Z [3/18] session 1 auth off s3: start
+2026-11-30T13:03:14Z     q1 (select_test1): rows [438], median 4.75 ms over 30 ok runs
+2026-11-30T13:03:14Z     q2 (select_test2): rows [1729], median 6.68 ms over 30 ok runs
+2026-11-30T13:03:14Z     q3 (select_test3): rows [1937], median 9.85 ms over 30 ok runs
+2026-11-30T13:03:14Z     q4 (select_test4): rows [150559], median 633.44 ms over 30 ok runs
+2026-11-30T13:03:14Z     q5 (select_test5): rows [98743], median 76.39 ms over 30 ok runs
+2026-11-30T13:03:14Z     q6 (select_test6): rows [422], median 2.66 ms over 30 ok runs
+2026-11-30T13:03:14Z     wrote results\raw\e8_noauth\20261130-130233_mongo_opt_s3_s1.csv
+2026-11-30T13:03:14Z [3/18] session 1 auth off s3: done in 0.7 min
+2026-11-30T13:03:19Z service mongo-auth healthy
+2026-11-30T13:03:20Z     connections auth on: median 46.5 ms over 30
+2026-11-30T13:03:20Z [4/18] session 1 auth on s1: start
+2026-11-30T13:03:32Z     q1 (select_test1): rows [55], median 1.53 ms over 30 ok runs
+2026-11-30T13:03:32Z     q2 (select_test2): rows [31], median 1.28 ms over 30 ok runs
+2026-11-30T13:03:32Z     q3 (select_test3): rows [345], median 3.37 ms over 30 ok runs
+2026-11-30T13:03:32Z     q4 (select_test4): rows [4543], median 13.41 ms over 30 ok runs
+2026-11-30T13:03:32Z     q5 (select_test5): rows [4523], median 4.58 ms over 30 ok runs
+2026-11-30T13:03:32Z     q6 (select_test6): rows [257], median 2.22 ms over 30 ok runs
+2026-11-30T13:03:32Z     wrote results\raw\e8_auth\20261130-130321_mongo_opt_s1_s1.csv
+2026-11-30T13:03:32Z [4/18] session 1 auth on s1: done in 0.2 min
+2026-11-30T13:03:32Z [5/18] session 1 auth on s2: start
+2026-11-30T13:03:51Z     q1 (select_test1): rows [411], median 1.96 ms over 30 ok runs
+2026-11-30T13:03:51Z     q2 (select_test2): rows [583], median 2.35 ms over 30 ok runs
+2026-11-30T13:03:51Z     q3 (select_test3): rows [639], median 4.78 ms over 30 ok runs
+2026-11-30T13:03:51Z     q4 (select_test4): rows [50002], median 168.42 ms over 30 ok runs
+2026-11-30T13:03:51Z     q5 (select_test5): rows [32866], median 26.41 ms over 30 ok runs
+2026-11-30T13:03:51Z     q6 (select_test6): rows [413], median 3.03 ms over 30 ok runs
+2026-11-30T13:03:51Z     wrote results\raw\e8_auth\20261130-130333_mongo_opt_s2_s1.csv
+2026-11-30T13:03:51Z [5/18] session 1 auth on s2: done in 0.3 min
+2026-11-30T13:03:51Z [6/18] session 1 auth on s3: start
+2026-11-30T13:04:32Z     q1 (select_test1): rows [438], median 3.49 ms over 30 ok runs
+2026-11-30T13:04:32Z     q2 (select_test2): rows [1729], median 5.21 ms over 30 ok runs
+2026-11-30T13:04:32Z     q3 (select_test3): rows [1937], median 12.70 ms over 30 ok runs
+2026-11-30T13:04:32Z     q4 (select_test4): rows [150559], median 632.95 ms over 30 ok runs
+2026-11-30T13:04:32Z     q5 (select_test5): rows [98743], median 76.20 ms over 30 ok runs
+2026-11-30T13:04:32Z     q6 (select_test6): rows [422], median 3.03 ms over 30 ok runs
+2026-11-30T13:04:32Z     wrote results\raw\e8_auth\20261130-130352_mongo_opt_s3_s1.csv
+2026-11-30T13:04:32Z [6/18] session 1 auth on s3: done in 0.7 min
+2026-11-30T13:04:34Z     connections auth on: median 46.6 ms over 30
+2026-11-30T13:04:34Z [7/18] session 2 auth on s1: start
+2026-11-30T13:04:46Z     q1 (select_test1): rows [55], median 0.66 ms over 30 ok runs
+2026-11-30T13:04:46Z     q2 (select_test2): rows [31], median 1.23 ms over 30 ok runs
+2026-11-30T13:04:46Z     q3 (select_test3): rows [345], median 2.81 ms over 30 ok runs
+2026-11-30T13:04:46Z     q4 (select_test4): rows [4543], median 14.54 ms over 30 ok runs
+2026-11-30T13:04:46Z     q5 (select_test5): rows [4523], median 5.50 ms over 30 ok runs
+2026-11-30T13:04:46Z     q6 (select_test6): rows [257], median 2.79 ms over 30 ok runs
+2026-11-30T13:04:46Z     wrote results\raw\e8_auth\20261130-130434_mongo_opt_s1_s2.csv
+2026-11-30T13:04:46Z [7/18] session 2 auth on s1: done in 0.2 min
+2026-11-30T13:04:46Z [8/18] session 2 auth on s2: start
+2026-11-30T13:05:06Z     q1 (select_test1): rows [411], median 3.46 ms over 30 ok runs
+2026-11-30T13:05:06Z     q2 (select_test2): rows [583], median 3.51 ms over 30 ok runs
+2026-11-30T13:05:06Z     q3 (select_test3): rows [639], median 3.61 ms over 30 ok runs
+2026-11-30T13:05:06Z     q4 (select_test4): rows [50002], median 166.37 ms over 30 ok runs
+2026-11-30T13:05:06Z     q5 (select_test5): rows [32866], median 26.47 ms over 30 ok runs
+2026-11-30T13:05:06Z     q6 (select_test6): rows [413], median 4.17 ms over 30 ok runs
+2026-11-30T13:05:06Z     wrote results\raw\e8_auth\20261130-130447_mongo_opt_s2_s2.csv
+2026-11-30T13:05:06Z [8/18] session 2 auth on s2: done in 0.3 min
+2026-11-30T13:05:06Z [9/18] session 2 auth on s3: start
+2026-11-30T13:05:51Z     q1 (select_test1): rows [438], median 2.05 ms over 30 ok runs
+2026-11-30T13:05:51Z     q2 (select_test2): rows [1729], median 4.69 ms over 30 ok runs
+2026-11-30T13:05:51Z     q3 (select_test3): rows [1937], median 15.80 ms over 30 ok runs
+2026-11-30T13:05:51Z     q4 (select_test4): rows [150559], median 787.14 ms over 30 ok runs
+2026-11-30T13:05:51Z     q5 (select_test5): rows [98743], median 77.70 ms over 30 ok runs
+2026-11-30T13:05:51Z     q6 (select_test6): rows [422], median 3.93 ms over 30 ok runs
+2026-11-30T13:05:51Z     wrote results\raw\e8_auth\20261130-130506_mongo_opt_s3_s2.csv
+2026-11-30T13:05:51Z [9/18] session 2 auth on s3: done in 0.8 min
+2026-11-30T13:05:56Z service mongo healthy
+2026-11-30T13:05:57Z     connections auth off: median 38.1 ms over 30
+2026-11-30T13:05:57Z [10/18] session 2 auth off s1: start
+2026-11-30T13:06:09Z     q1 (select_test1): rows [55], median 1.28 ms over 30 ok runs
+2026-11-30T13:06:09Z     q2 (select_test2): rows [31], median 0.77 ms over 30 ok runs
+2026-11-30T13:06:09Z     q3 (select_test3): rows [345], median 2.97 ms over 30 ok runs
+2026-11-30T13:06:09Z     q4 (select_test4): rows [4543], median 12.73 ms over 30 ok runs
+2026-11-30T13:06:09Z     q5 (select_test5): rows [4523], median 4.81 ms over 30 ok runs
+2026-11-30T13:06:09Z     q6 (select_test6): rows [257], median 2.76 ms over 30 ok runs
+2026-11-30T13:06:09Z     wrote results\raw\e8_noauth\20261130-130558_mongo_opt_s1_s2.csv
+2026-11-30T13:06:09Z [10/18] session 2 auth off s1: done in 0.2 min
+2026-11-30T13:06:09Z [11/18] session 2 auth off s2: start
+2026-11-30T13:06:29Z     q1 (select_test1): rows [411], median 2.77 ms over 30 ok runs
+2026-11-30T13:06:29Z     q2 (select_test2): rows [583], median 2.40 ms over 30 ok runs
+2026-11-30T13:06:29Z     q3 (select_test3): rows [639], median 4.89 ms over 30 ok runs
+2026-11-30T13:06:29Z     q4 (select_test4): rows [50002], median 159.87 ms over 30 ok runs
+2026-11-30T13:06:29Z     q5 (select_test5): rows [32866], median 25.36 ms over 30 ok runs
+2026-11-30T13:06:29Z     q6 (select_test6): rows [413], median 2.18 ms over 30 ok runs
+2026-11-30T13:06:29Z     wrote results\raw\e8_noauth\20261130-130610_mongo_opt_s2_s2.csv
+2026-11-30T13:06:29Z [11/18] session 2 auth off s2: done in 0.3 min
+2026-11-30T13:06:29Z [12/18] session 2 auth off s3: start
+2026-11-30T13:07:13Z     q1 (select_test1): rows [438], median 3.20 ms over 30 ok runs
+2026-11-30T13:07:13Z     q2 (select_test2): rows [1729], median 4.77 ms over 30 ok runs
+2026-11-30T13:07:13Z     q3 (select_test3): rows [1937], median 13.62 ms over 30 ok runs
+2026-11-30T13:07:13Z     q4 (select_test4): rows [150559], median 709.98 ms over 30 ok runs
+2026-11-30T13:07:13Z     q5 (select_test5): rows [98743], median 93.11 ms over 30 ok runs
+2026-11-30T13:07:13Z     q6 (select_test6): rows [422], median 3.20 ms over 30 ok runs
+2026-11-30T13:07:13Z     wrote results\raw\e8_noauth\20261130-130629_mongo_opt_s3_s2.csv
+2026-11-30T13:07:13Z [12/18] session 2 auth off s3: done in 0.7 min
+2026-11-30T13:07:18Z service mongo-auth healthy
+2026-11-30T13:07:19Z     connections auth on: median 45.8 ms over 30
+2026-11-30T13:07:19Z [13/18] session 3 auth on s1: start
+2026-11-30T13:07:33Z     q1 (select_test1): rows [55], median 1.29 ms over 30 ok runs
+2026-11-30T13:07:33Z     q2 (select_test2): rows [31], median 0.75 ms over 30 ok runs
+2026-11-30T13:07:33Z     q3 (select_test3): rows [345], median 6.30 ms over 30 ok runs
+2026-11-30T13:07:33Z     q4 (select_test4): rows [4543], median 13.91 ms over 30 ok runs
+2026-11-30T13:07:33Z     q5 (select_test5): rows [4523], median 5.13 ms over 30 ok runs
+2026-11-30T13:07:33Z     q6 (select_test6): rows [257], median 3.05 ms over 30 ok runs
+2026-11-30T13:07:33Z     wrote results\raw\e8_auth\20261130-130720_mongo_opt_s1_s3.csv
+2026-11-30T13:07:33Z [13/18] session 3 auth on s1: done in 0.2 min
+2026-11-30T13:07:33Z [14/18] session 3 auth on s2: start
+2026-11-30T13:07:53Z     q1 (select_test1): rows [411], median 4.50 ms over 30 ok runs
+2026-11-30T13:07:53Z     q2 (select_test2): rows [583], median 3.17 ms over 30 ok runs
+2026-11-30T13:07:53Z     q3 (select_test3): rows [639], median 4.04 ms over 30 ok runs
+2026-11-30T13:07:53Z     q4 (select_test4): rows [50002], median 161.41 ms over 30 ok runs
+2026-11-30T13:07:53Z     q5 (select_test5): rows [32866], median 34.28 ms over 30 ok runs
+2026-11-30T13:07:53Z     q6 (select_test6): rows [413], median 2.71 ms over 30 ok runs
+2026-11-30T13:07:53Z     wrote results\raw\e8_auth\20261130-130734_mongo_opt_s2_s3.csv
+2026-11-30T13:07:53Z [14/18] session 3 auth on s2: done in 0.3 min
+2026-11-30T13:07:53Z [15/18] session 3 auth on s3: start
+2026-11-30T13:08:33Z     q1 (select_test1): rows [438], median 2.45 ms over 30 ok runs
+2026-11-30T13:08:33Z     q2 (select_test2): rows [1729], median 4.73 ms over 30 ok runs
+2026-11-30T13:08:33Z     q3 (select_test3): rows [1937], median 9.21 ms over 30 ok runs
+2026-11-30T13:08:33Z     q4 (select_test4): rows [150559], median 583.37 ms over 30 ok runs
+2026-11-30T13:08:33Z     q5 (select_test5): rows [98743], median 101.69 ms over 30 ok runs
+2026-11-30T13:08:33Z     q6 (select_test6): rows [422], median 3.83 ms over 30 ok runs
+2026-11-30T13:08:33Z     wrote results\raw\e8_auth\20261130-130754_mongo_opt_s3_s3.csv
+2026-11-30T13:08:33Z [15/18] session 3 auth on s3: done in 0.7 min
+2026-11-30T13:08:38Z service mongo healthy
+2026-11-30T13:08:39Z     connections auth off: median 32.3 ms over 30
+2026-11-30T13:08:39Z [16/18] session 3 auth off s1: start
+2026-11-30T13:08:51Z     q1 (select_test1): rows [55], median 1.70 ms over 30 ok runs
+2026-11-30T13:08:51Z     q2 (select_test2): rows [31], median 1.75 ms over 30 ok runs
+2026-11-30T13:08:51Z     q3 (select_test3): rows [345], median 3.28 ms over 30 ok runs
+2026-11-30T13:08:51Z     q4 (select_test4): rows [4543], median 13.52 ms over 30 ok runs
+2026-11-30T13:08:51Z     q5 (select_test5): rows [4523], median 6.22 ms over 30 ok runs
+2026-11-30T13:08:51Z     q6 (select_test6): rows [257], median 2.35 ms over 30 ok runs
+2026-11-30T13:08:51Z     wrote results\raw\e8_noauth\20261130-130840_mongo_opt_s1_s3.csv
+2026-11-30T13:08:51Z [16/18] session 3 auth off s1: done in 0.2 min
+2026-11-30T13:08:51Z [17/18] session 3 auth off s2: start
+2026-11-30T13:09:12Z     q1 (select_test1): rows [411], median 3.14 ms over 30 ok runs
+2026-11-30T13:09:12Z     q2 (select_test2): rows [583], median 3.53 ms over 30 ok runs
+2026-11-30T13:09:12Z     q3 (select_test3): rows [639], median 5.48 ms over 30 ok runs
+2026-11-30T13:09:12Z     q4 (select_test4): rows [50002], median 190.63 ms over 30 ok runs
+2026-11-30T13:09:12Z     q5 (select_test5): rows [32866], median 26.21 ms over 30 ok runs
+2026-11-30T13:09:12Z     q6 (select_test6): rows [413], median 2.40 ms over 30 ok runs
+2026-11-30T13:09:12Z     wrote results\raw\e8_noauth\20261130-130852_mongo_opt_s2_s3.csv
+2026-11-30T13:09:12Z [17/18] session 3 auth off s2: done in 0.3 min
+2026-11-30T13:09:12Z [18/18] session 3 auth off s3: start
+2026-11-30T13:09:51Z     q1 (select_test1): rows [438], median 2.35 ms over 30 ok runs
+2026-11-30T13:09:51Z     q2 (select_test2): rows [1729], median 6.35 ms over 30 ok runs
+2026-11-30T13:09:51Z     q3 (select_test3): rows [1937], median 13.67 ms over 30 ok runs
+2026-11-30T13:09:51Z     q4 (select_test4): rows [150559], median 606.31 ms over 30 ok runs
+2026-11-30T13:09:51Z     q5 (select_test5): rows [98743], median 75.16 ms over 30 ok runs
+2026-11-30T13:09:51Z     q6 (select_test6): rows [422], median 3.11 ms over 30 ok runs
+2026-11-30T13:09:51Z     wrote results\raw\e8_noauth\20261130-130913_mongo_opt_s3_s3.csv
+2026-11-30T13:09:51Z [18/18] session 3 auth off s3: done in 0.6 min
+2026-11-30T13:09:51Z E8 overhead finished

@@ -1,0 +1,158 @@
+{
+  "git_commit": "d1d6be34fda8569dbc2406ec4f1a5c61e643a2ed",
+  "git_dirty": true,
+  "args": {
+    "exp": "smoke_br04",
+    "config": "mongo_opt",
+    "stage": "t0",
+    "clients": "8",
+    "reps": 1,
+    "first_rep": 1,
+    "ramp": 1.0,
+    "window": 2.0,
+    "db": null,
+    "pool_stage": null,
+    "write_pct": "10",
+    "write_pcts": [
+      10
+    ]
+  },
+  "seed": 20261127,
+  "literals": {
+    "city": "New Angel",
+    "brand_prefix": "A",
+    "price_min": 100,
+    "price_max": 300,
+    "brand_from": "E",
+    "brand_to": "M",
+    "categories": [
+      "Cultural",
+      "Population",
+      "Role"
+    ],
+    "stock_min": 10,
+    "date_from": "2024-01-01",
+    "date_to": "2024-12-31",
+    "total_min": 300,
+    "rating_below": 3,
+    "country": "Cameroon",
+    "payment": "PayPal"
+  },
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gb": 15.6,
+    "power_plugged": false
+  },
+  "python": "3.12.10",
+  "psycopg": "3.3.9",
+  "pymongo": "4.20.2",
+  "container": {
+    "name": "mongo-rs",
+    "image": "mongo:7.0.14",
+    "image_digest": "sha256:0032d2ca20db5fa34926f196c8a43b74e34ed239a7f2453ff1505b6f12ba8ea6",
+    "nano_cpus": "4000000000",
+    "memory_bytes": "6442450944"
+  },
+  "server_version": "7.0.14",
+  "cmd_line": [
+    "mongod",
+    "--bind_ip_all",
+    "--replSet",
+    "rs0"
+  ],
+  "wiredtiger_cache_bytes": 2684354560,
+  "indexes": {
+    "customers": [
+      "_id_",
+      "ix_q1_city_covered"
+    ],
+    "orders": [
+      "_id_",
+      "ix_q4_date_gross",
+      "ix_q6_pay_country_date"
+    ],
+    "products": [
+      "_id_",
+      "ix_q2_brand_price_covered",
+      "ix_q3_cat_brand_stock",
+      "ix_q5_minrating_covered"
+    ],
+    "reviews": [
+      "_id_"
+    ]
+  },
+  "database": "ecom_t0_opt",
+  "pools_built_from": [
+    "t0"
+  ],
+  "protocol": {
+    "ramp_s": 1.0,
+    "window_s": 2.0,
+    "reps": 1,
+    "closed_loop": true,
+    "think_time_s": 0,
+    "client_seed": "20261127 + client number"
+  },
+  "run_id": "573e5d92e4ef",
+  "clients": 8,
+  "write_pct": 10,
+  "rep": 1,
+  "started_utc": "2026-11-30T14:51:38+00:00",
+  "fingerprint_before": {
+    "orders": 600,
+    "orderitems": 3447,
+    "stock_sum": 25100
+  },
+  "durability": {
+    "mongodb_write_concern": {
+      "w": 1,
+      "j": true
+    },
+    "transactions": "replica set rs0, with_transaction"
+  },
+  "t_start_utc": "2026-11-30T14:51:41.138752+00:00",
+  "resources": {
+    "cpu_pct_mean": 126.87,
+    "cpu_pct_max": 281.88,
+    "mem_mb_mean": 209.29,
+    "mem_mb_max": 302.48,
+    "samples": 7,
+    "monitor_error": null,
+    "gaps": 0,
+    "window_cpu_pct_mean": 252.66,
+    "window_cpu_pct_max": 281.88,
+    "window_mem_mb_mean": 248.52,
+    "window_mem_mb_max": 302.48,
+    "window_samples": 2,
+    "file": "20261130-145138_mongo_opt_t0_c8_w10_r1.resources.csv"
+  },
+  "host_cpu_pct_1s": [
+    34.8,
+    63.5,
+    78.4,
+    47.9
+  ],
+  "client_errors": [],
+  "ops_per_client": {
+    "1": 799,
+    "2": 830,
+    "3": 771,
+    "4": 683,
+    "5": 806,
+    "6": 778,
+    "7": 677,
+    "8": 678
+  },
+  "inserted_orders": 288,
+  "unconfirmed_order_attempts": 1,
+  "stock_decremented": 2751,
+  "fingerprint_after_restore": {
+    "orders": 600,
+    "orderitems": 3447,
+    "stock_sum": 25100
+  },
+  "restore_ok": true,
+  "finished_utc": "2026-11-30T14:51:47+00:00"
+}

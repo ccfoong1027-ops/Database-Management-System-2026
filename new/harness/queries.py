@@ -12,15 +12,16 @@
 - ``mongo_opt``: the optimised documents (``new/design/mongo_opt.md`` section 5).
 
 Each MongoDB entry is a function ``db -> cursor``; the harness reads every cursor to the end.
-Literal values follow Table 3; replacements, if the real data lacks one, go in ``LITERALS`` and
-are recorded in ``docs/data.md`` and a pre-registration amendment.
+Literal values follow Table 3 (``TABLE3_LITERALS``) except three that do not exist in the seeded
+data; ``LITERALS`` holds the replacements approved in ``docs/prereg.md`` section 10, D1
+(29 Nov 2026), also recorded in ``docs/data.md`` section 8.
 """
 from datetime import datetime
 
 QUERY_IDS = ["q1", "q2", "q3", "q4", "q5", "q6"]
 ARTICLE_NAMES = {f"q{i}": f"select_test{i}" for i in range(1, 7)}
 
-LITERALS = {
+TABLE3_LITERALS = {
     "city": "Port John",
     "brand_prefix": "A",
     "price_min": 100, "price_max": 300,
@@ -33,6 +34,12 @@ LITERALS = {
     "country": "Estonia",
     "payment": "PayPal",
 }
+
+# prereg-v2 D1: replacements for values absent from the seeded data (all three stages).
+LITERALS = {**TABLE3_LITERALS,
+            "city": "New Angel",
+            "categories": ["Cultural", "Population", "Role"],
+            "country": "Cameroon"}
 
 
 def build_queries(L):
@@ -223,6 +230,65 @@ def build_queries(L):
                                "totalAmount": 1}).sort("orderDate", -1)
 
 
+    # --------------------------------------------------------------------------- E6 ablation
+    # prereg-v3 D4; designs in new/design/mongo_opt.md 7 and pg_tuned.md 5. Each variant
+    # removes one optimisation; it returns the same rows as the full configuration.
+    def mo_q4_nocomputed(db):          # gross total recomputed from the items
+        return db.orders.aggregate([
+            {"$match": {"orderDate": {"$gte": DATE_FROM, "$lte": DATE_TO}}},
+            {"$project": {"_id": 1, "orderDate": 1, "customer.customerID": 1,
+                          "customer.firstName": 1, "customer.secondName": 1,
+                          "items.unitPrice": 1, "items.quantity": 1}},
+            {"$unwind": "$items"},
+            {"$group": {"_id": "$_id", "orderDate": {"$first": "$orderDate"},
+                        "customer": {"$first": "$customer"},
+                        "grossTotal": {"$sum": {"$multiply": ["$items.unitPrice",
+                                                              "$items.quantity"]}}}},
+            {"$match": {"grossTotal": {"$gt": L["total_min"]}}},
+        ], allowDiskUse=True)
+
+
+    def mo_q5_nosummary(db):           # low reviews -> $lookup products -> $group
+        return db.reviews.aggregate([
+            {"$match": {"rating": {"$lt": L["rating_below"]}}},
+            {"$lookup": {"from": "products", "localField": "productID", "foreignField": "_id",
+                         "as": "product"}},
+            {"$unwind": "$product"},
+            {"$group": {"_id": "$product._id", "productName": {"$first": "$product.productName"}}},
+        ], allowDiskUse=True)
+
+
+    def mo_q6_noextref(db):            # home country reached with $lookup into customers
+        return db.orders.aggregate([
+            {"$match": {"paymentMethod": L["payment"]}},
+            {"$lookup": {"from": "customers", "localField": "customer.customerID",
+                         "foreignField": "_id", "as": "cust"}},
+            {"$unwind": "$cust"},
+            {"$match": {"cust.address.country": L["country"]}},
+            {"$sort": {"orderDate": -1}},
+            {"$project": {"_id": 1, "orderDate": 1, "customer.customerID": 1,
+                          "customer.firstName": 1, "customer.secondName": 1,
+                          "country": "$cust.address.country", "paymentMethod": 1,
+                          "totalAmount": 1}},
+        ], allowDiskUse=True)
+
+
+    def mo_q1_nocover(db):             # whole documents (no projection)
+        return db.customers.find({"address.city": L["city"]})
+
+
+    def mo_q2_nocover(db):
+        return db.products.find({"brand.brandName": {"$regex": "^" + L["brand_prefix"]},
+                                 "price": {"$gte": L["price_min"], "$lte": L["price_max"]}})
+
+
+    def mo_q5_nocover(db):
+        return db.products.find({"reviewStats.minRating": {"$lt": L["rating_below"]}})
+
+
+    pg_tuned = {"q1": SQL_Q1, "q2": SQL_Q2, "q3": SQL_Q3, "q4": SQL_Q4_STORED, "q5": SQL_Q5,
+                "q6": SQL_Q6}
+    mongo_opt = {"q1": mo_q1, "q2": mo_q2, "q3": mo_q3, "q4": mo_q4, "q5": mo_q5, "q6": mo_q6}
     return {
         "pg_default": {"q1": SQL_Q1, "q2": SQL_Q2, "q3": SQL_Q3, "q4": SQL_Q4_ARTICLE,
                        "q5": SQL_Q5, "q6": SQL_Q6},
@@ -230,8 +296,40 @@ def build_queries(L):
                      "q5": SQL_Q5, "q6": SQL_Q6},
         "mongo_base": {"q1": mb_q1, "q2": mb_q2, "q3": mb_q3, "q4": mb_q4, "q5": mb_q5,
                        "q6": mb_q6},
-        "mongo_opt": {"q1": mo_q1, "q2": mo_q2, "q3": mo_q3, "q4": mo_q4, "q5": mo_q5,
-                      "q6": mo_q6},
+        "mongo_opt": mongo_opt,
+        # E6 variants (only the queries in VARIANTS[...]["queries"] are timed)
+        "pg_tuned_noidx": pg_tuned,
+        "pg_tuned_noset": pg_tuned,
+        "pg_tuned_nostored": {**pg_tuned, "q4": SQL_Q4_ARTICLE},
+        "mongo_opt_noidx": mongo_opt,
+        "mongo_opt_nocomputed": {**mongo_opt, "q4": mo_q4_nocomputed},
+        "mongo_opt_noextref": {**mongo_opt, "q6": mo_q6_noextref},
+        "mongo_opt_nosummary": {**mongo_opt, "q5": mo_q5_nosummary},
+        "mongo_opt_nocover": {**mongo_opt, "q1": mo_q1_nocover, "q2": mo_q2_nocover,
+                              "q5": mo_q5_nocover},
     }
+
+
+# E6 ablation variants (prereg-v3 D4): full configuration they come from, the container and
+# database suffix they run on, and the queries timed (the ones the removed optimisation serves;
+# all six when it serves all of them).
+VARIANTS = {
+    "pg_tuned_noidx": {"base": "pg_tuned", "container": "pg-tuned", "suffix": "_tuned_noidx",
+                       "queries": QUERY_IDS, "removes": "the indexes of pg_tuned.md section 2"},
+    "pg_tuned_noset": {"base": "pg_tuned", "container": "pg-default", "suffix": "_tuned",
+                       "queries": QUERY_IDS, "removes": "the tuned settings (pg-default service)"},
+    "pg_tuned_nostored": {"base": "pg_tuned", "container": "pg-tuned", "suffix": "_tuned",
+                          "queries": ["q4"], "removes": "the stored gross total"},
+    "mongo_opt_noidx": {"base": "mongo_opt", "container": "mongo", "suffix": "_opt",
+                        "queries": QUERY_IDS, "removes": "the compound indexes (hidden)"},
+    "mongo_opt_nocomputed": {"base": "mongo_opt", "container": "mongo", "suffix": "_opt",
+                             "queries": ["q4"], "removes": "the computed gross total"},
+    "mongo_opt_noextref": {"base": "mongo_opt", "container": "mongo", "suffix": "_opt",
+                           "queries": ["q6"], "removes": "the extended reference"},
+    "mongo_opt_nosummary": {"base": "mongo_opt", "container": "mongo", "suffix": "_opt",
+                            "queries": ["q5"], "removes": "the review summary"},
+    "mongo_opt_nocover": {"base": "mongo_opt", "container": "mongo", "suffix": "_opt",
+                          "queries": ["q1", "q2", "q5"], "removes": "the covered projections"},
+}
 
 QUERIES = build_queries(LITERALS)

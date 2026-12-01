@@ -1,0 +1,87 @@
+2026-11-30T11:37:46Z E6 start: 10 cells, runs=3, warmup=1, exp=smoke_e6, keep-awake=True
+2026-11-30T11:37:52Z service pg-tuned healthy
+2026-11-30T11:37:52Z variant check pg-tuned t0: done
+2026-11-30T11:37:57Z service mongo healthy
+2026-11-30T11:37:57Z hid 6 indexes in ecom_t0_opt
+2026-11-30T11:37:57Z unhid 6 indexes in ecom_t0_opt
+2026-11-30T11:37:57Z variant check mongo t0: done
+2026-11-30T11:38:03Z service pg-default healthy
+2026-11-30T11:38:03Z variant check pg-default t0: done
+2026-11-30T11:38:03Z variant check: 25 variant-queries identical to the full configuration (results\processed\equivalence_smoke_e6.csv)
+2026-11-30T11:38:07Z service pg-tuned healthy
+2026-11-30T11:38:07Z [1/10] session 1 pg_tuned_noidx t0: start (q1,q2,q3,q4,q5,q6)
+2026-11-30T11:38:15Z     q1 (select_test1): rows [7], median 0.56 ms over 3 ok runs
+2026-11-30T11:38:15Z     q2 (select_test2): rows [10], median 1.44 ms over 3 ok runs
+2026-11-30T11:38:15Z     q3 (select_test3): rows [4], median 1.15 ms over 3 ok runs
+2026-11-30T11:38:15Z     q4 (select_test4): rows [298], median 1.75 ms over 3 ok runs
+2026-11-30T11:38:15Z     q5 (select_test5): rows [352], median 1.72 ms over 3 ok runs
+2026-11-30T11:38:15Z     q6 (select_test6): rows [4], median 1.55 ms over 3 ok runs
+2026-11-30T11:38:15Z     wrote results\raw\smoke_e6\20261130-113808_pg_tuned_noidx_t0_s1.csv
+2026-11-30T11:38:15Z [1/10] session 1 pg_tuned_noidx t0: done in 0.1 min
+2026-11-30T11:38:22Z service mongo healthy
+2026-11-30T11:38:22Z [2/10] session 1 mongo_opt_nocomputed t0: start (q4)
+2026-11-30T11:38:28Z     q4 (select_test4): rows [298], median 7.10 ms over 3 ok runs
+2026-11-30T11:38:28Z     wrote results\raw\smoke_e6\20261130-113823_mongo_opt_nocomputed_t0_s1.csv
+2026-11-30T11:38:28Z [2/10] session 1 mongo_opt_nocomputed t0: done in 0.1 min
+2026-11-30T11:38:28Z [3/10] session 1 mongo_opt_nocover t0: start (q1,q2,q5)
+2026-11-30T11:38:37Z     q1 (select_test1): rows [7], median 2.53 ms over 3 ok runs
+2026-11-30T11:38:37Z     q2 (select_test2): rows [10], median 2.61 ms over 3 ok runs
+2026-11-30T11:38:37Z     q5 (select_test5): rows [352], median 4.82 ms over 3 ok runs
+2026-11-30T11:38:37Z     wrote results\raw\smoke_e6\20261130-113828_mongo_opt_nocover_t0_s1.csv
+2026-11-30T11:38:37Z [3/10] session 1 mongo_opt_nocover t0: done in 0.2 min
+2026-11-30T11:38:42Z service pg-tuned healthy
+2026-11-30T11:38:42Z [4/10] session 1 pg_tuned_nostored t0: start (q4)
+2026-11-30T11:38:47Z     q4 (select_test4): rows [298], median 4.46 ms over 3 ok runs
+2026-11-30T11:38:47Z     wrote results\raw\smoke_e6\20261130-113843_pg_tuned_nostored_t0_s1.csv
+2026-11-30T11:38:47Z [4/10] session 1 pg_tuned_nostored t0: done in 0.1 min
+2026-11-30T11:38:53Z service pg-default healthy
+2026-11-30T11:38:53Z [5/10] session 1 pg_tuned_noset t0: start (q1,q2,q3,q4,q5,q6)
+2026-11-30T11:39:03Z     q1 (select_test1): rows [7], median 2.20 ms over 3 ok runs
+2026-11-30T11:39:03Z     q2 (select_test2): rows [10], median 1.20 ms over 3 ok runs
+2026-11-30T11:39:03Z     q3 (select_test3): rows [4], median 3.39 ms over 3 ok runs
+2026-11-30T11:39:03Z     q4 (select_test4): rows [298], median 2.10 ms over 3 ok runs
+2026-11-30T11:39:03Z     q5 (select_test5): rows [352], median 1.46 ms over 3 ok runs
+2026-11-30T11:39:03Z     q6 (select_test6): rows [4], median 3.31 ms over 3 ok runs
+2026-11-30T11:39:03Z     wrote results\raw\smoke_e6\20261130-113854_pg_tuned_noset_t0_s1.csv
+2026-11-30T11:39:03Z [5/10] session 1 pg_tuned_noset t0: done in 0.2 min
+2026-11-30T11:39:09Z service mongo healthy
+2026-11-30T11:39:09Z hid 6 indexes in ecom_t0_opt
+2026-11-30T11:39:09Z [6/10] session 1 mongo_opt_noidx t0: start (q1,q2,q3,q4,q5,q6)
+2026-11-30T11:39:24Z unhid 6 indexes in ecom_t0_opt
+2026-11-30T11:39:24Z     q1 (select_test1): rows [7], median 1.61 ms over 3 ok runs
+2026-11-30T11:39:24Z     q2 (select_test2): rows [10], median 6.56 ms over 3 ok runs
+2026-11-30T11:39:24Z     q3 (select_test3): rows [4], median 3.50 ms over 3 ok runs
+2026-11-30T11:39:24Z     q4 (select_test4): rows [298], median 6.03 ms over 3 ok runs
+2026-11-30T11:39:24Z     q5 (select_test5): rows [352], median 6.11 ms over 3 ok runs
+2026-11-30T11:39:24Z     q6 (select_test6): rows [4], median 2.33 ms over 3 ok runs
+2026-11-30T11:39:24Z     wrote results\raw\smoke_e6\20261130-113912_mongo_opt_noidx_t0_s1.csv
+2026-11-30T11:39:24Z [6/10] session 1 mongo_opt_noidx t0: done in 0.2 min
+2026-11-30T11:39:31Z service pg-tuned healthy
+2026-11-30T11:39:31Z [7/10] session 1 pg_tuned t0: start (q1,q2,q3,q4,q5,q6)
+2026-11-30T11:39:42Z     q1 (select_test1): rows [7], median 1.49 ms over 3 ok runs
+2026-11-30T11:39:42Z     q2 (select_test2): rows [10], median 2.36 ms over 3 ok runs
+2026-11-30T11:39:42Z     q3 (select_test3): rows [4], median 4.25 ms over 3 ok runs
+2026-11-30T11:39:42Z     q4 (select_test4): rows [298], median 3.93 ms over 3 ok runs
+2026-11-30T11:39:42Z     q5 (select_test5): rows [352], median 1.96 ms over 3 ok runs
+2026-11-30T11:39:42Z     q6 (select_test6): rows [4], median 3.76 ms over 3 ok runs
+2026-11-30T11:39:42Z     wrote results\raw\smoke_e6\20261130-113932_pg_tuned_t0_s1.csv
+2026-11-30T11:39:42Z [7/10] session 1 pg_tuned t0: done in 0.2 min
+2026-11-30T11:39:48Z service mongo healthy
+2026-11-30T11:39:48Z [8/10] session 1 mongo_opt_nosummary t0: start (q5)
+2026-11-30T11:39:55Z     q5 (select_test5): rows [352], median 13.81 ms over 3 ok runs
+2026-11-30T11:39:55Z     wrote results\raw\smoke_e6\20261130-113949_mongo_opt_nosummary_t0_s1.csv
+2026-11-30T11:39:55Z [8/10] session 1 mongo_opt_nosummary t0: done in 0.1 min
+2026-11-30T11:39:55Z [9/10] session 1 mongo_opt t0: start (q1,q2,q3,q4,q5,q6)
+2026-11-30T11:40:08Z     q1 (select_test1): rows [7], median 3.33 ms over 3 ok runs
+2026-11-30T11:40:08Z     q2 (select_test2): rows [10], median 3.10 ms over 3 ok runs
+2026-11-30T11:40:08Z     q3 (select_test3): rows [4], median 3.13 ms over 3 ok runs
+2026-11-30T11:40:08Z     q4 (select_test4): rows [298], median 3.58 ms over 3 ok runs
+2026-11-30T11:40:08Z     q5 (select_test5): rows [352], median 7.88 ms over 3 ok runs
+2026-11-30T11:40:08Z     q6 (select_test6): rows [4], median 3.28 ms over 3 ok runs
+2026-11-30T11:40:08Z     wrote results\raw\smoke_e6\20261130-113957_mongo_opt_t0_s1.csv
+2026-11-30T11:40:08Z [9/10] session 1 mongo_opt t0: done in 0.2 min
+2026-11-30T11:40:08Z [10/10] session 1 mongo_opt_noextref t0: start (q6)
+2026-11-30T11:40:15Z     q6 (select_test6): rows [4], median 14.68 ms over 3 ok runs
+2026-11-30T11:40:15Z     wrote results\raw\smoke_e6\20261130-114010_mongo_opt_noextref_t0_s1.csv
+2026-11-30T11:40:15Z [10/10] session 1 mongo_opt_noextref t0: done in 0.1 min
+2026-11-30T11:40:15Z E6 finished

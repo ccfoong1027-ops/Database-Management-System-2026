@@ -1,0 +1,128 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "ecom_s1.review",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "rating": {
+              "$lt": 3
+            }
+          },
+          "queryHash": "1A93EE00",
+          "planCacheKey": "1A93EE00",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "PROJECTION_DEFAULT",
+            "transformBy": {
+              "product.productID": 1,
+              "_id": 0
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "rating": {
+                  "$lt": 3
+                }
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "products",
+        "as": "product",
+        "localField": "product.productID",
+        "foreignField": "productID",
+        "unwinding": {
+          "preserveNullAndEmptyArrays": false
+        }
+      }
+    },
+    {
+      "$project": {
+        "productID": "$product.productID",
+        "productName": "$product.productName",
+        "_id": false
+      }
+    },
+    {
+      "$group": {
+        "_id": "$productID",
+        "productName": {
+          "$first": "$productName"
+        }
+      }
+    }
+  ],
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "command": {
+    "aggregate": "review",
+    "pipeline": [
+      {
+        "$match": {
+          "rating": {
+            "$lt": 3
+          }
+        }
+      },
+      {
+        "$lookup": {
+          "from": "products",
+          "localField": "product.productID",
+          "foreignField": "productID",
+          "as": "product"
+        }
+      },
+      {
+        "$unwind": "$product"
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "productID": "$product.productID",
+          "productName": "$product.productName"
+        }
+      },
+      {
+        "$group": {
+          "_id": "$productID",
+          "productName": {
+            "$first": "$productName"
+          }
+        }
+      }
+    ],
+    "explain": true,
+    "allowDiskUse": true,
+    "lsid": {
+      "id": "b'\\xbd\\x11\\x85\\xa6{.NU\\x91y\\xa0h\\xac\\xd8\\xcd\\x87'"
+    },
+    "$db": "ecom_s1"
+  },
+  "ok": 1.0
+}

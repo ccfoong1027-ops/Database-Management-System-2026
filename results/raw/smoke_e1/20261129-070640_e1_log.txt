@@ -1,0 +1,13 @@
+2026-11-29T07:06:40Z E1 start: 1 cells, runs=3, warmup=1, exp=smoke_e1
+2026-11-29T07:06:40Z kept interrupted file as 20261129-000000_pg_tuned_t0_s2.csv.incomplete
+2026-11-29T07:06:46Z service pg-tuned healthy
+2026-11-29T07:06:46Z [1/1] session 2 pg_tuned t0: start
+2026-11-29T07:06:57Z     q1 (select_test1): rows [7], median 1.86 ms over 3 ok runs
+2026-11-29T07:06:57Z     q2 (select_test2): rows [10], median 1.62 ms over 3 ok runs
+2026-11-29T07:06:57Z     q3 (select_test3): rows [4], median 1.85 ms over 3 ok runs
+2026-11-29T07:06:57Z     q4 (select_test4): rows [298], median 2.65 ms over 3 ok runs
+2026-11-29T07:06:57Z     q5 (select_test5): rows [352], median 2.85 ms over 3 ok runs
+2026-11-29T07:06:57Z     q6 (select_test6): rows [4], median 3.15 ms over 3 ok runs
+2026-11-29T07:06:57Z     wrote results\raw\smoke_e1\20261129-070647_pg_tuned_t0_s2.csv
+2026-11-29T07:06:57Z [1/1] session 2 pg_tuned t0: done in 0.2 min
+2026-11-29T07:06:57Z E1 finished

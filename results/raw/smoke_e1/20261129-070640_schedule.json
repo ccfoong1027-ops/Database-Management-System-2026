@@ -1,0 +1,13 @@
+{
+ "seed": 20261127,
+ "rule": "per session: configs shuffled with Random(seed + session); each config runs the stages in order",
+ "runs": 3,
+ "warmup": 1,
+ "schedule": [
+  [
+   2,
+   "pg_tuned",
+   "t0"
+  ]
+ ]
+}

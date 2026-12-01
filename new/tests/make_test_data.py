@@ -1,6 +1,6 @@
 # TEST DATA ONLY (not the experiment data). A small-scale, seeded copy of the authors'
 # generate_data_v6.py (Urnikiene et al., Zenodo 10.5281/zenodo.18450184, CC BY 4.0), used to
-# test the migration (N06), harness (N08) and tests (N09) before the real Stage I-III data exists.
+# test the migration, harness and tests before the real Stage I-III data exists.
 # Changes from the original: seed 20261127; fixed end date 2025-12-20; small counts (40 countries,
 # 80 cities, 150 streets, 100 brands, 30 categories, 500 products, 400 customers, 600 orders,
 # 1,500 reviews); database name and credentials from the environment; drops `review` too.

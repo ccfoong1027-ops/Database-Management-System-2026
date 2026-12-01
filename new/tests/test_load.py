@@ -113,7 +113,8 @@ def test_undo():
     u.dec(7, 1)
     u.orders.append(99)
     assert u.stock == {5: 5, 7: 1}
-    assert u.to_dict() == {"orders": [99], "stock": {5: 5, 7: 1}}
+    u.attempted.append(98)
+    assert u.to_dict() == {"orders": [99], "attempted": [98], "stock": {5: 5, 7: 1}}
 
 
 # --- query_specs ----------------------------------------------------------------------------
@@ -191,22 +192,22 @@ def test_one_year():
 
 def test_pools_save_and_load_roundtrip(tmp_path):
     path = tmp_path / "config.yaml"
-    data = {"built_from": ["s1", "s2"], "seed": SEED, "reads": {"q1": [{"city": "Nandu"}]},
-            "writes": {"products": [1, 2]}}
-    pools.save(data, ["s1", "s2"], path=path)
+    common = {"built_from": ["s1", "s2"], "seed": SEED, "reads": {"q1": [{"city": "Nandu"}]}}
+    w1, w2 = {"customers": [], "products": [1, 2]}, {"customers": [], "products": [7]}
+    pools.save({**common, "writes_by_stage": {"s1": w1, "s2": w2}}, ["s1", "s2"], path=path)
     assert yaml.safe_load(path.read_text(encoding="utf-8"))["_comment"]
-    assert pools.load_pools("s1", path=path) == data
-    assert pools.load_pools("s2", path=path) == data
-    pools.save({"x": 1}, ["s3"], path=path)                 # keeps the others
-    assert pools.load_pools("s3", path=path) == {"x": 1}
-    assert pools.load_pools("s1", path=path) == data
+    assert pools.load_pools("s1", path=path) == {**common, "writes": w1}   # reads shared,
+    assert pools.load_pools("s2", path=path) == {**common, "writes": w2}   # writes per stage
+    pools.save({"x": 1, "writes_by_stage": {"s3": {"products": []}}}, ["s3"], path=path)
+    assert pools.load_pools("s3", path=path) == {"x": 1, "writes": {"products": []}}
+    assert pools.load_pools("s1", path=path) == {**common, "writes": w1}  # keeps the others
 
 
 def test_load_pools_missing(tmp_path):
     with pytest.raises(SystemExit):
         pools.load_pools("s9", path=tmp_path / "nope.yaml")
     path = tmp_path / "config.yaml"
-    pools.save({"x": 1}, ["s1"], path=path)
+    pools.save({"x": 1, "writes_by_stage": {"s1": {}}}, ["s1"], path=path)
     with pytest.raises(SystemExit):
         pools.load_pools("s2", path=path)
 
@@ -252,6 +253,25 @@ def test_throughput(df):
     for q, col in ((50, "p50_ms"), (95, "p95_ms"), (99, "p99_ms")):
         assert t[col] == pytest.approx(pctl(x, q))
     assert t["p99_ms"] < 5000
+
+
+def test_empty_rep_counts_as_zero_and_stops_are_not_failures(df):
+    stop = "TIMEOUT (window end): x"
+    extra = [_row("c", "rampup", 1, 3.0, session=3), _row("c", "tail", 0, 70000.0, session=3)]
+    extra[1]["error"] = stop
+    m = _row("a", "measured", 0, 9999.0)
+    m["error"] = stop
+    d = pd.concat([df, pd.DataFrame(extra + [m])], ignore_index=True)
+    r = tp.per_rep(d).set_index("file")
+    assert r.loc["c", "ops_per_s"] == 0 and r.loc["c", "ok_ops"] == 0
+    assert r.loc["c", "stopped"] == 1 and r.loc["c", "failed"] == 0
+    assert r.loc["a", "failed"] == 2 and r.loc["a", "stopped"] == 1
+    t = tp.throughput(d).iloc[0]
+    assert t["reps"] == 3 and t["ops_per_s_min"] == 0
+    assert t["ops_per_s_mean"] == pytest.approx((2.0 + 4.1 + 0) / 3)
+    assert t["failed"] == 2 and t["stopped"] == 2
+    only = tp.throughput(pd.DataFrame(extra)).iloc[0]
+    assert only["reps"] == 1 and only["n"] == 0 and only["ops_per_s_mean"] == 0
 
 
 def test_latency_by_query(df):

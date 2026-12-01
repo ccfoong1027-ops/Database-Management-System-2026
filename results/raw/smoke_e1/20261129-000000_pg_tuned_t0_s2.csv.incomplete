@@ -1,0 +1,3 @@
+run_id,exp,config,stage,query,phase,iter,session,clients,op_type,start_ts,latency_ms,rows,ok,error
+110c8e30d309,smoke_e1,pg_tuned,t0,q1,cold,0,1,1,read,2026-11-29T07:05:12.561494+00:00,33.55,7,1,
+110c8e30d309,smoke_e1,pg_tuned,t0,q1,warmup,1,1,1,read,2026-11-29T07:05:12.595758+00:00,2.1566,7,1,

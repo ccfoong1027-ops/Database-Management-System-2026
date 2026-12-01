@@ -1,0 +1,25 @@
+2026-11-30T13:00:59Z E8 start: access=False overhead=True keep-awake=True
+2026-11-30T13:01:01Z service mongo-auth healthy
+2026-11-30T13:01:07Z service mongo healthy
+2026-11-30T13:01:08Z     connections auth off: median 42.0 ms over 30
+2026-11-30T13:01:08Z [1/2] session 1 auth off t0: start
+2026-11-30T13:01:20Z     q1 (select_test1): rows [7], median 1.95 ms over 3 ok runs
+2026-11-30T13:01:20Z     q2 (select_test2): rows [10], median 2.84 ms over 3 ok runs
+2026-11-30T13:01:20Z     q3 (select_test3): rows [4], median 1.81 ms over 3 ok runs
+2026-11-30T13:01:20Z     q4 (select_test4): rows [298], median 4.71 ms over 3 ok runs
+2026-11-30T13:01:20Z     q5 (select_test5): rows [352], median 3.68 ms over 3 ok runs
+2026-11-30T13:01:20Z     q6 (select_test6): rows [4], median 2.92 ms over 3 ok runs
+2026-11-30T13:01:20Z     wrote results\raw\smoke_e8_noauth\20261130-130109_mongo_opt_t0_s1.csv
+2026-11-30T13:01:20Z [1/2] session 1 auth off t0: done in 0.2 min
+2026-11-30T13:01:25Z service mongo-auth healthy
+2026-11-30T13:01:27Z     connections auth on: median 51.1 ms over 30
+2026-11-30T13:01:27Z [2/2] session 1 auth on t0: start
+2026-11-30T13:01:39Z     q1 (select_test1): rows [7], median 0.90 ms over 3 ok runs
+2026-11-30T13:01:39Z     q2 (select_test2): rows [10], median 1.61 ms over 3 ok runs
+2026-11-30T13:01:39Z     q3 (select_test3): rows [4], median 1.53 ms over 3 ok runs
+2026-11-30T13:01:39Z     q4 (select_test4): rows [298], median 5.55 ms over 3 ok runs
+2026-11-30T13:01:39Z     q5 (select_test5): rows [352], median 2.16 ms over 3 ok runs
+2026-11-30T13:01:39Z     q6 (select_test6): rows [4], median 0.89 ms over 3 ok runs
+2026-11-30T13:01:39Z     wrote results\raw\smoke_e8_auth\20261130-130128_mongo_opt_t0_s1.csv
+2026-11-30T13:01:39Z [2/2] session 1 auth on t0: done in 0.2 min
+2026-11-30T13:01:39Z E8 overhead finished

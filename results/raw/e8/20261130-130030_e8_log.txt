@@ -1,0 +1,49 @@
+2026-11-30T13:00:30Z E8 start: access=True overhead=False keep-awake=True
+2026-11-30T13:00:32Z service pg-tuned healthy
+2026-11-30T13:00:33Z PostgreSQL: e8_s1 from ecom_s1_tuned, roles e8_analyst/e8_cs/e8_admin, RLS on customer and customerorder for e8_cs
+2026-11-30T13:00:41Z service mongo-auth healthy
+2026-11-30T13:00:42Z MongoDB: ecom_e8_s1_opt from ecom_s1_opt, views customers_public/customers_cs/orders_cs, roles and users e8_analyst/e8_cs/e8_admin
+2026-11-30T13:00:42Z Cameroon customers: 544
+2026-11-30T13:00:42Z A01 postgresql predicted allowed  got allowed  OK  9000 rows
+2026-11-30T13:00:42Z A01 mongodb    predicted allowed  got allowed  OK  9000 documents
+2026-11-30T13:00:42Z A02 postgresql predicted allowed  got allowed  OK  5000 rows
+2026-11-30T13:00:42Z A02 mongodb    predicted allowed  got allowed  OK  5000 documents
+2026-11-30T13:00:42Z A03 postgresql predicted allowed  got allowed  OK  5000 rows
+2026-11-30T13:00:42Z A03 mongodb    predicted allowed  got allowed  OK  5000 documents
+2026-11-30T13:00:42Z A04 postgresql predicted denied   got denied   OK  permission denied for table customer
+2026-11-30T13:00:42Z A04 mongodb    predicted denied   got denied   OK  code 13: not authorized on ecom_e8_s1_opt to execute command { find: "customers", filter: {}, projection: { em
+2026-11-30T13:00:42Z A05 postgresql predicted denied   got denied   OK  permission denied for table customerorder
+2026-11-30T13:00:42Z A05 mongodb    predicted denied   got denied   OK  code 13: not authorized on ecom_e8_s1_opt to execute command { insert: "orders", ordered: true, lsid: { id: UU
+2026-11-30T13:00:42Z A06 postgresql predicted denied   got denied   OK  permission denied for table product
+2026-11-30T13:00:42Z A06 mongodb    predicted denied   got denied   OK  code 13: not authorized on ecom_e8_s1_opt to execute command { update: "products", ordered: true, lsid: { id: 
+2026-11-30T13:00:42Z A07 postgresql predicted denied   got denied   OK  permission denied for table review
+2026-11-30T13:00:42Z A07 mongodb    predicted denied   got denied   OK  code 13: not authorized on ecom_e8_s1_opt to execute command { delete: "reviews", ordered: true, lsid: { id: U
+2026-11-30T13:00:42Z A08 postgresql predicted denied   got denied   OK  permission denied for schema public
+2026-11-30T13:00:42Z A08 mongodb    predicted denied   got denied   OK  code 13: not authorized on ecom_e8_s1_opt to execute command { listCollections: 1, cursor: {}, nameOnly: true,
+2026-11-30T13:00:42Z C01 postgresql predicted allowed  got allowed  OK  1 rows
+2026-11-30T13:00:42Z C01 mongodb    predicted allowed  got allowed  OK  1 documents
+2026-11-30T13:00:42Z C02 postgresql predicted filtered got filtered OK  0 rows
+2026-11-30T13:00:42Z C02 mongodb    predicted filtered got filtered OK  0 documents
+2026-11-30T13:00:42Z C03 postgresql predicted filtered got filtered OK  544 of 5000 customers
+2026-11-30T13:00:42Z C03 mongodb    predicted denied   got denied   OK  code 13: not authorized on ecom_e8_s1_opt to execute command { find: "customers", filter: {}, projection: { _i
+2026-11-30T13:00:42Z C04 postgresql predicted allowed  got allowed  OK  1 rows changed
+2026-11-30T13:00:42Z C04 mongodb    predicted allowed  got allowed  OK  1 documents changed
+2026-11-30T13:00:42Z C05 postgresql predicted filtered got filtered OK  0 rows changed
+2026-11-30T13:00:42Z C05 mongodb    predicted allowed  got allowed  OK  1 documents changed
+2026-11-30T13:00:42Z C06 postgresql predicted allowed  got allowed  OK  1 rows changed
+2026-11-30T13:00:42Z C06 mongodb    predicted allowed  got allowed  OK  1 documents changed
+2026-11-30T13:00:42Z C07 postgresql predicted denied   got denied   OK  permission denied for table customerorder
+2026-11-30T13:00:42Z C07 mongodb    predicted allowed  got allowed  OK  1 documents changed
+2026-11-30T13:00:42Z C08 postgresql predicted denied   got denied   OK  permission denied for table customerorder
+2026-11-30T13:00:42Z C08 mongodb    predicted denied   got denied   OK  code 13: not authorized on ecom_e8_s1_opt to execute command { delete: "orders", ordered: true, lsid: { id: UU
+2026-11-30T13:00:42Z C09 postgresql predicted filtered got filtered OK  1005 of 9000 orders
+2026-11-30T13:00:42Z C09 mongodb    predicted filtered got filtered OK  1005 of 9000 orders
+2026-11-30T13:00:42Z D01 postgresql predicted allowed  got allowed  OK  1 rows changed
+2026-11-30T13:00:42Z D01 mongodb    predicted allowed  got allowed  OK  1 documents changed
+2026-11-30T13:00:42Z D02 postgresql predicted allowed  got allowed  OK  table created
+2026-11-30T13:00:42Z D02 mongodb    predicted allowed  got allowed  OK  collection created
+2026-11-30T13:00:42Z X01 postgresql predicted denied   got denied   OK  - host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.
+2026-11-30T13:00:42Z X01 mongodb    predicted denied   got denied   OK  code 13: Command find requires authentication, full error: {'ok': 0.0, 'errmsg': 'Command find requires authen
+2026-11-30T13:00:42Z X02 postgresql predicted denied   got denied   OK  - host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.
+2026-11-30T13:00:42Z X02 mongodb    predicted denied   got denied   OK  code 18: Authentication failed., full error: {'ok': 0.0, 'errmsg': 'Authentication failed.', 'code': 18, 'code
+2026-11-30T13:00:42Z E8 access finished: 42 of 42 outcomes as predicted (results\processed\access_e8.csv)

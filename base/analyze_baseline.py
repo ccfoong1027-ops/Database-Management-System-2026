@@ -1,13 +1,13 @@
 """
-base/analyze_baseline.py - B24-B27 from the raw baseline CSVs. Run from the repo root, venv active:
+base/analyze_baseline.py - statistics from the raw baseline CSVs. Run from the repo root, venv active:
     pip install scipy        (once)
     python base\\analyze_baseline.py
 Reads the newest results/raw/baseline/*_{pg,mongo}_{s1,s2,s3}.csv, drops runs 1-2 and failed runs, and writes
 results/processed/baseline_summary.csv, baseline_stats.csv and baseline_comparison.csv.
-  B24: paired t-test (runs paired by attempt index, as the article did) and Cohen's d = mean(diff)/sd(diff), diff = PG - Mongo
-  B25: ratio = Mongo mean / PostgreSQL mean (article Table 5)
-  B26: Welch (unpaired) t-test, to see whether the conclusion changes
-  B27: published (article Figures 3-5) versus reproduced means; nothing is adjusted.
+  - paired t-test (runs paired by attempt index, as the article did) and Cohen's d = mean(diff)/sd(diff), diff = PG - Mongo
+  - ratio = Mongo mean / PostgreSQL mean (article Table 5)
+  - Welch (unpaired) t-test, to see whether the conclusion changes
+  - published (article Figures 3-5) versus reproduced means; nothing is adjusted.
 """
 import csv
 import glob
@@ -69,7 +69,7 @@ for s in STAGES:
         sd_mg = st.stdev(mg) if len(mg) > 1 else None
         summary.append([s, q, len(pg), fmt(m_pg), fmt(sd_pg), len(mg), fmt(m_mg), fmt(sd_mg)])
         ratio = (m_mg / m_pg) if (m_pg and m_mg) else None
-        # B24 paired and B26 unpaired
+        # paired and unpaired
         t_p = d = p_p = t_w = p_w = None
         if len(pg) == len(mg) and len(pg) > 2:
             diff = [a - b for a, b in zip(pg, mg)]
@@ -97,7 +97,7 @@ H3 = ["stage", "query", "pub_pg_ms", "repro_pg_ms", "repro/pub_pg", "pub_mongo_m
       "repro/pub_mongo", "pub_ratio", "repro_ratio"]
 save("baseline_summary", H1, summary); save("baseline_stats", H2, statrows); save("baseline_comparison", H3, comp)
 
-for title, head, rows in [("B24-B26 statistics", H2, statrows), ("B27 published vs reproduced", H3, comp)]:
+for title, head, rows in [("statistics", H2, statrows), ("published vs reproduced", H3, comp)]:
     print(f"\n{title}")
     print(" | ".join(head))
     for r in rows:

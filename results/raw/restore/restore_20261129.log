@@ -1,0 +1,23 @@
+=== s1 PostgreSQL 2026-11-29T06:23:07Z
+    done in 3 s
+=== s1 MongoDB 2026-11-29T06:23:11Z
+2026-11-29T06:23:13.343+0000	no indexes to restore for collection ecom_s1.products
+2026-11-29T06:23:13.343+0000	no indexes to restore for collection ecom_s1.review
+2026-11-29T06:23:13.343+0000	49000 document(s) restored successfully. 0 document(s) failed to restore.
+    done in 3 s
+=== s2 PostgreSQL 2026-11-29T06:23:14Z
+    done in 5 s
+=== s2 MongoDB 2026-11-29T06:23:19Z
+2026-11-29T06:23:29.326+0000	no indexes to restore for collection ecom_s2.customers
+2026-11-29T06:23:29.326+0000	no indexes to restore for collection ecom_s2.review
+2026-11-29T06:23:29.326+0000	400000 document(s) restored successfully. 0 document(s) failed to restore.
+    done in 11 s
+=== s3 PostgreSQL 2026-11-29T06:23:30Z
+    done in 9 s
+=== s3 MongoDB 2026-11-29T06:23:39Z
+2026-11-29T06:24:10.056+0000	no indexes to restore for collection ecom_s3.review
+2026-11-29T06:24:10.056+0000	no indexes to restore for collection ecom_s3.customers
+2026-11-29T06:24:10.056+0000	1200000 document(s) restored successfully. 0 document(s) failed to restore.
+    done in 31 s
+=== ALL DONE 2026-11-29T06:24:10Z
+exit 0

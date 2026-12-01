@@ -1,10 +1,9 @@
-# Mongo-optimised design (N05)
+# Mongo-optimised design
 
 Mongo-optimised = MongoDB 7.0.14 holding the **same logical data** as PostgreSQL, in documents
 designed for the six queries, with compound indexes matched to each query and covered queries
-where possible. Status: **designed 28 Nov 2026; indexes and queries tested on a small sample
-database (see section 8); to be verified with `explain("executionStats")` on real data after
-3 Dec**.
+where possible. On the Stage I–III data every query uses its intended index, and select_test1, 2
+and 5 are covered (plans in `results/plans/mongo_opt/`).
 
 ## 1. What is wrong with the baseline documents for these queries
 
@@ -27,13 +26,13 @@ The baseline also has three data gaps that rule it out as the source for the opt
 
 ## 2. Decision: build Mongo-optimised from PostgreSQL
 
-The migration (N06) reads the normalised PostgreSQL database of the same stage and writes the
+The migration reads the normalised PostgreSQL database of the same stage and writes the
 optimised documents. Reasons:
 
 1. PostgreSQL holds every key (customerID, productID, orderID) and the single correct set of
    product categories.
 2. All three of PG-default, PG-tuned and Mongo-optimised then contain the **same logical data**,
-   so H2 (Mongo-optimised vs PG-tuned) compares like with like, and N07 can require identical
+   so H2 (Mongo-optimised vs PG-tuned) compares like with like, and the equivalence check can require identical
    result sets for all six queries.
 3. Mongo-baseline stays exactly as the authors' generator made it, for the reproduction.
    Its select_test3 rows differ from the other three configurations because of the category
@@ -91,8 +90,8 @@ cannot be covered.
 |---|---|---|---|
 | select_test1 | `{ "address.city": 1, firstName: 1, secondName: 1, email: 1, _id: 1 }` | Yes | Equality on city |
 | select_test2 | `{ "brand.brandName": 1, price: 1, productName: 1, _id: 1 }` | Yes | Anchored, case-sensitive `/^A/` gives tight index bounds, like `LIKE 'A%'` |
-| select_test3 | `{ "categories.categoryName": 1, "brand.brandName": 1, stock: 1 }` | No (multikey) | `$in` on categories first (most selective); alternative order `{brand, categories, stock}` to compare with explain |
-| select_test4 | `{ orderDate: 1, grossTotal: 1 }` | No | About half of all orders are in 2024; alternative `{ grossTotal: 1, orderDate: 1 }` to compare |
+| select_test3 | `{ "categories.categoryName": 1, "brand.brandName": 1, stock: 1 }` | No (multikey) | `$in` on categories first (most selective). Alternative `{brand, categories, stock}` tested 29 Nov: not faster (s3 ratio 1.11, CI 0.91–1.29) and reads ~2× the index keys; **kept** |
+| select_test4 | `{ orderDate: 1, grossTotal: 1 }` | No | About half of all orders are in 2024. Alternative `{ grossTotal: 1, orderDate: 1 }` tested 29 Nov: slower (s3 ratio 1.04, CI 1.006–1.10), ~2× the index keys; **kept** |
 | select_test5 | `{ "reviewStats.minRating": 1, productName: 1, _id: 1 }` | Yes | `minRating < 3` |
 | select_test6 | `{ paymentMethod: 1, "customer.country": 1, orderDate: -1 }` | No | Equality, equality, then the sort key: no in-memory sort |
 
@@ -130,15 +129,15 @@ db.orders.find({ paymentMethod: "PayPal", "customer.country": "Estonia" },
   .sort({ orderDate: -1 })
 ```
 
-Notes for equivalence (N07):
+Notes for equivalence:
 
 - select_test3 in PostgreSQL returns one row per (product, matching category); this find returns
-  one document per product with its category array. N07 compares after expanding the array to
+  one document per product with its category array. The equivalence check compares after expanding the array to
   (product, category) pairs, which gives exactly the PostgreSQL rows.
 - select_test4's date bounds match PostgreSQL's `BETWEEN '2024-01-01' AND '2024-12-31'` on a
   timestamp: both stop at 31 Dec 00:00:00. Timestamps are migrated as UTC on both sides.
 - select_test3's brand range: PostgreSQL compares with the database collation, MongoDB with
-  binary order. N07 checks whether any brand name falls differently (none expected for names
+  binary order. The equivalence check tests whether any brand name falls differently (none expected for names
   starting with a capital letter).
 
 ## 6. Writes (E4)
@@ -166,14 +165,16 @@ Notes for equivalence (N07):
 hand-written documents in the shape of section 3, creates the section 4 indexes, runs the six
 queries, checks the result counts, and reads `explain("executionStats")` to confirm that
 select_test1, 2 and 5 are covered (`totalDocsExamined: 0`) and the others use their index.
-It drops the database at the end. Result: see `docs/lab_notebook.md`.
+It drops the database at the end.
 
-## 9. Steps once the data exists (3 Dec)
+## 9. Build steps per stage
 
-1. Run the migration (N06) for each stage into `ecom_sN_opt`.
+1. Run the migration for each stage into `ecom_sN_opt`.
 2. Run `mongo_opt_indexes.js` on each `ecom_sN_opt`.
 3. Save `explain("executionStats")` for each query to `results/plans/mongo_opt/<stage>/<query>.json`.
-4. Compare the alternative index orders for select_test3 and select_test4; keep the faster, record both.
+4. Alternative index orders for select_test3 and select_test4 were compared
+   (`new/design/compare_index_order.py`, `results/processed/index_order.csv`): never faster, so
+   the orders above were kept.
 5. Record collection and index sizes (`db.stats()`, `$collStats`) to
    `results/processed/mongo_index_sizes_<stage>.csv`.
-6. N07: compare every query's rows with PG-default.
+6. Compare every query's rows with PG-default.

@@ -1,0 +1,155 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "ecom_s2_opt.products",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "reviewStats.minRating": {
+        "$lt": 3
+      }
+    },
+    "queryHash": "16121CF0",
+    "planCacheKey": "22F3774A",
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "PROJECTION_COVERED",
+      "transformBy": {
+        "_id": 1,
+        "productName": 1
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "reviewStats.minRating": 1,
+          "productName": 1,
+          "_id": 1
+        },
+        "indexName": "ix_q5_minrating_covered",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "reviewStats.minRating": [],
+          "productName": [],
+          "_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "reviewStats.minRating": [
+            "[-inf.0, 3)"
+          ],
+          "productName": [
+            "[MinKey, MaxKey]"
+          ],
+          "_id": [
+            "[MinKey, MaxKey]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 32866,
+    "executionTimeMillis": 34,
+    "totalKeysExamined": 32866,
+    "totalDocsExamined": 0,
+    "executionStages": {
+      "stage": "PROJECTION_COVERED",
+      "nReturned": 32866,
+      "executionTimeMillisEstimate": 1,
+      "works": 32867,
+      "advanced": 32866,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 32,
+      "restoreState": 32,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "productName": 1
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 32866,
+        "executionTimeMillisEstimate": 1,
+        "works": 32867,
+        "advanced": 32866,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 32,
+        "restoreState": 32,
+        "isEOF": 1,
+        "keyPattern": {
+          "reviewStats.minRating": 1,
+          "productName": 1,
+          "_id": 1
+        },
+        "indexName": "ix_q5_minrating_covered",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "reviewStats.minRating": [],
+          "productName": [],
+          "_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "reviewStats.minRating": [
+            "[-inf.0, 3)"
+          ],
+          "productName": [
+            "[MinKey, MaxKey]"
+          ],
+          "_id": [
+            "[MinKey, MaxKey]"
+          ]
+        },
+        "keysExamined": 32866,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    },
+    "allPlansExecution": []
+  },
+  "command": {
+    "find": "products",
+    "filter": {
+      "reviewStats.minRating": {
+        "$lt": 3
+      }
+    },
+    "projection": {
+      "_id": 1,
+      "productName": 1
+    },
+    "$db": "ecom_s2_opt"
+  },
+  "serverInfo": {
+    "host": "ece46c2dc249",
+    "port": 27017,
+    "version": "7.0.14",
+    "gitVersion": "ce59cfc6a3c5e5c067dca0d30697edd68d4f5188"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted"
+  },
+  "ok": 1.0
+}

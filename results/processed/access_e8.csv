@@ -1,0 +1,43 @@
+case,role,operation,config,predicted,outcome,as_predicted,detail
+A01,analyst,read orders,postgresql,allowed,allowed,True,9000 rows
+A01,analyst,read orders,mongodb,allowed,allowed,True,9000 documents
+A02,analyst,read products,postgresql,allowed,allowed,True,5000 rows
+A02,analyst,read products,mongodb,allowed,allowed,True,5000 documents
+A03,analyst,read customer names and cities,postgresql,allowed,allowed,True,5000 rows
+A03,analyst,read customer names and cities,mongodb,allowed,allowed,True,5000 documents
+A04,analyst,read customer emails,postgresql,denied,denied,True,permission denied for table customer
+A04,analyst,read customer emails,mongodb,denied,denied,True,"code 13: not authorized on ecom_e8_s1_opt to execute command { find: ""customers"", filter: {}, projection: { email: 1 }, lsid: { id: UUID(""1fa5a222-5286-4d96-b1"
+A05,analyst,insert an order,postgresql,denied,denied,True,permission denied for table customerorder
+A05,analyst,insert an order,mongodb,denied,denied,True,"code 13: not authorized on ecom_e8_s1_opt to execute command { insert: ""orders"", ordered: true, lsid: { id: UUID(""1fa5a222-5286-4d96-b170-5d0ad1652e2f"") }, $db"
+A06,analyst,change a product price,postgresql,denied,denied,True,permission denied for table product
+A06,analyst,change a product price,mongodb,denied,denied,True,"code 13: not authorized on ecom_e8_s1_opt to execute command { update: ""products"", ordered: true, lsid: { id: UUID(""1fa5a222-5286-4d96-b170-5d0ad1652e2f"") }, $"
+A07,analyst,delete a review,postgresql,denied,denied,True,permission denied for table review
+A07,analyst,delete a review,mongodb,denied,denied,True,"code 13: not authorized on ecom_e8_s1_opt to execute command { delete: ""reviews"", ordered: true, lsid: { id: UUID(""1fa5a222-5286-4d96-b170-5d0ad1652e2f"") }, $d"
+A08,analyst,create a table / collection,postgresql,denied,denied,True,permission denied for schema public
+A08,analyst,create a table / collection,mongodb,denied,denied,True,"code 13: not authorized on ecom_e8_s1_opt to execute command { listCollections: 1, cursor: {}, nameOnly: true, filter: { name: ""analyst_notes"" }, lsid: { id: U"
+C01,cs,read customers living in Cameroon,postgresql,allowed,allowed,True,1 rows
+C01,cs,read customers living in Cameroon,mongodb,allowed,allowed,True,1 documents
+C02,cs,read one customer living elsewhere,postgresql,filtered,filtered,True,0 rows
+C02,cs,read one customer living elsewhere,mongodb,filtered,filtered,True,0 documents
+C03,cs,read the whole customer table / collection,postgresql,filtered,filtered,True,544 of 5000 customers
+C03,cs,read the whole customer table / collection,mongodb,denied,denied,True,"code 13: not authorized on ecom_e8_s1_opt to execute command { find: ""customers"", filter: {}, projection: { _id: 1 }, lsid: { id: UUID(""5b8b1cd7-02fb-4794-9b41"
+C04,cs,change the phone of a Cameroon customer,postgresql,allowed,allowed,True,1 rows changed
+C04,cs,change the phone of a Cameroon customer,mongodb,allowed,allowed,True,1 documents changed
+C05,cs,change the phone of a customer living elsewhere,postgresql,filtered,filtered,True,0 rows changed
+C05,cs,change the phone of a customer living elsewhere,mongodb,allowed,allowed,True,1 documents changed
+C06,cs,change an order's status,postgresql,allowed,allowed,True,1 rows changed
+C06,cs,change an order's status,mongodb,allowed,allowed,True,1 documents changed
+C07,cs,change an order's total amount,postgresql,denied,denied,True,permission denied for table customerorder
+C07,cs,change an order's total amount,mongodb,allowed,allowed,True,1 documents changed
+C08,cs,delete an order,postgresql,denied,denied,True,permission denied for table customerorder
+C08,cs,delete an order,mongodb,denied,denied,True,"code 13: not authorized on ecom_e8_s1_opt to execute command { delete: ""orders"", ordered: true, lsid: { id: UUID(""5b8b1cd7-02fb-4794-9b41-5be9bc847892"") }, $db"
+C09,cs,read orders,postgresql,filtered,filtered,True,1005 of 9000 orders
+C09,cs,read orders,mongodb,filtered,filtered,True,1005 of 9000 orders
+D01,admin,delete a review,postgresql,allowed,allowed,True,1 rows changed
+D01,admin,delete a review,mongodb,allowed,allowed,True,1 documents changed
+D02,admin,create a table / collection,postgresql,allowed,allowed,True,table created
+D02,admin,create a table / collection,mongodb,allowed,allowed,True,collection created
+X01,none,connect without credentials and read orders,postgresql,denied,denied,True,"- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at ""127.0.0.1"", port 5432 failed: fe_sendauth: no password sup"
+X01,none,connect without credentials and read orders,mongodb,denied,denied,True,"code 13: Command find requires authentication, full error: {'ok': 0.0, 'errmsg': 'Command find requires authentication', 'code': 13, 'codeName': 'Unauthorized'"
+X02,analyst,connect with a wrong password,postgresql,denied,denied,True,"- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at ""127.0.0.1"", port 5432 failed: FATAL:  password authenticat"
+X02,analyst,connect with a wrong password,mongodb,denied,denied,True,"code 18: Authentication failed., full error: {'ok': 0.0, 'errmsg': 'Authentication failed.', 'code': 18, 'codeName': 'AuthenticationFailed'}"

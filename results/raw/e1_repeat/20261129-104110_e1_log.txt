@@ -1,0 +1,267 @@
+2026-11-29T10:41:10Z E1 start: 35 cells, runs=30, warmup=5, exp=e1_repeat, keep-awake=True
+2026-11-29T10:41:25Z preflight pytest: 129 passed, 1 skipped in 12.11s
+2026-11-29T10:41:29Z preflight equivalence s1: 50 passed, 1 xfailed in 1.13s
+2026-11-29T10:41:33Z preflight equivalence s2: 50 passed, 1 xfailed in 0.91s
+2026-11-29T10:41:37Z preflight equivalence s3: 50 passed, 1 xfailed in 1.05s
+2026-11-29T10:41:37Z preflight power plugged=True, disk free 125.0 GB
+2026-11-29T10:41:42Z service pg-tuned healthy
+2026-11-29T10:41:42Z [1/35] session 1 pg_tuned s1: start
+2026-11-29T10:41:57Z     q1 (select_test1): rows [55], median 2.15 ms over 30 ok runs
+2026-11-29T10:41:57Z     q2 (select_test2): rows [31], median 1.49 ms over 30 ok runs
+2026-11-29T10:41:57Z     q3 (select_test3): rows [364], median 2.06 ms over 30 ok runs
+2026-11-29T10:41:57Z     q4 (select_test4): rows [4543], median 15.99 ms over 30 ok runs
+2026-11-29T10:41:57Z     q5 (select_test5): rows [4523], median 14.27 ms over 30 ok runs
+2026-11-29T10:41:57Z     q6 (select_test6): rows [257], median 7.21 ms over 30 ok runs
+2026-11-29T10:41:57Z     wrote results\raw\e1_repeat\20261129-104144_pg_tuned_s1_s1.csv
+2026-11-29T10:41:57Z [1/35] session 1 pg_tuned s1: done in 0.2 min
+2026-11-29T10:41:57Z [2/35] session 1 pg_tuned s2: start
+2026-11-29T10:42:17Z     q2 (select_test2): rows [583], median 2.67 ms over 30 ok runs
+2026-11-29T10:42:17Z     q4 (select_test4): rows [50002], median 168.60 ms over 30 ok runs
+2026-11-29T10:42:17Z     q5 (select_test5): rows [32866], median 52.67 ms over 30 ok runs
+2026-11-29T10:42:17Z     q6 (select_test6): rows [413], median 16.78 ms over 30 ok runs
+2026-11-29T10:42:17Z     wrote results\raw\e1_repeat\20261129-104159_pg_tuned_s2_s1.csv
+2026-11-29T10:42:17Z [2/35] session 1 pg_tuned s2: done in 0.3 min
+2026-11-29T10:42:17Z [3/35] session 1 pg_tuned s3: start
+2026-11-29T10:42:37Z     q2 (select_test2): rows [1729], median 6.31 ms over 30 ok runs
+2026-11-29T10:42:37Z     q5 (select_test5): rows [98743], median 239.46 ms over 30 ok runs
+2026-11-29T10:42:37Z     q6 (select_test6): rows [422], median 12.80 ms over 30 ok runs
+2026-11-29T10:42:37Z     wrote results\raw\e1_repeat\20261129-104219_pg_tuned_s3_s1.csv
+2026-11-29T10:42:37Z [3/35] session 1 pg_tuned s3: done in 0.3 min
+2026-11-29T10:42:43Z service mongo healthy
+2026-11-29T10:42:43Z [4/35] session 1 mongo_base s1: start
+2026-11-29T10:42:57Z     q1 (select_test1): rows [55], median 7.08 ms over 30 ok runs
+2026-11-29T10:42:57Z     q2 (select_test2): rows [31], median 2.13 ms over 30 ok runs
+2026-11-29T10:42:57Z     q3 (select_test3): rows [314], median 12.26 ms over 30 ok runs
+2026-11-29T10:42:57Z     q4 (select_test4): rows [4543], median 68.61 ms over 30 ok runs
+2026-11-29T10:42:57Z     wrote results\raw\e1_repeat\20261129-104245_mongo_base_s1_s1.csv
+2026-11-29T10:42:57Z [4/35] session 1 mongo_base s1: done in 0.2 min
+2026-11-29T10:42:57Z [5/35] session 1 mongo_base s2: start
+2026-11-29T10:43:33Z     q1 (select_test1): rows [411], median 30.28 ms over 30 ok runs
+2026-11-29T10:43:33Z     q2 (select_test2): rows [583], median 34.56 ms over 30 ok runs
+2026-11-29T10:43:33Z     q4 (select_test4): rows [50002], median 616.54 ms over 30 ok runs
+2026-11-29T10:43:33Z     wrote results\raw\e1_repeat\20261129-104259_mongo_base_s2_s1.csv
+2026-11-29T10:43:33Z [5/35] session 1 mongo_base s2: done in 0.6 min
+2026-11-29T10:43:33Z [6/35] session 1 mongo_base s3: start
+2026-11-29T10:45:17Z     q2 (select_test2): rows [1729], median 103.86 ms over 30 ok runs
+2026-11-29T10:45:17Z     q4 (select_test4): rows [150559], median 2317.02 ms over 30 ok runs
+2026-11-29T10:45:17Z     wrote results\raw\e1_repeat\20261129-104335_mongo_base_s3_s1.csv
+2026-11-29T10:45:17Z [6/35] session 1 mongo_base s3: done in 1.7 min
+2026-11-29T10:45:24Z service pg-default healthy
+2026-11-29T10:45:24Z [7/35] session 1 pg_default s1: start
+2026-11-29T10:45:41Z     q1 (select_test1): rows [55], median 7.24 ms over 30 ok runs
+2026-11-29T10:45:41Z     q2 (select_test2): rows [31], median 4.93 ms over 30 ok runs
+2026-11-29T10:45:41Z     q3 (select_test3): rows [364], median 5.36 ms over 30 ok runs
+2026-11-29T10:45:41Z     q4 (select_test4): rows [4543], median 42.23 ms over 30 ok runs
+2026-11-29T10:45:41Z     q5 (select_test5): rows [4523], median 18.03 ms over 30 ok runs
+2026-11-29T10:45:41Z     q6 (select_test6): rows [257], median 8.80 ms over 30 ok runs
+2026-11-29T10:45:41Z     wrote results\raw\e1_repeat\20261129-104526_pg_default_s1_s1.csv
+2026-11-29T10:45:41Z [7/35] session 1 pg_default s1: done in 0.3 min
+2026-11-29T10:45:41Z [8/35] session 1 pg_default s2: start
+2026-11-29T10:45:55Z     q3 (select_test3): rows [639], median 15.46 ms over 30 ok runs
+2026-11-29T10:45:55Z     q5 (select_test5): rows [32866], median 117.02 ms over 30 ok runs
+2026-11-29T10:45:55Z     wrote results\raw\e1_repeat\20261129-104543_pg_default_s2_s1.csv
+2026-11-29T10:45:55Z [8/35] session 1 pg_default s2: done in 0.2 min
+2026-11-29T10:45:55Z [9/35] session 1 pg_default s3: start
+2026-11-29T10:46:11Z     q5 (select_test5): rows [98743], median 199.10 ms over 30 ok runs
+2026-11-29T10:46:11Z     wrote results\raw\e1_repeat\20261129-104558_pg_default_s3_s1.csv
+2026-11-29T10:46:11Z [9/35] session 1 pg_default s3: done in 0.3 min
+2026-11-29T10:46:18Z service mongo healthy
+2026-11-29T10:46:18Z [10/35] session 1 mongo_opt s1: start
+2026-11-29T10:46:38Z     q1 (select_test1): rows [55], median 2.66 ms over 30 ok runs
+2026-11-29T10:46:38Z     q2 (select_test2): rows [31], median 5.18 ms over 30 ok runs
+2026-11-29T10:46:38Z     q3 (select_test3): rows [345], median 11.11 ms over 30 ok runs
+2026-11-29T10:46:38Z     q4 (select_test4): rows [4543], median 39.98 ms over 30 ok runs
+2026-11-29T10:46:38Z     q5 (select_test5): rows [4523], median 20.49 ms over 30 ok runs
+2026-11-29T10:46:38Z     q6 (select_test6): rows [257], median 2.72 ms over 30 ok runs
+2026-11-29T10:46:38Z     wrote results\raw\e1_repeat\20261129-104620_mongo_opt_s1_s1.csv
+2026-11-29T10:46:38Z [10/35] session 1 mongo_opt s1: done in 0.3 min
+2026-11-29T10:46:38Z [11/35] session 1 mongo_opt s2: start
+2026-11-29T10:47:13Z     q1 (select_test1): rows [411], median 5.21 ms over 30 ok runs
+2026-11-29T10:47:13Z     q3 (select_test3): rows [639], median 12.20 ms over 30 ok runs
+2026-11-29T10:47:13Z     q4 (select_test4): rows [50002], median 362.24 ms over 30 ok runs
+2026-11-29T10:47:13Z     q5 (select_test5): rows [32866], median 72.53 ms over 30 ok runs
+2026-11-29T10:47:13Z     q6 (select_test6): rows [413], median 5.27 ms over 30 ok runs
+2026-11-29T10:47:13Z     wrote results\raw\e1_repeat\20261129-104640_mongo_opt_s2_s1.csv
+2026-11-29T10:47:13Z [11/35] session 1 mongo_opt s2: done in 0.6 min
+2026-11-29T10:47:13Z [12/35] session 1 mongo_opt s3: start
+2026-11-29T10:48:25Z     q1 (select_test1): rows [438], median 9.22 ms over 30 ok runs
+2026-11-29T10:48:25Z     q2 (select_test2): rows [1729], median 21.35 ms over 30 ok runs
+2026-11-29T10:48:25Z     q3 (select_test3): rows [1937], median 32.98 ms over 30 ok runs
+2026-11-29T10:48:25Z     q4 (select_test4): rows [150559], median 1062.74 ms over 30 ok runs
+2026-11-29T10:48:25Z     q5 (select_test5): rows [98743], median 141.60 ms over 30 ok runs
+2026-11-29T10:48:25Z     q6 (select_test6): rows [422], median 8.71 ms over 30 ok runs
+2026-11-29T10:48:25Z     wrote results\raw\e1_repeat\20261129-104715_mongo_opt_s3_s1.csv
+2026-11-29T10:48:25Z [12/35] session 1 mongo_opt s3: done in 1.2 min
+2026-11-29T10:48:25Z [13/35] session 2 mongo_opt s1: start
+2026-11-29T10:48:44Z     q2 (select_test2): rows [31], median 1.72 ms over 30 ok runs
+2026-11-29T10:48:44Z     q3 (select_test3): rows [345], median 9.05 ms over 30 ok runs
+2026-11-29T10:48:44Z     q4 (select_test4): rows [4543], median 27.93 ms over 30 ok runs
+2026-11-29T10:48:44Z     q5 (select_test5): rows [4523], median 12.99 ms over 30 ok runs
+2026-11-29T10:48:44Z     q6 (select_test6): rows [257], median 2.62 ms over 30 ok runs
+2026-11-29T10:48:44Z     wrote results\raw\e1_repeat\20261129-104828_mongo_opt_s1_s2.csv
+2026-11-29T10:48:44Z [13/35] session 2 mongo_opt s1: done in 0.3 min
+2026-11-29T10:48:44Z [14/35] session 2 mongo_opt s2: start
+2026-11-29T10:49:18Z     q1 (select_test1): rows [411], median 3.76 ms over 30 ok runs
+2026-11-29T10:49:18Z     q3 (select_test3): rows [639], median 12.76 ms over 30 ok runs
+2026-11-29T10:49:18Z     q4 (select_test4): rows [50002], median 379.15 ms over 30 ok runs
+2026-11-29T10:49:18Z     q5 (select_test5): rows [32866], median 48.15 ms over 30 ok runs
+2026-11-29T10:49:18Z     q6 (select_test6): rows [413], median 12.91 ms over 30 ok runs
+2026-11-29T10:49:18Z     wrote results\raw\e1_repeat\20261129-104845_mongo_opt_s2_s2.csv
+2026-11-29T10:49:18Z [14/35] session 2 mongo_opt s2: done in 0.6 min
+2026-11-29T10:49:18Z [15/35] session 2 mongo_opt s3: start
+2026-11-29T10:49:42Z     q1 (select_test1): rows [438], median 3.44 ms over 30 ok runs
+2026-11-29T10:49:42Z     q2 (select_test2): rows [1729], median 15.70 ms over 30 ok runs
+2026-11-29T10:49:42Z     q3 (select_test3): rows [1937], median 23.19 ms over 30 ok runs
+2026-11-29T10:49:42Z     q5 (select_test5): rows [98743], median 175.75 ms over 30 ok runs
+2026-11-29T10:49:42Z     q6 (select_test6): rows [422], median 7.96 ms over 30 ok runs
+2026-11-29T10:49:42Z     wrote results\raw\e1_repeat\20261129-104921_mongo_opt_s3_s2.csv
+2026-11-29T10:49:42Z [15/35] session 2 mongo_opt s3: done in 0.4 min
+2026-11-29T10:49:42Z [16/35] session 2 mongo_base s1: start
+2026-11-29T10:49:58Z     q1 (select_test1): rows [55], median 4.64 ms over 30 ok runs
+2026-11-29T10:49:58Z     q2 (select_test2): rows [31], median 7.34 ms over 30 ok runs
+2026-11-29T10:49:58Z     q3 (select_test3): rows [314], median 11.54 ms over 30 ok runs
+2026-11-29T10:49:58Z     q4 (select_test4): rows [4543], median 65.22 ms over 30 ok runs
+2026-11-29T10:49:58Z     wrote results\raw\e1_repeat\20261129-104944_mongo_base_s1_s2.csv
+2026-11-29T10:49:58Z [16/35] session 2 mongo_base s1: done in 0.3 min
+2026-11-29T10:49:58Z [17/35] session 2 mongo_base s2: start
+2026-11-29T10:50:09Z     q1 (select_test1): rows [411], median 31.85 ms over 30 ok runs
+2026-11-29T10:50:09Z     q2 (select_test2): rows [583], median 38.00 ms over 30 ok runs
+2026-11-29T10:50:09Z     wrote results\raw\e1_repeat\20261129-104959_mongo_base_s2_s2.csv
+2026-11-29T10:50:09Z [17/35] session 2 mongo_base s2: done in 0.2 min
+2026-11-29T10:50:16Z service pg-tuned healthy
+2026-11-29T10:50:16Z [18/35] session 2 pg_tuned s1: start
+2026-11-29T10:50:31Z     q1 (select_test1): rows [55], median 2.55 ms over 30 ok runs
+2026-11-29T10:50:31Z     q2 (select_test2): rows [31], median 2.52 ms over 30 ok runs
+2026-11-29T10:50:31Z     q3 (select_test3): rows [364], median 2.32 ms over 30 ok runs
+2026-11-29T10:50:31Z     q4 (select_test4): rows [4543], median 20.94 ms over 30 ok runs
+2026-11-29T10:50:31Z     q5 (select_test5): rows [4523], median 7.65 ms over 30 ok runs
+2026-11-29T10:50:31Z     q6 (select_test6): rows [257], median 2.77 ms over 30 ok runs
+2026-11-29T10:50:31Z     wrote results\raw\e1_repeat\20261129-105018_pg_tuned_s1_s2.csv
+2026-11-29T10:50:31Z [18/35] session 2 pg_tuned s1: done in 0.3 min
+2026-11-29T10:50:31Z [19/35] session 2 pg_tuned s2: start
+2026-11-29T10:50:54Z     q1 (select_test1): rows [411], median 5.49 ms over 30 ok runs
+2026-11-29T10:50:54Z     q2 (select_test2): rows [583], median 2.65 ms over 30 ok runs
+2026-11-29T10:50:54Z     q3 (select_test3): rows [639], median 6.19 ms over 30 ok runs
+2026-11-29T10:50:54Z     q4 (select_test4): rows [50002], median 153.57 ms over 30 ok runs
+2026-11-29T10:50:54Z     q5 (select_test5): rows [32866], median 73.63 ms over 30 ok runs
+2026-11-29T10:50:54Z     q6 (select_test6): rows [413], median 16.42 ms over 30 ok runs
+2026-11-29T10:50:54Z     wrote results\raw\e1_repeat\20261129-105033_pg_tuned_s2_s2.csv
+2026-11-29T10:50:54Z [19/35] session 2 pg_tuned s2: done in 0.4 min
+2026-11-29T10:50:54Z [20/35] session 2 pg_tuned s3: start
+2026-11-29T10:51:41Z     q1 (select_test1): rows [438], median 2.64 ms over 30 ok runs
+2026-11-29T10:51:41Z     q2 (select_test2): rows [1729], median 7.36 ms over 30 ok runs
+2026-11-29T10:51:41Z     q3 (select_test3): rows [1955], median 15.47 ms over 30 ok runs
+2026-11-29T10:51:41Z     q4 (select_test4): rows [150559], median 692.36 ms over 30 ok runs
+2026-11-29T10:51:41Z     q5 (select_test5): rows [98743], median 200.99 ms over 30 ok runs
+2026-11-29T10:51:41Z     q6 (select_test6): rows [422], median 19.66 ms over 30 ok runs
+2026-11-29T10:51:41Z     wrote results\raw\e1_repeat\20261129-105056_pg_tuned_s3_s2.csv
+2026-11-29T10:51:41Z [20/35] session 2 pg_tuned s3: done in 0.8 min
+2026-11-29T10:51:47Z service pg-default healthy
+2026-11-29T10:51:47Z [21/35] session 2 pg_default s1: start
+2026-11-29T10:51:59Z     q1 (select_test1): rows [55], median 1.62 ms over 30 ok runs
+2026-11-29T10:51:59Z     q2 (select_test2): rows [31], median 1.21 ms over 30 ok runs
+2026-11-29T10:51:59Z     q3 (select_test3): rows [364], median 5.53 ms over 30 ok runs
+2026-11-29T10:51:59Z     q4 (select_test4): rows [4543], median 31.52 ms over 30 ok runs
+2026-11-29T10:51:59Z     q5 (select_test5): rows [4523], median 7.55 ms over 30 ok runs
+2026-11-29T10:51:59Z     q6 (select_test6): rows [257], median 5.43 ms over 30 ok runs
+2026-11-29T10:51:59Z     wrote results\raw\e1_repeat\20261129-105149_pg_default_s1_s2.csv
+2026-11-29T10:51:59Z [21/35] session 2 pg_default s1: done in 0.2 min
+2026-11-29T10:51:59Z [22/35] session 2 pg_default s2: start
+2026-11-29T10:52:10Z     q2 (select_test2): rows [583], median 9.43 ms over 30 ok runs
+2026-11-29T10:52:10Z     q3 (select_test3): rows [639], median 12.35 ms over 30 ok runs
+2026-11-29T10:52:10Z     q5 (select_test5): rows [32866], median 71.66 ms over 30 ok runs
+2026-11-29T10:52:10Z     wrote results\raw\e1_repeat\20261129-105201_pg_default_s2_s2.csv
+2026-11-29T10:52:10Z [22/35] session 2 pg_default s2: done in 0.2 min
+2026-11-29T10:52:10Z [23/35] session 2 pg_default s3: start
+2026-11-29T10:52:23Z     q5 (select_test5): rows [98743], median 157.95 ms over 30 ok runs
+2026-11-29T10:52:23Z     wrote results\raw\e1_repeat\20261129-105212_pg_default_s3_s2.csv
+2026-11-29T10:52:23Z [23/35] session 2 pg_default s3: done in 0.2 min
+2026-11-29T10:52:29Z service mongo healthy
+2026-11-29T10:52:29Z [24/35] session 3 mongo_opt s1: start
+2026-11-29T10:52:46Z     q1 (select_test1): rows [55], median 1.31 ms over 30 ok runs
+2026-11-29T10:52:46Z     q2 (select_test2): rows [31], median 2.14 ms over 30 ok runs
+2026-11-29T10:52:46Z     q3 (select_test3): rows [345], median 8.18 ms over 30 ok runs
+2026-11-29T10:52:46Z     q4 (select_test4): rows [4543], median 13.73 ms over 30 ok runs
+2026-11-29T10:52:46Z     q5 (select_test5): rows [4523], median 7.90 ms over 30 ok runs
+2026-11-29T10:52:46Z     q6 (select_test6): rows [257], median 2.77 ms over 30 ok runs
+2026-11-29T10:52:46Z     wrote results\raw\e1_repeat\20261129-105231_mongo_opt_s1_s3.csv
+2026-11-29T10:52:46Z [24/35] session 3 mongo_opt s1: done in 0.3 min
+2026-11-29T10:52:46Z [25/35] session 3 mongo_opt s2: start
+2026-11-29T10:53:05Z     q1 (select_test1): rows [411], median 3.13 ms over 30 ok runs
+2026-11-29T10:53:05Z     q3 (select_test3): rows [639], median 5.21 ms over 30 ok runs
+2026-11-29T10:53:05Z     q4 (select_test4): rows [50002], median 178.41 ms over 30 ok runs
+2026-11-29T10:53:05Z     q5 (select_test5): rows [32866], median 34.52 ms over 30 ok runs
+2026-11-29T10:53:05Z     q6 (select_test6): rows [413], median 3.55 ms over 30 ok runs
+2026-11-29T10:53:05Z     wrote results\raw\e1_repeat\20261129-105247_mongo_opt_s2_s3.csv
+2026-11-29T10:53:05Z [25/35] session 3 mongo_opt s2: done in 0.3 min
+2026-11-29T10:53:05Z [26/35] session 3 mongo_opt s3: start
+2026-11-29T10:53:45Z     q1 (select_test1): rows [438], median 4.64 ms over 30 ok runs
+2026-11-29T10:53:45Z     q2 (select_test2): rows [1729], median 6.63 ms over 30 ok runs
+2026-11-29T10:53:45Z     q3 (select_test3): rows [1937], median 10.93 ms over 30 ok runs
+2026-11-29T10:53:45Z     q4 (select_test4): rows [150559], median 619.31 ms over 30 ok runs
+2026-11-29T10:53:45Z     q5 (select_test5): rows [98743], median 77.06 ms over 30 ok runs
+2026-11-29T10:53:45Z     q6 (select_test6): rows [422], median 2.93 ms over 30 ok runs
+2026-11-29T10:53:45Z     wrote results\raw\e1_repeat\20261129-105306_mongo_opt_s3_s3.csv
+2026-11-29T10:53:45Z [26/35] session 3 mongo_opt s3: done in 0.7 min
+2026-11-29T10:53:50Z service pg-default healthy
+2026-11-29T10:53:50Z [27/35] session 3 pg_default s1: start
+2026-11-29T10:53:58Z     q1 (select_test1): rows [55], median 2.25 ms over 30 ok runs
+2026-11-29T10:53:58Z     q4 (select_test4): rows [4543], median 16.07 ms over 30 ok runs
+2026-11-29T10:53:58Z     q5 (select_test5): rows [4523], median 7.54 ms over 30 ok runs
+2026-11-29T10:53:58Z     q6 (select_test6): rows [257], median 3.00 ms over 30 ok runs
+2026-11-29T10:53:58Z     wrote results\raw\e1_repeat\20261129-105351_pg_default_s1_s3.csv
+2026-11-29T10:53:58Z [27/35] session 3 pg_default s1: done in 0.1 min
+2026-11-29T10:53:58Z [28/35] session 3 pg_default s2: start
+2026-11-29T10:54:07Z     q2 (select_test2): rows [583], median 9.21 ms over 30 ok runs
+2026-11-29T10:54:07Z     q3 (select_test3): rows [639], median 10.31 ms over 30 ok runs
+2026-11-29T10:54:07Z     q5 (select_test5): rows [32866], median 48.31 ms over 30 ok runs
+2026-11-29T10:54:07Z     q6 (select_test6): rows [413], median 16.31 ms over 30 ok runs
+2026-11-29T10:54:07Z     wrote results\raw\e1_repeat\20261129-105358_pg_default_s2_s3.csv
+2026-11-29T10:54:07Z [28/35] session 3 pg_default s2: done in 0.2 min
+2026-11-29T10:54:07Z [29/35] session 3 pg_default s3: start
+2026-11-29T10:54:17Z     q2 (select_test2): rows [1729], median 15.88 ms over 30 ok runs
+2026-11-29T10:54:17Z     q5 (select_test5): rows [98743], median 92.43 ms over 30 ok runs
+2026-11-29T10:54:17Z     wrote results\raw\e1_repeat\20261129-105408_pg_default_s3_s3.csv
+2026-11-29T10:54:17Z [29/35] session 3 pg_default s3: done in 0.2 min
+2026-11-29T10:54:22Z service mongo healthy
+2026-11-29T10:54:22Z [30/35] session 3 mongo_base s1: start
+2026-11-29T10:54:32Z     q1 (select_test1): rows [55], median 1.84 ms over 30 ok runs
+2026-11-29T10:54:32Z     q2 (select_test2): rows [31], median 1.94 ms over 30 ok runs
+2026-11-29T10:54:32Z     q3 (select_test3): rows [314], median 5.09 ms over 30 ok runs
+2026-11-29T10:54:32Z     q4 (select_test4): rows [4543], median 31.83 ms over 30 ok runs
+2026-11-29T10:54:32Z     wrote results\raw\e1_repeat\20261129-105422_mongo_base_s1_s3.csv
+2026-11-29T10:54:32Z [30/35] session 3 mongo_base s1: done in 0.2 min
+2026-11-29T10:54:32Z [31/35] session 3 mongo_base s2: start
+2026-11-29T10:54:45Z     q1 (select_test1): rows [411], median 27.83 ms over 30 ok runs
+2026-11-29T10:54:45Z     q2 (select_test2): rows [583], median 32.65 ms over 30 ok runs
+2026-11-29T10:54:45Z     q3 (select_test3): rows [608], median 45.85 ms over 30 ok runs
+2026-11-29T10:54:45Z     wrote results\raw\e1_repeat\20261129-105433_mongo_base_s2_s3.csv
+2026-11-29T10:54:45Z [31/35] session 3 mongo_base s2: done in 0.2 min
+2026-11-29T10:54:45Z [32/35] session 3 mongo_base s3: start
+2026-11-29T10:54:54Z     q1 (select_test1): rows [438], median 80.08 ms over 30 ok runs
+2026-11-29T10:54:54Z     wrote results\raw\e1_repeat\20261129-105446_mongo_base_s3_s3.csv
+2026-11-29T10:54:54Z [32/35] session 3 mongo_base s3: done in 0.1 min
+2026-11-29T10:54:59Z service pg-tuned healthy
+2026-11-29T10:54:59Z [33/35] session 3 pg_tuned s1: start
+2026-11-29T10:55:06Z     q4 (select_test4): rows [4543], median 6.47 ms over 30 ok runs
+2026-11-29T10:55:06Z     q5 (select_test5): rows [4523], median 4.79 ms over 30 ok runs
+2026-11-29T10:55:06Z     q6 (select_test6): rows [257], median 2.38 ms over 30 ok runs
+2026-11-29T10:55:06Z     wrote results\raw\e1_repeat\20261129-105500_pg_tuned_s1_s3.csv
+2026-11-29T10:55:06Z [33/35] session 3 pg_tuned s1: done in 0.1 min
+2026-11-29T10:55:06Z [34/35] session 3 pg_tuned s2: start
+2026-11-29T10:55:24Z     q2 (select_test2): rows [583], median 0.99 ms over 30 ok runs
+2026-11-29T10:55:24Z     q3 (select_test3): rows [639], median 4.33 ms over 30 ok runs
+2026-11-29T10:55:24Z     q4 (select_test4): rows [50002], median 110.85 ms over 30 ok runs
+2026-11-29T10:55:24Z     q5 (select_test5): rows [32866], median 37.66 ms over 30 ok runs
+2026-11-29T10:55:24Z     q6 (select_test6): rows [413], median 8.49 ms over 30 ok runs
+2026-11-29T10:55:24Z     wrote results\raw\e1_repeat\20261129-105506_pg_tuned_s2_s3.csv
+2026-11-29T10:55:24Z [34/35] session 3 pg_tuned s2: done in 0.3 min
+2026-11-29T10:55:24Z [35/35] session 3 pg_tuned s3: start
+2026-11-29T10:56:07Z     q2 (select_test2): rows [1729], median 3.27 ms over 30 ok runs
+2026-11-29T10:56:07Z     q3 (select_test3): rows [1955], median 22.29 ms over 30 ok runs
+2026-11-29T10:56:07Z     q4 (select_test4): rows [150559], median 642.79 ms over 30 ok runs
+2026-11-29T10:56:07Z     q5 (select_test5): rows [98743], median 218.44 ms over 30 ok runs
+2026-11-29T10:56:07Z     q6 (select_test6): rows [422], median 11.11 ms over 30 ok runs
+2026-11-29T10:56:07Z     wrote results\raw\e1_repeat\20261129-105524_pg_tuned_s3_s3.csv
+2026-11-29T10:56:07Z [35/35] session 3 pg_tuned s3: done in 0.7 min
+2026-11-29T10:56:07Z E1 repeats finished

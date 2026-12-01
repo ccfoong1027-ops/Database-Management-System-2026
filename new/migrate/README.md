@@ -1,4 +1,4 @@
-# Migration to Mongo-optimised (N06)
+# Migration to Mongo-optimised
 
 `migrate_to_opt.py` builds `ecom_<stage>_opt` (MongoDB) from `ecom_<stage>` (PostgreSQL), in the
 document model of `new/design/mongo_opt.md` section 3. Why PostgreSQL is the source: section 2

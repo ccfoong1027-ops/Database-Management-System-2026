@@ -1,0 +1,30 @@
+{
+ "seed": 20261127,
+ "rule": "configs shuffled with Random(seed); each runs the stages in order; write shares ascending",
+ "clients": 8,
+ "reps": 2,
+ "ramp_s": 2.0,
+ "window_s": 5.0,
+ "schedule": [
+  [
+   "mongo_opt",
+   "t0",
+   30
+  ],
+  [
+   "pg_tuned",
+   "t0",
+   30
+  ],
+  [
+   "mongo_base",
+   "t0",
+   30
+  ],
+  [
+   "pg_default",
+   "t0",
+   30
+  ]
+ ]
+}
