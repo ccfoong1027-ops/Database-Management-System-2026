@@ -1,0 +1,54 @@
+{
+  "timestamp": "20261201-135528",
+  "db": "mongo",
+  "stage": "s2",
+  "runs": 15,
+  "warmup_excluded": 2,
+  "timeout_s": 120,
+  "python": "3.12.10",
+  "t6_mode": "home",
+  "literals": {
+    "city": "New Angel",
+    "country": "Cameroon",
+    "payment": "PayPal",
+    "cats": [
+      "Cultural",
+      "Population",
+      "Role"
+    ]
+  },
+  "server": "MongoDB 7.0.14",
+  "pymongo": "4.20.2",
+  "indexes": {
+    "products": [
+      "_id_",
+      "lk_productID"
+    ],
+    "orders": [
+      "_id_"
+    ],
+    "customers": [
+      "_id_",
+      "lk_email"
+    ],
+    "review": [
+      "_id_"
+    ]
+  },
+  "summary": [
+    {
+      "query": "select_test5",
+      "rows": 32866,
+      "mean_ms": 1311.5386615368502,
+      "sd_ms": 71.16249447614479,
+      "n_used": 13
+    },
+    {
+      "query": "select_test6",
+      "rows": 413,
+      "mean_ms": 954.1951999999583,
+      "sd_ms": 61.35343499476259,
+      "n_used": 13
+    }
+  ]
+}
