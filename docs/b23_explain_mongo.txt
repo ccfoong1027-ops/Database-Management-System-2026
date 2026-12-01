@@ -1,0 +1,8 @@
+﻿
+== MongoDB select_test2 (find) (s3)
+   IXSCAN in plan: True | COLLSCAN in plan: False
+   nReturned: 1729 | docsExamined: 1729 | keysExamined: 1840 | ms: 11
+
+== MongoDB select_test4 ($match on orderDate) (s3)
+   IXSCAN in plan: True | COLLSCAN in plan: False
+   nReturned: 152565 | docsExamined: 152565 | keysExamined: 152565 | ms: 419
