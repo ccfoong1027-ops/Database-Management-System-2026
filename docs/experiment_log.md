@@ -117,6 +117,16 @@ Each tag was created before the experiment it governs was run.
 - Authentication overhead (MongoDB, off vs on, s1–s3, 3 sessions): no systematic per-query cost;
   about +8.5 ms per new connection.
 
+## Base reproduction, follow-up runs (1 Dec)
+
+- Indexed validation (article Section 6.5): Stage III select_test2/4 with the article's indexes,
+  in `results/raw/indexed/`; results and plans in `docs/indexed_validation.md`.
+- Rerun of the baseline: PostgreSQL at Stages I–III, and MongoDB select_test5/6 with two lookup
+  indexes the article's baseline does not have (a deviation from its method). The 29 Nov files
+  are unchanged; the processed baseline files use the rerun. The PostgreSQL rerun is faster than
+  the 29 Nov run for a reason not yet established (`docs/discrepancies.md` rows 14–15). The E1–E8
+  configurations are not affected (Mongo-baseline there keeps `_id` only).
+
 ## Analysis and reproducibility
 
 - Statistics as pre-registered (Mann-Whitney U, Cliff's delta, bootstrap CIs, Holm per family);
