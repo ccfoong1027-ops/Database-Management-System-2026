@@ -108,8 +108,8 @@ def _latest(pattern):
 
 
 # Raw folders written by the base-reproduction benchmark (base/benchmark.py),
-# merged 30 Nov: their own CSV and metadata schema.
-OTHER_HARNESS = ("baseline", "data_generation")
+# their own CSV and metadata schema.
+OTHER_HARNESS = ("baseline", "data_generation", "indexed")
 
 
 def test_runner_csv_schema():

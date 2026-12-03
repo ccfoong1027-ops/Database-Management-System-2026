@@ -30,6 +30,10 @@
 
 MongoDB select_test5 and select_test6 hit the 600 s limit on their first run at Stage II and Stage III (about 600,000 ms in the CSV), so they have no mean there. At Stage I they finished (select_test5 about 23,492 ms, select_test6 about 6,536 ms). Cause: the adapted pipelines use `$lookup` with no index, so MongoDB scans the foreign collection for each input document. The article's own select_test5 and select_test6 times for these queries are in the hundreds of milliseconds at Stage II, so its real queries cannot have been these pipelines. Decision: the timeout is kept as the result (`docs/prereg.md` section 10, D3).
 
+## Rerun of 1 December (deviation from the article)
+
+On 1 December MongoDB select_test5 and select_test6 were rerun at Stages I-III with two lookup indexes (`customers.lk_email`, `products.lk_productID`) that the article's baseline does not have, and PostgreSQL was rerun at Stages I-III with unchanged settings and indexes. `base/tools/merge_baseline.py` combined the 29 November MongoDB select_test1-4 with the rerun select_test5-6 (`20261201-140152_mongo_*.csv`); the processed baseline files (`results/processed/baseline_*.csv`) use these and the 1 December PostgreSQL files. The 29 November files are kept unchanged. The MongoDB select_test5-6 values therefore come from a different session and an indexed configuration, and the PostgreSQL rerun is faster than the 29 November run for reasons not yet established (`docs/discrepancies.md` rows 14-15).
+
 ## Open observations
 
 - PostgreSQL select_test6 is slower at Stage I (about 203 ms) than at Stage II (about 123 ms). Unexplained; `EXPLAIN (ANALYZE)` on `ecom_s1` and `ecom_s2` not yet run.
