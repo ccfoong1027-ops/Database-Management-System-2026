@@ -33,3 +33,10 @@ MongoDB select_test5 and select_test6 hit the 600 s limit on their first run at 
 ## Open observations
 
 - PostgreSQL select_test6 is slower at Stage I (about 203 ms) than at Stage II (about 123 ms). Unexplained; `EXPLAIN (ANALYZE)` on `ecom_s1` and `ecom_s2` not yet run.
+
+## Rerun, 1 December 2026 (separate variants)
+
+- PostgreSQL: the tables had never been analyzed when the 29 November baseline ran (last_autoanalyze empty). ANALYZE was run at 14:03 on 1 December and PostgreSQL was rerun with the same indexes (files 20261201-1403*), reported as results/processed/pg_after_analyze_*.csv. The 29 November files remain the primary baseline until it is decided which PostgreSQL run is the baseline.
+- MongoDB: select_test5 and select_test6 were rerun with two added indexes (lk_email on customers, lk_productID on products), files 20261201-135*, reported as results/processed/lookup_variant_*.csv. The 29 November MongoDB files (no secondary indexes) are the article-method baseline.
+- merge_baseline.py created merged files 20261201-140152_mongo_s*.csv that mix both configurations. They are kept as raw data and are not used in any table.
+

@@ -1,14 +1,15 @@
 """
-base/analyze_baseline.py - statistics from the raw baseline CSVs. Run from the repo root, venv active:
+base/analyze_baseline.py - B24-B27 from the raw baseline CSVs. Run from the repo root, venv active:
     pip install scipy        (once)
     python base\\analyze_baseline.py
-Reads the newest results/raw/baseline/*_{pg,mongo}_{s1,s2,s3}.csv, drops runs 1-2 and failed runs, and writes
+Reads the newest results/raw/baseline/<prefix>*_{pg,mongo}_{s1,s2,s3}.csv (default prefix 20261129 = the article-method baseline; see --pg-prefix, --mongo-prefix, --out), drops runs 1-2 and failed runs, and writes
 results/processed/baseline_summary.csv, baseline_stats.csv and baseline_comparison.csv.
-  - paired t-test (runs paired by attempt index, as the article did) and Cohen's d = mean(diff)/sd(diff), diff = PG - Mongo
-  - ratio = Mongo mean / PostgreSQL mean (article Table 5)
-  - Welch (unpaired) t-test, to see whether the conclusion changes
-  - published (article Figures 3-5) versus reproduced means; nothing is adjusted.
+  B24: paired t-test (runs paired by attempt index, as the article did) and Cohen's d = mean(diff)/sd(diff), diff = PG - Mongo
+  B25: ratio = Mongo mean / PostgreSQL mean (article Table 5)
+  B26: Welch (unpaired) t-test, to see whether the conclusion changes
+  B27: published (article Figures 3-5) versus reproduced means; nothing is adjusted.
 """
+import argparse
 import csv
 import glob
 import math
@@ -31,7 +32,8 @@ ART = {
 
 
 def newest(db, stage):
-    files = sorted(glob.glob(f"results/raw/baseline/*_{db}_{stage}.csv"))
+    prefix = A.pg_prefix if db == "pg" else A.mongo_prefix
+    files = sorted(glob.glob(f"results/raw/baseline/{prefix}*_{db}_{stage}.csv"))
     return files[-1] if files else None
 
 
@@ -51,6 +53,12 @@ def fmt(x, d=2):
     return "n/a" if x is None else f"{x:.{d}f}"
 
 
+ap = argparse.ArgumentParser(description="Baseline statistics from results/raw/baseline.")
+ap.add_argument("--pg-prefix", default="20261129", help="only PostgreSQL files whose name starts with this (default: the 29 Nov article-method baseline)")
+ap.add_argument("--mongo-prefix", default="20261129", help="only MongoDB files whose name starts with this")
+ap.add_argument("--out", default="baseline", help="output name: results/processed/<out>_summary.csv, _stats.csv, _comparison.csv")
+A = ap.parse_args()
+
 data, files = {}, {}
 for db in ("pg", "mongo"):
     for s in STAGES:
@@ -69,7 +77,7 @@ for s in STAGES:
         sd_mg = st.stdev(mg) if len(mg) > 1 else None
         summary.append([s, q, len(pg), fmt(m_pg), fmt(sd_pg), len(mg), fmt(m_mg), fmt(sd_mg)])
         ratio = (m_mg / m_pg) if (m_pg and m_mg) else None
-        # paired and unpaired
+        # B24 paired and B26 unpaired
         t_p = d = p_p = t_w = p_w = None
         if len(pg) == len(mg) and len(pg) > 2:
             diff = [a - b for a, b in zip(pg, mg)]
@@ -95,11 +103,11 @@ H2 = ["stage", "query", "ratio_mongo_over_pg", "paired_t", "paired_p", "cohen_d"
       "welch_t", "welch_p", "welch_sig_0.05"]
 H3 = ["stage", "query", "pub_pg_ms", "repro_pg_ms", "repro/pub_pg", "pub_mongo_ms", "repro_mongo_ms",
       "repro/pub_mongo", "pub_ratio", "repro_ratio"]
-save("baseline_summary", H1, summary); save("baseline_stats", H2, statrows); save("baseline_comparison", H3, comp)
+save(f"{A.out}_summary", H1, summary); save(f"{A.out}_stats", H2, statrows); save(f"{A.out}_comparison", H3, comp)
 
-for title, head, rows in [("statistics", H2, statrows), ("published vs reproduced", H3, comp)]:
+for title, head, rows in [("B24-B26 statistics", H2, statrows), ("B27 published vs reproduced", H3, comp)]:
     print(f"\n{title}")
     print(" | ".join(head))
     for r in rows:
         print(" | ".join(str(x) for x in r))
-print("\nWrote results/processed/baseline_summary.csv, baseline_stats.csv, baseline_comparison.csv")
+print(f"\nWrote results/processed/{A.out}_summary.csv, {A.out}_stats.csv, {A.out}_comparison.csv")
