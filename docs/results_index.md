@@ -13,3 +13,5 @@ Prepared by Shireen. Drafted with an AI assistant (Claude); include in the group
 | F1-F3 | Execution time per stage | `figures/baseline_s1..s3_log.png` (and `_linear`) | Mean execution time with standard deviation per query, Stage I, II and III, log scale. MongoDB select_test5 and select_test6 at Stages II and III timed out (600 s) and have no bar. |
 | T1 | Findings | `Shireen_Continuation_Guide.pdf` chapter 4 | Reproducibility findings (queries that cannot run, generator changes, missing literals, category mismatch, timeouts). |
 | T2 | Discrepancies | `docs/discrepancies.md` | Each difference with its evidence or hypothesis. |
+| R5b | PostgreSQL after ANALYZE (rerun, 1 Dec) | `results/processed/pg_after_analyze_*.csv` | Same method and indexes as the baseline, run after ANALYZE; PostgreSQL is 1.1-6 times faster than in the 29 Nov run. |
+| R5c | MongoDB with lookup indexes | `results/processed/lookup_variant_*.csv` | select_test5 and select_test6 rerun with two added indexes; a separate variant, not the article-method baseline. |
