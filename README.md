@@ -11,7 +11,7 @@ analysis and figures of the study.
 
 All experiments E1–E8 have been run on Stages I–III and analysed (verdicts:
 `results/processed/hypotheses.md`; figures and tables: `results/figures/`). The optional
-Stage IV was not run.
+Stage IV was not run (no trial by the pre-registered 8 Dec deadline).
 
 ## Base article and data
 

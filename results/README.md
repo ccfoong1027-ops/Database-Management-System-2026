@@ -15,7 +15,7 @@ Dates are UTC; Malaysia time is UTC+8. Details of every run: `docs/experiment_lo
 
 | Folder | Kind | Contents | Date | Command |
 |---|---|---|---|---|
-| `baseline` | real (base) | Reproduction of the article's benchmark (own CSV/metadata schema); 1 Dec rerun of PostgreSQL and of MongoDB select_test5/6 with lookup indexes, and the merged MongoDB files (`docs/baseline_run_conditions.md`) | 29 Nov, 1 Dec | `base/benchmark.py`, `base/tools/merge_baseline.py` |
+| `baseline` | real (base) | Reproduction of the article's benchmark (own CSV/metadata schema); 1 Dec reruns kept as separate variants: PostgreSQL after `ANALYZE`, MongoDB select_test5/6 with lookup indexes, and merged MongoDB files used in no table (`docs/baseline_run_conditions.md`) | 29 Nov, 1 Dec | `base/benchmark.py`, `base/tools/merge_baseline.py` |
 | `indexed` | real (base) | Indexed validation, article Section 6.5: Stage III select_test2/4 with and without the article's indexes (`docs/indexed_validation.md`) | 1 Dec | `base/indexed_validation.py` |
 | `data_generation` | real (base) | Generator logs per stage, incl. the first run without change 7 (`*_old_dims.log`) | 29 Nov | `base/data/generate_data_v6_seeded.py` |
 | `restore` | real | Logs of restoring the Stage I–III dumps and building PG-tuned and Mongo-optimised | 29 Nov | see top-level README, "Data" |

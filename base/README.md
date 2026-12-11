@@ -28,4 +28,11 @@ python base/analyze_baseline.py
 ```
 
 Repeat the benchmark for `s2` and `s3`. Output: `results/raw/baseline/` and
-`results/processed/baseline_*.csv`; run conditions in `docs/baseline_run_conditions.md`.
+`results/processed/baseline_*.csv` (the article-method baseline of 29 Nov); run conditions in
+`docs/baseline_run_conditions.md`. The two 1 Dec variants and the bar charts are rebuilt with:
+
+```powershell
+python base/analyze_baseline.py --pg-prefix 20261201-1403 --out pg_after_analyze
+python base/analyze_baseline.py --pg-prefix 20261201-1403 --mongo-prefix 20261201-135 --out lookup_variant
+python base/plot_baseline.py
+```

@@ -121,11 +121,11 @@ Each tag was created before the experiment it governs was run.
 
 - Indexed validation (article Section 6.5): Stage III select_test2/4 with the article's indexes,
   in `results/raw/indexed/`; results and plans in `docs/indexed_validation.md`.
-- Rerun of the baseline: PostgreSQL at Stages I–III, and MongoDB select_test5/6 with two lookup
-  indexes the article's baseline does not have (a deviation from its method). The 29 Nov files
-  are unchanged; the processed baseline files use the rerun. The PostgreSQL rerun is faster than
-  the 29 Nov run for a reason not yet established (`docs/discrepancies.md` rows 14–15). The E1–E8
-  configurations are not affected (Mongo-baseline there keeps `_id` only).
+- Reruns of the baseline, kept as separate variants; the article-method baseline stays the
+  29 Nov run. PostgreSQL after `ANALYZE` (the tables had never been analyzed before the
+  29 Nov run), 1.1–6 times faster; MongoDB select_test5/6 with two lookup indexes the article's
+  baseline does not have (`docs/discrepancies.md` rows 14–15). The E1–E8 configurations are not
+  affected (Mongo-baseline there keeps `_id` only).
 
 ## Analysis and reproducibility
 
@@ -138,6 +138,7 @@ Each tag was created before the experiment it governs was run.
 
 ## Open
 
-- Optional Stage IV not attempted (decision by 8 Dec, prereg 7).
+- Optional Stage IV dropped: no decision to run it was taken by the 8 Dec deadline (prereg 7),
+  so all results cover Stages I–III.
 - Stage III follows Table 2 with 300,000 reviews; the authors' code generates 200,000 (prereg
   section 10, open item).
