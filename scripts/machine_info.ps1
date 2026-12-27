@@ -1,9 +1,12 @@
-# B03 - record machine details. Run from C:\seg2102\repo in PowerShell:
-#   .\machine_info.ps1
-# Writes docs\machine_and_config.md (read-only commands, changes nothing else).
+# Record machine details. Run from the repository root in PowerShell:
+#   .\scripts\machine_info.ps1
+# Writes docs\machine_and_config.md (read-only commands, changes nothing else). Stops if that file
+# exists, because it records the base-reproduction machine; -Force overwrites it.
+param([switch]$Force)
 $ErrorActionPreference = "Continue"
 New-Item -ItemType Directory -Force docs | Out-Null
 $out = "docs\machine_and_config.md"
+if ((Test-Path $out) -and -not $Force) { Write-Host "$out already exists; use -Force to overwrite it."; exit 1 }
 
 $cpu  = Get-CimInstance Win32_Processor | Select-Object -First 1
 $ram  = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
@@ -21,7 +24,7 @@ $py = (python --version 2>&1) -join " "
 $pkgs = (python -c "import psycopg2,pymongo,faker;print('psycopg2', psycopg2.__version__.split()[0], '| pymongo', pymongo.version, '| faker', faker.VERSION)" 2>&1) -join " "
 
 $lines = @(
-  "# Machine and software (tracker B03)",
+  "# Machine and software",
   "",
   "Generated $(Get-Date -Format 'yyyy-MM-dd HH:mm') by machine_info.ps1. Prepared with an AI assistant (Claude); include in the group's AI assistance disclosure.",
   "",

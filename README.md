@@ -1,4 +1,4 @@
-# Schema-Optimised and Index-Tuned MongoDB versus PostgreSQL for E-Commerce Read Workloads
+# Can Workload-Aware Design Close the Gap? A Reproduction and Extension of a PostgreSQL Versus MongoDB E-Commerce Benchmark
 
 SEG2102 Database Management Systems group project (September 2026) by Bryan, Shireen and
 Che Hui. This repository holds the code, configuration, data-generation scripts, raw results,
@@ -43,7 +43,10 @@ new/               enhancement; every folder has its own README
   tests/               automatic tests (pytest), test-data generator
 results/           raw/ (never edited), processed/, figures/, plans/  -> results/README.md
 docs/              prereg.md, experiment_log.md, environment.md, data.md, ...
-scripts/           smoke.py (connection check), verify_restore.py (restored data counts)
+scripts/           smoke.py (connection check), verify_restore.py (restored data counts),
+                   machine_info.ps1 (records the machine), video_demo.ps1 (live demo),
+                   check_baseline.py, inspect_tables.py, show_headers.py (compare or print
+                   values of results/processed/ when writing the tables)
 ```
 
 ## 1. Requirements
@@ -87,7 +90,7 @@ experiment scripts switch by themselves). Never run `docker compose down -v` (de
 ## 3. Data (Stages I–III)
 
 **Option A, restore our dumps** (fast; identical data). Download the six files from the group
-Drive folder listed in [docs/data.md](docs/data.md) section 11 into a folder outside the
+Drive folder listed in [docs/data.md](docs/data.md) section 11 (`zipfilee.zip` holds all six) into a folder outside the
 repository (we use `C:\seg2102\data_dumps\`), check them against the SHA-256 values there, and
 restore them (shown for Stage I; repeat with `s2`, `s3`; `bench` = your `PG_USER`):
 

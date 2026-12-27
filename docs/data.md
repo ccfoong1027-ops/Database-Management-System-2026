@@ -111,6 +111,9 @@ Brands starting with A, brands E to M and PayPal exist at all stages and are unc
 
 Stored on the group's Google Drive (not in GitHub): https://drive.google.com/drive/folders/1evXl0_yO5G7BU573-iR2AJOs26zVeo-c
 
+`zipfilee.zip` in that folder contains all six files below. `pg_ecom_s1.dump`, `pg_ecom_s2.dump`
+and `mongo_ecom_s1.archive` are also there as single files; the other three are only in the zip.
+
 | File                  | SHA256                                                           |
 | --------------------- | ---------------------------------------------------------------- |
 | pg_ecom_s1.dump       | 14aaa7af1100f76301e663789ddd87d0c26ea8dd3a6b0da97049b8902fef5800 |
